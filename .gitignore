@@ -1,1 +1,7 @@
 /.idea/
+# >>> alisd managed >>>
+.alisd/*
+!.alisd/project.json
+.agents/skills/
+.claude/skills/
+# <<< alisd managed <<<
