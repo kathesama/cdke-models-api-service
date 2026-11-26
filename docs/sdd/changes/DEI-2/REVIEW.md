@@ -40,8 +40,10 @@
   - Done (implementer): CR cycle 2 Pass at head `0d89d84`.
 - **P3 · Related · blocking**
   - New (reviewer, cycle 2): `scripts/local-checks/dei-13-rollback.ps1:61–65`, medium severity. This checked-in alternate host check still runs the fixture container with `-v "${repo}:/repo:ro"`. The same script reads the ignored `.env` at line 73, so the entire working copy, including local configuration, is exposed to the fixture despite its need for only the smoke script and development dataset. Narrow the two mounts as in the WSL2 script and verify the PowerShell check if it remains an executable DEI-13 path.
+  - Fixed (implementer, `9300256`): the PowerShell path now delegates to the authoritative WSL2 checker and has no Docker mount of its own. After fixing Windows path conversion, normal and injected runs through the wrapper returned the expected 0 and 1 with baseline smoke successful.
 - **P4 · Related · blocking**
   - New (reviewer, cycle 2): `scripts/local-checks/dei-13-rollback-wsl.sh:126–128,159–181`, medium severity. The recorded `candidate_source_sha256` is calculated after the smokes from a selected live-file list. That list excludes `evaluation/datasets/development.json`, which supplies both questions, and `scripts/local-checks/dei-11-runtime-stub.py`, which runs as the private fixture. The record also gives no dirty-input digest for those files at execution time. A change to either input can change the observed result while leaving the recorded source digest unchanged, so the retained run does not establish the SPEC’s exact smoke input identity. Bind the dataset and runtime stub bytes to each run, retain a hash scope and worktree identity, and rerun the affected checks.
+  - Fixed (implementer, `9300256`): both mounted inputs are included in `candidate_source_sha256`, have matching pre/post SHA-256 values, and were clean against HEAD in both new WSL2 records. The initial fix omitted these mounts; this revision closes that recorded gap for fresh review.
 
 ## Security Review
 
