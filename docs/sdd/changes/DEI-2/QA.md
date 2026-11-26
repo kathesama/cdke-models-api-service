@@ -97,10 +97,13 @@ The current workflow is manual dispatch only. Its trigger changed after the loca
 
 - **P1 · Related · blocking**
   - New (reviewer, cycle 1): In `scripts/local-checks/dei-13-rollback-wsl.sh:118-120`, a failed candidate smoke exits under `set -e` before the baseline `start_pair`. The `EXIT` trap at line 59 only removes temporary resources. This does not meet the SPEC’s “new image smoke fails” rollback case.
+  - Fixed (implementer, `64e5e89`): candidate failure is handled explicitly; a controlled failed-smoke run returned exit 1 after the baseline started and passed the answer/abstention smoke.
 - **P2 · Related · blocking**
   - New (reviewer, cycle 1): `DEI-13-wsl-package-rollback.json` records HEAD `53e6e975…` and a source digest, while `scripts/local-checks/dei-13-rollback-wsl.sh:135-145` constructs that digest without the rollback wrapper or `dei-13-package-smoke.py`. The wrapper was added to the committed tree after that HEAD. The retained record also lacks the exact executed WSL2 command and exit code, so AC-03’s exact code/input identity is incomplete.
+  - Fixed (implementer, `64e5e89`): both scripts are included in the source digest and recorded individually; normal and injected WSL2 records contain invocation, exit code and head `64e5e89`.
 - **P3 · Related · blocking**
   - New (reviewer, cycle 1): `scripts/local-checks/dei-13-rollback-wsl.sh:46-49,73-91,116-120` inspects immutable image IDs but starts candidate and baseline containers by mutable tags. The recorded IDs therefore do not bind the bytes actually started if a tag changes between inspection and launch, contrary to AC-03’s pinned-digest package requirement.
+  - Fixed (implementer, `64e5e89`): the candidate and baseline pairs now start by the inspected immutable image IDs; both fresh records retain those IDs.
 
 ## Cycles
 

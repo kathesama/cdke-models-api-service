@@ -20,8 +20,10 @@
 
 - **P1 · Related · blocking**
   - New (reviewer, cycle 1): `scripts/local-checks/dei-13-rollback-wsl.sh:117–121`, high severity. With `set -e` at line 2, a failed candidate start or smoke exits directly through the cleanup trap at lines 54–59. The baseline pair starts only after `smoke candidate` succeeds. Thus the SPEC’s failed-new-image edge case does not restore or smoke the prior package; the retained WSL2 evidence records only the successful candidate path. Handle candidate failure explicitly, start and verify the known baseline even on that path, retain both outcomes, and run a controlled failure-path check.
+  - Fixed (implementer, `64e5e89`): candidate failure now leads to a verified baseline pair; the injected failed-smoke run exited 1 and recorded `rollback_ok=true`.
 - **P2 · Related · non-blocking**
   - New (reviewer, cycle 1): `scripts/local-checks/dei-13-rollback-wsl.sh:99–104`, medium severity. The smoke container receives the entire working copy as a read-only mount, including the ignored `.env`, although its script reads only `dei-13-package-smoke.py` and `evaluation/datasets/development.json`. This unnecessarily exposes local configuration and unrelated files to the fixture container. Mount only those required files or a minimal temporary input directory, then repeat the smoke.
+  - Fixed (implementer, `64e5e89`): the smoke container now mounts only the smoke script and development questions; both normal and injected WSL2 runs passed baseline smoke.
 
 ## Security Review
 
