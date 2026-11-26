@@ -1,0 +1,17 @@
+{
+  "observer": "Codex",
+  "utc": "2026-11-26T20:59:31.855134+00:00",
+  "execution": "Ubuntu WSL2 with docker.exe interoperability",
+  "wsl_kernel": "6.6.87.2-microsoft-standard-WSL2",
+  "branch": "feat/DEI-2-local-cdke",
+  "head": "53e6e975ed0bacb1cf3dd366b32f9be32128dcd9",
+  "approved_bundle_sha256": "c75457cae027371e8547c23fd78252f308199913b457fc77f530d4ae4d78aedb",
+  "candidate_source_sha256": "49f2dc53d731a15940983bdd5c4f39b8a8bb493c6af9fb00f0b610363e3dc69e",
+  "candidate_api_image": "sha256:8b1f93edb2d6ef6ebbe8213e850b0f7e4bcb251904228150228d75609ae660f7",
+  "candidate_gateway_image": "sha256:97e8d7c8da5717978f1fefe907d817e4684bacfdf808e9c44156b86fd97742bb",
+  "rollback_api_image": "sha256:9a3565dd33d445dffe4dd57930e3aff2550071426f0c892b5f87d27a9e55c13c",
+  "rollback_gateway_image": "sha256:97e8d7c8da5717978f1fefe907d817e4684bacfdf808e9c44156b86fd97742bb",
+  "runtime": "delayed private fixture; no GPU inference claim",
+  "candidate_smoke": "DEI-13-wsl-candidate-smoke.json",
+  "rollback_smoke": "DEI-13-wsl-rollback-smoke.json"
+}

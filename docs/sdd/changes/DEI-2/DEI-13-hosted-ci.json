@@ -1,0 +1,35 @@
+{
+  "observer": "Codex",
+  "utc": "2026-11-26T20:55:45.2727504Z",
+  "run_id": 45894326373,
+  "url": "https://github.com/kathesama/cdke-models-api-service/actions/runs/45894326373",
+  "head_sha": "53e6e975ed0bacb1cf3dd366b32f9be32128dcd9",
+  "event": "pull_request",
+  "status": "completed",
+  "conclusion": "failure",
+  "jobs": [
+    {
+      "name": "application",
+      "conclusion": "failure",
+      "runner_name": "",
+      "started_at": "2026-11-26T20:53:56Z",
+      "completed_at": "2026-11-26T20:53:59Z",
+      "steps_count": 0,
+      "annotation": [
+        "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings"
+      ]
+    },
+    {
+      "name": "gateway",
+      "conclusion": "failure",
+      "runner_name": "",
+      "started_at": "2026-11-26T20:53:56Z",
+      "completed_at": "2026-11-26T20:53:59Z",
+      "steps_count": 0,
+      "annotation": [
+        "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings"
+      ]
+    }
+  ],
+  "monthly_account_usage": "unavailable: gh token lacks user billing scope"
+}

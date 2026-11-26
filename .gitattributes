@@ -2,3 +2,4 @@
 AGENTS.md text eol=lf
 docs/DEI-2-story-train.md text eol=lf
 docs/sdd/changes/** text eol=lf
+scripts/**/*.sh text eol=lf
