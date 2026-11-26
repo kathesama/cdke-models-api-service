@@ -30,7 +30,8 @@ Resume step: On the existing `feat/DEI-2-local-cdke` branch, verify DEI-5 sprint
 | `docs/sdd/changes/DEI-8/SPEC.md` | `8b37cbd832249bbaf5924e483e2e3d175aa76fbea5887938081cc37b33b6de7a` |
 | `docs/sdd/changes/DEI-9/SPEC.md` | `ac792f9afcd4ba6ae43e0759523a95f7b9b2f98478812a2bd671de47dbc07ad6` |
 
-- Approved amended 15-input bundle SHA-256: `c75457cae027371e8547c23fd78252f308199913b457fc77f530d4ae4d78aedb`, computed by the same sorted `<path> <file-sha256>\n` method over the thirteen member SPECs, common PLAN and versioned judge protocol. Eight prior inputs changed, six retain their prior hashes and the protocol is new. This is the current authorized implementation baseline.
+- Prior approved amended 15-input bundle SHA-256: `c75457cae027371e8547c23fd78252f308199913b457fc77f530d4ae4d78aedb`, computed by the same sorted `<path> <file-sha256>\n` method over the thirteen member SPECs, common PLAN and versioned judge protocol. Eight prior inputs changed, six retained their prior hashes and the protocol was new.
+- Current user-approved no-budget QA/CR amendment on 2026-11-26: DEI-13 SPEC SHA-256 `7009594790b25c96b8ccb096f68ffd2b97f4e48e5161b9d1938125d41719747f`; common PLAN SHA-256 `991e9a5ae405328533fefb0e642d18cf9f109be73af52cba8f5bbf4453966d97f`; resulting sorted 15-input bundle SHA-256 `93491f8156a963268a128cdd818341af7137a5a202aac8416ccc0d5b505cba54`. The other thirteen input bytes remain unchanged. Independent DEI-13 QA and CR are required before the local gate; hosted CI is not claimed.
 
 | Changed input | Proposed SHA-256 |
 |---|---|
@@ -62,7 +63,7 @@ Resume step: On the existing `feat/DEI-2-local-cdke` branch, verify DEI-5 sprint
 | 7 | DEI-6 | [SPEC](../DEI-6/SPEC.md) | 4 | In Progress with DEI-28/29/30, read back 2026-11-26 | Local gate passed | Real D01/D17 API, D02 gap/delta/repeat, evaluation freeze and 503 without new gap; 112 fresh tests; common independent review pending |
 | 8 | DEI-12 | [SPEC](../DEI-12/SPEC.md) | 3 | In Progress with DEI-47/48, read back 2026-11-26 | Local gate passed | Real API telemetry, Prometheus/Loki/Grafana read-back and controlled alert checks recorded; shared independent QA/CR pending |
 | 9 | DEI-11 | [SPEC](../DEI-11/SPEC.md) | 3 | In Progress with DEI-45/46, read back 2026-11-26 | Local gate passed | Real API/gateway with delayed private runtime: admission, queue full, wait timeout and recovery observed; shared independent QA/CR pending |
-| 10 | DEI-13 | [SPEC](../DEI-13/SPEC.md) | 3 | In Progress with DEI-49/50/51, read back 2026-11-26 | Hosted CI gate blocked by GitHub account billing | AC-03 WSL2 candidate/rollback passed; AC-01/02 local equivalents passed, but GitHub allocated no runner to PR #1; do not start DEI-14 before hosted CI succeeds |
+| 10 | DEI-13 | [SPEC](../DEI-13/SPEC.md) | 3 | In Progress with DEI-49/50/51, read back 2026-11-26 | No-budget local gate approved; independent QA/CR pending | AC-03 WSL2 candidate/rollback passed; AC-01/02 local selections and fixture smokes passed; hosted jobs did not start and are not acceptance evidence; DEI-14 waits for QA/CR |
 | 11 | DEI-14 | [SPEC](../DEI-14/SPEC.md) | 2 | To Do on 2026-11-26 | Future member | DEI-13 local gate; no AC covered |
 | 12 | DEI-9 | [SPEC](../DEI-9/SPEC.md) | 4 | To Do on 2026-11-26 | Future member | DEI-36 early input sealed; final evaluation awaits DEI-14 local gate |
 | 13 | DEI-15 | [SPEC](../DEI-15/SPEC.md) | 2 | To Do on 2026-11-26 | Future member | DEI-9 local gate; no AC covered |

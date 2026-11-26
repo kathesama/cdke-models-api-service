@@ -8,7 +8,7 @@ Installed Alexandria baseline: 0.1.0-dev.0.
 
 Automate reproducible tests and packaging of the local CDKE stack.
 
-- In scope: Gateway and CDKE API/corpus/evaluation CI on GitHub-hosted runners, pinned images, and a Codex-executed local rollback check in WSL2.
+- In scope: Gateway and CDKE API/corpus/evaluation checks on the approved local host, pinned fixture images, independent QA and CR, and a Codex-executed local rollback check in WSL2. A dormant GitHub-hosted workflow remains available for a funded future run.
 - Out of scope: OIDC or cloud deployment.
 - Dependencies: DEI-5, DEI-6 and DEI-10 implementation.
 
@@ -18,8 +18,8 @@ This SPEC is the sole editable acceptance contract for this story.
 
 | ID | Behavior / contract / criterion | Validation kind | Source |
 |---|---|---|---|
-| AC-01 | Run gateway contract, behavior and packaging checks on standard GitHub-hosted CI without real weights or credentials, with job timeout and recorded private-repository compute usage. No PR/push job may access the local GPU host. | runtime_check | explicit: DEI-13, DEI-49; inferred: PM CI runner/billing review; user 2026-11-26 executor amendment |
-| AC-02 | Run CDKE API, corpus, retrieval and evaluation checks plus image build/smoke on standard GitHub-hosted CI, with job timeout and recorded private-repository compute usage. No real GPU model or local state is required. | runtime_check | explicit: DEI-13, DEI-50; inferred: PM CI runner/billing review |
+| AC-01 | Run the versioned gateway contract and queue test selection on the approved local host without real weights or credentials; build and smoke its pinned-base fixture image. Record exact commands, exit codes and image identity, then obtain independent QA and CR. A configured but unexecuted GitHub workflow is not test evidence. | runtime_check | DEI-13, DEI-49; user 2026-11-26 no-budget QA/CR amendment |
+| AC-02 | Run the versioned CDKE API, corpus, retrieval and evaluation test selection on the approved local host; build and smoke its pinned-base fixture image without a real GPU model or local state. Record exact commands, exit codes and image identity, then obtain independent QA and CR. A configured but unexecuted GitHub workflow is not test evidence. | runtime_check | DEI-13, DEI-50; user 2026-11-26 no-budget QA/CR amendment |
 | AC-03 | Build a versioned local package with pinned digests and have Codex demonstrate smoke and rollback to the prior known version directly in WSL2 from the approved CDKE working copy; record exact code/input identity and observed local evidence without exposing secrets. No GitHub self-hosted runner or `main` dispatcher is used. | runtime_check | explicit: DEI-13, DEI-51; user 2026-11-26 executor amendment |
 
 ## Edge cases and boundaries
@@ -29,8 +29,8 @@ This SPEC is the sole editable acceptance contract for this story.
 | CI has no GPU | Use bounded contract fixtures and keep hardware evidence separate | AC-01 |
 | Secret file exists locally | CI artifact excludes it | AC-01, AC-02 |
 | New image smoke fails | Local rollback restores prior package | AC-03 |
-| Hosted CI exhausts included compute usage | Record consumption and stop optional reruns before incurring unreviewed charges | AC-01, AC-02 |
-| PR job attempts local GPU access | CI configuration has no path to the personal host, its credentials or real model weights | AC-01, AC-03 |
+| Hosted CI has no funded runner | Keep the workflow manual, disclose the unexecuted run, and use the local checks plus independent QA and CR for this train | AC-01, AC-02 |
+| Workflow attempts local GPU access | Configuration has no path to the personal host, its credentials or real model weights | AC-01, AC-03 |
 
 ## Related work and decisions
 
@@ -47,6 +47,7 @@ This SPEC is the sole editable acceptance contract for this story.
 - Implementation approval: pending review of this SPEC and the common PLAN.
 - No branch, commit, push, PR, cloud provisioning or tracker transition is authorized by this draft.
 - Material changes to scope, ACs, checks or dependencies require renewed review.
+- The user approved the no-budget local verification plus independent QA/CR amendment on 2026-11-26. The prior GitHub-hosted attempt remains a failed, unexecuted observation, not acceptance evidence.
 - Retired AC IDs: none.
 
 ## Risks and open decisions

@@ -28,7 +28,7 @@ Each member owns one editable SPEC. Child descriptions are planning inputs; thei
 | 7 | [DEI-6](../DEI-6/SPEC.md) | DEI-27, DEI-28, DEI-29, DEI-30 | One-pass CDKE API validated |
 | 8 | [DEI-12](../DEI-12/SPEC.md) | DEI-47, DEI-48 | Telemetry and alerts observed |
 | 9 | [DEI-11](../DEI-11/SPEC.md) | DEI-45, DEI-46 | Admission and saturation observed |
-| 10 | [DEI-13](../DEI-13/SPEC.md) | DEI-49, DEI-50, DEI-51 | CI and local rollback observed |
+| 10 | [DEI-13](../DEI-13/SPEC.md) | DEI-49, DEI-50, DEI-51 | Local fixture checks, WSL2 rollback and independent QA/CR observed |
 | 11 | [DEI-14](../DEI-14/SPEC.md) | DEI-52, DEI-53 | Twelve local load cells recorded |
 | 12 | [DEI-9](../DEI-9/SPEC.md) | DEI-36, DEI-37, DEI-38, DEI-39 | Four valid final evaluation cells recorded |
 | 13 | [DEI-15](../DEI-15/SPEC.md) | DEI-54, DEI-55 | Local cloud handoff reviewed |
@@ -84,9 +84,9 @@ The paths below are proposed destinations; README.md already exists. A behavior-
 | DEI-11 AC-01 | DEI-45 | src/cdke/api/inflight.py; tests/integration/test_inflight.py | in-flight and instance test (runtime_check) |
 | DEI-11 AC-02 | DEI-46 | src/cdke/inference/queue.py; tests/integration/test_overload.py | queue-full response test (runtime_check) |
 | DEI-11 AC-03 | DEI-46 | tests/integration/test_recovery.py | fixed-configuration rejection, timeout and recovery probe (runtime_check) |
-| DEI-13 AC-01 | DEI-49 | .github/workflows/ci.yml; tests/contracts/; Dockerfile.gateway | GitHub-hosted gateway CI and image artifact check, with quota evidence (runtime_check) |
-| DEI-13 AC-02 | DEI-50 | .github/workflows/ci.yml; tests/api/; Dockerfile.api | GitHub-hosted CDKE CI and smoke, with quota evidence (runtime_check) |
-| DEI-13 AC-03 | DEI-51 | ops/compose/compose.yaml; scripts/local_release.py; tests/integration/test_rollback.py | Codex-run local WSL2 package smoke and rollback (runtime_check) |
+| DEI-13 AC-01 | DEI-49 | .github/workflows/local-ci.yml; ops/ci/Dockerfile; tests/contracts/; tests/integration/test_gateway_queue.py | Local gateway test selection, fixture image build/smoke and independent QA/CR (runtime_check) |
+| DEI-13 AC-02 | DEI-50 | .github/workflows/local-ci.yml; ops/ci/Dockerfile; tests/unit/; tests/api/; tests/integration/ | Local CDKE test selection, fixture image build/smoke and independent QA/CR (runtime_check) |
+| DEI-13 AC-03 | DEI-51 | scripts/local-checks/dei-13-rollback-wsl.sh; docs/sdd/changes/DEI-2/DEI-13-wsl-package-rollback.json | Codex-run local WSL2 package smoke and rollback (runtime_check) |
 | DEI-14 AC-01 | DEI-52 | loadtest/local-k6.js; loadtest/matrix.json | 12-cell script validation (automated_test) |
 | DEI-14 AC-02 | DEI-53 | scripts/local-checks/dei-14-ac-02.sh; loadtest/results/; docs/performance/local-load.md | 12-cell local measurement (runtime_check) |
 | DEI-9 AC-01 | DEI-36 | evaluation/datasets/; docs/evaluation/rubric.md | preflight 24-dev/25-final sealed split and rubric review (review_check) |
@@ -125,7 +125,7 @@ If Codex cannot access the host or a script's output is incomplete, leave the co
 
 ### DEI-13 CI runner and usage decision
 
-- DEI-49 and DEI-50 run gateway/API/corpus/retrieval/evaluation contract tests, lint, builds and smoke with fixtures on standard GitHub-hosted Linux runners. They may run on push/PR and never receive real weights, host paths or Hugging Face credentials. Set timeouts and record per-job duration and monthly account usage before optional reruns. This private repository consumes included GitHub-hosted compute, with possible charges after the allowance; [GitHub's current billing documentation](https://docs.github.com/en/billing/concepts/product-billing/github-actions) describes that distinction.
+- Following the user's no-budget QA/CR decision, DEI-49 and DEI-50 run the checked-in gateway/API/corpus/retrieval/evaluation test selections, pinned-base fixture builds and isolated smokes on the approved local host. Record exact commands, exit codes, image IDs and input identity. Fresh independent DEI-13 QA and CR must inspect this evidence and find no blocking issue before the local gate permits DEI-14. A later consolidated train QA/CR remains required. The GitHub-hosted workflow is manual and dormant; the earlier run with no allocated runner is disclosed, not counted as a passing check. No paid runner, account billing change or optional rerun is part of this train.
 - DEI-51 package smoke and rollback, and the five GPU checks, run locally through Codex's scoped host command channel, not through GitHub Actions. Preserve revision/input identity and sanitized evidence for each run. GitHub-hosted PR/push CI never targets the personal GPU host.
 - Codex clears only ephemeral work created by each check; persistent model and database volumes remain under the declared local storage configuration. No self-hosted GitHub runner is registered for this train.
 
@@ -144,7 +144,7 @@ If Codex cannot access the host or a script's output is incomplete, leave the co
 1. Re-read Jira, all thirteen SPECs, all forty children, this PLAN, installed AGENTS.md and relevant Alexandria standards. Reconcile branch, tracked/untracked state, source revisions and actual tool access.
 2. Obtain one explicit human approval of the exact SPEC set and common PLAN. Record approved file digests and delegation in STATUS/CHANGELOG. A material change returns to the affected approval gate.
 3. Complete DEI-36's 24-development/25-final sealed question sets and rubric as the first approved execution input. Record their digests before any v1 construction, prompt or threshold calibration; keep DEI-9's final evaluation at position 12. Establish DEI-4 AC-05 before local runtime checks; Codex prepares and executes the five GPU scripts and records their observed outputs.
-4. Start only the next eligible member in the order above. Transition that Jira item or subtask only if the actual DEI workflow and scoped delegation allow it. Keep future members To Do. Complete its RED, implementation, unchanged GREEN, regression, runtime check and factual log before the next.
+4. Start only the next eligible member in the order above. Transition that Jira item or subtask only if the actual DEI workflow and scoped delegation allow it. Keep future members To Do. Complete its RED, implementation, unchanged GREEN, regression, runtime check and factual log before the next. For DEI-13, the local gate additionally requires the two fresh independent reviews named above; an unexecuted hosted workflow is not acceptance evidence.
 5. At the end, run fresh independent QA and CR across all member SPECs. Prepare one local train PR only if delivery operations are explicitly delegated. Human merge and final Jira closure remain separate.
 
 ## Approval and delegation proposal
