@@ -2,7 +2,7 @@
 
 ## Verdict
 
-**Not ready** for the DEI-13 local gate or admission of DEI-14. The recorded local checks and successful WSL2 candidate and baseline smokes support part of the acceptance criteria. The failed-candidate rollback path remains unverified, and two findings are open. The hosted CI run executed no steps and supplies no acceptance evidence.
+**Not ready** for the DEI-13 local gate or admission of DEI-14. Cycle 2 verifies the failed-candidate rollback path and the narrowed mounts in the WSL2 smoke container. Two new findings remain open: the alternate PowerShell smoke still mounts the entire working copy, and the WSL2 evidence digest omits inputs used by its smoke. The hosted CI run executed no steps and supplies no acceptance evidence. Independent QA and the parent’s post-run independence check remain separate gate requirements.
 
 ## Reviewer identity
 
@@ -16,14 +16,32 @@
 - Post-run check and invocation record: Parent post-run check pending. No separate invocation record was supplied to this reviewer.
 - Assessed gate and verdict: DEI-13 local gate before DEI-14, **Not ready**.
 
+- Cycle 2 reviewer role, host tool and version: Fresh independent CR subagent through Codex collaboration; host version not reported.
+- Spawn mechanism: `collaboration.spawn_agent(task_name=dei13_cr_cycle2, fork_turns=none)` with a read-only task instruction; exact parent invocation not visible to this reviewer.
+- Requested permissions and effective inventory: Read-only behavior requested. The host exposed shell access, a JavaScript runtime, write-capable tools and connectors. Only local reads, `git diff`, `git status`, hashing and clock calls were used. No file or remote write was invoked.
+- Model: Exact model identifier not reported to this reviewer.
+- Base and head: `3d55e668000b80d847de53f37d5518529d6de840` to `0d89d84c59ee8438d0d28a1d785b6935ad3b3beb`; `git status --short` showed only untracked `.github/workflows/local-gpu.yml`, outside the reviewed committed diff.
+- Handed-over SHA-256: DEI-13 SPEC `7009594790b25c96b8ccb096f68ffd2b97f4e48e5161b9d1938125d41719747f`; DEI-2 PLAN `991e9a5ae405328533fefb0e642d18cf9f109be73af52cba8f5bbf4453966d97f`. Both were independently confirmed from current bytes. Current WSL2 script SHA-256 `d06a1d06da553131d211623ac5626cd8bacb4a84a811458bfa60b71f71563ef4` matches the retained WSL2 records.
+- Review period: 2026-11-26; exact start not host-reported, first explicit clock observation 22:09:38 UTC; last explicit clock observation 22:12:58 UTC.
+- Post-run check and invocation record: Parent post-run check pending. No separate invocation record was supplied to this reviewer. Intermittent shell initialization errors prevented some shell calls; read-only JavaScript `git diff` and filesystem reads supplied the scoped diff and hashes.
+- Assessed gate and verdict: DEI-13 local gate before DEI-14, **Not ready**.
+
 ## Findings
 
 - **P1 · Related · blocking**
   - New (reviewer, cycle 1): `scripts/local-checks/dei-13-rollback-wsl.sh:117–121`, high severity. With `set -e` at line 2, a failed candidate start or smoke exits directly through the cleanup trap at lines 54–59. The baseline pair starts only after `smoke candidate` succeeds. Thus the SPEC’s failed-new-image edge case does not restore or smoke the prior package; the retained WSL2 evidence records only the successful candidate path. Handle candidate failure explicitly, start and verify the known baseline even on that path, retain both outcomes, and run a controlled failure-path check.
   - Fixed (implementer, `64e5e89`): candidate failure now leads to a verified baseline pair; the injected failed-smoke run exited 1 and recorded `rollback_ok=true`.
+  - Pass (reviewer, cycle 2, head `0d89d84c59ee8438d0d28a1d785b6935ad3b3beb`): `scripts/local-checks/dei-13-rollback-wsl.sh:129–151` starts and smokes the baseline pair even when candidate startup or smoke fails. `DEI-13-wsl-failure-probe.json` records an injected candidate smoke failure, exit 1 and `rollback_ok=true`; `DEI-13-wsl-rollback-after-candidate-failure-smoke.json` records an answered request and an abstention. The script hash in the retained record matches the reviewed script.
+  - Done (implementer): CR cycle 2 Pass at head `0d89d84`.
 - **P2 · Related · non-blocking**
   - New (reviewer, cycle 1): `scripts/local-checks/dei-13-rollback-wsl.sh:99–104`, medium severity. The smoke container receives the entire working copy as a read-only mount, including the ignored `.env`, although its script reads only `dei-13-package-smoke.py` and `evaluation/datasets/development.json`. This unnecessarily exposes local configuration and unrelated files to the fixture container. Mount only those required files or a minimal temporary input directory, then repeat the smoke.
   - Fixed (implementer, `64e5e89`): the smoke container now mounts only the smoke script and development questions; both normal and injected WSL2 runs passed baseline smoke.
+  - Pass (reviewer, cycle 2, head `0d89d84c59ee8438d0d28a1d785b6935ad3b3beb`): `scripts/local-checks/dei-13-rollback-wsl.sh:109–113` mounts only the smoke script and development dataset into the WSL2 fixture container. The current script hash matches the normal and injected WSL2 records, and both retained baseline smoke records show answered and abstained outcomes. This Pass applies to the WSL2 script identified in P2; the separate PowerShell script is addressed in P3.
+  - Done (implementer): CR cycle 2 Pass at head `0d89d84`.
+- **P3 · Related · blocking**
+  - New (reviewer, cycle 2): `scripts/local-checks/dei-13-rollback.ps1:61–65`, medium severity. This checked-in alternate host check still runs the fixture container with `-v "${repo}:/repo:ro"`. The same script reads the ignored `.env` at line 73, so the entire working copy, including local configuration, is exposed to the fixture despite its need for only the smoke script and development dataset. Narrow the two mounts as in the WSL2 script and verify the PowerShell check if it remains an executable DEI-13 path.
+- **P4 · Related · blocking**
+  - New (reviewer, cycle 2): `scripts/local-checks/dei-13-rollback-wsl.sh:126–128,159–181`, medium severity. The recorded `candidate_source_sha256` is calculated after the smokes from a selected live-file list. That list excludes `evaluation/datasets/development.json`, which supplies both questions, and `scripts/local-checks/dei-11-runtime-stub.py`, which runs as the private fixture. The record also gives no dirty-input digest for those files at execution time. A change to either input can change the observed result while leaving the recorded source digest unchanged, so the retained run does not establish the SPEC’s exact smoke input identity. Bind the dataset and runtime stub bytes to each run, retain a hash scope and worktree identity, and rerun the affected checks.
 
 ## Security Review
 
@@ -67,8 +85,9 @@
 
 ## Recommendation
 
-**Not ready for the DEI-13 local gate or DEI-14.** Resolve P1 and P2, obtain fresh affected evidence and a new independent CR cycle, and verify the separate independent QA result and post-run checks. Keep hosted CI marked unexecuted.
+**Not ready for the DEI-13 local gate or DEI-14.** Resolve P3 and P4, obtain fresh affected evidence and a new independent CR cycle, and verify the separate independent QA result and post-run checks. Keep hosted CI marked unexecuted.
 
 ## Cycles
 
 - Cycle 1 · 2026-11-26 21:56 UTC · head `6c04107879d5dfa8ab1f8fa7fe3963d61564239b` · Not ready · P passed: 0 · P failed: 0 · P opened: P1, P2.
+- Cycle 2 · 2026-11-26 22:12 UTC · head `0d89d84c59ee8438d0d28a1d785b6935ad3b3beb` · Not ready · P passed: P1, P2 · P failed: 0 · P opened: P3, P4.
