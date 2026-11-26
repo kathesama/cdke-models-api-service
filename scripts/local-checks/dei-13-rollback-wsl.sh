@@ -173,7 +173,8 @@ record = {
     "branch": subprocess.check_output(["git", "branch", "--show-current"], text=True).strip(),
     "head": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
     "approved_bundle_sha256": "93491f8156a963268a128cdd818341af7137a5a202aac8416ccc0d5b505cba54",
-    "invocation": "bash scripts/local-checks/dei-13-rollback-wsl.sh",
+    "invocation": ("DEI13_INJECT_CANDIDATE_SMOKE_FAILURE=1 " if sys.argv[9] == "1" else "")
+                  + "bash scripts/local-checks/dei-13-rollback-wsl.sh",
     "candidate_failure_injected": sys.argv[9] == "1",
     "exit_code": int(sys.argv[8]),
     "candidate_ok": sys.argv[6] == "1", "rollback_ok": sys.argv[7] == "1",
