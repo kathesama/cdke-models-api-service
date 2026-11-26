@@ -31,6 +31,13 @@ repo_win="$(wslpath -w "$repo")"
 embedding_win="$(wslpath -w "$embedding")"
 token_win="$(wslpath -w "$token")"
 db_password_win="$(wslpath -w "$db_password")"
+smoke_script_win="$(wslpath -w "$repo/scripts/local-checks/dei-13-package-smoke.py")"
+development_win="$(wslpath -w "$repo/evaluation/datasets/development.json")"
+inject_candidate_failure="${DEI13_INJECT_CANDIDATE_SMOKE_FAILURE:-0}"
+[[ "$inject_candidate_failure" == 0 || "$inject_candidate_failure" == 1 ]] || {
+  echo 'DEI13_INJECT_CANDIDATE_SMOKE_FAILURE must be 0 or 1' >&2
+  exit 2
+}
 
 for name in "$runtime" "$gateway" "$api"; do
   if docker.exe ps -a --format '{{.Names}}' | grep -Fxq "$name"; then
@@ -80,8 +87,8 @@ start_pair() {
     -v "$repo_win/models:/app/models:ro" \
     -v "$embedding_win:/models/embeddings:ro" \
     -v "$token_win:/run/secrets/gateway_token:ro" \
-    "$gateway_image" >/dev/null
-  docker.exe network connect --alias gateway cdke-local_front "$gateway"
+    "$gateway_image" >/dev/null || return 1
+  docker.exe network connect --alias gateway cdke-local_front "$gateway" || return 1
   docker.exe run -d --name "$api" --network cdke-local_front \
     -e GATEWAY_URL=http://gateway:8080 \
     -e GATEWAY_TOKEN_FILE=/run/secrets/gateway_token \
@@ -90,18 +97,23 @@ start_pair() {
     -v "$embedding_win:/models/embeddings:ro" \
     -v "$token_win:/run/secrets/gateway_token:ro" \
     -v "$db_password_win:/run/secrets/postgres_password:ro" \
-    "$api_image" >/dev/null
-  docker.exe network connect cdke-local_db_private "$api"
-  wait_ready "$gateway" 8080
-  wait_ready "$api" 8081
+    "$api_image" >/dev/null || return 1
+  docker.exe network connect cdke-local_db_private "$api" || return 1
+  wait_ready "$gateway" 8080 || return 1
+  wait_ready "$api" 8081 || return 1
 }
 
 smoke() {
   local phase="$1" result="$evidence/DEI-13-wsl-$1-smoke.json"
+  if [[ "$phase" == candidate && "$inject_candidate_failure" == 1 ]]; then
+    echo 'Controlled candidate smoke failure injected after candidate startup' >&2
+    return 1
+  fi
   docker.exe run --rm --network cdke-local_front \
-    -v "$repo_win:/repo:ro" python:3.12-alpine python \
-    /repo/scripts/local-checks/dei-13-package-smoke.py "$phase" \
-    "http://${api}:8081" > "$result"
+    -v "$smoke_script_win:/repo/scripts/local-checks/dei-13-package-smoke.py:ro" \
+    -v "$development_win:/repo/evaluation/datasets/development.json:ro" \
+    python:3.12-alpine python /repo/scripts/local-checks/dei-13-package-smoke.py \
+    "$phase" "http://${api}:8081" > "$result" || return 1
   python3 - "$result" <<'PY'
 import json, sys
 result = json.load(open(sys.argv[1], encoding="utf-8"))
@@ -114,14 +126,32 @@ docker.exe network create --internal "$network" >/dev/null
 docker.exe run -d --name "$runtime" --network "$network" --network-alias runtime \
   -v "$repo_win/scripts/local-checks/dei-11-runtime-stub.py:/stub.py:ro" \
   python:3.12-alpine python /stub.py >/dev/null
-start_pair cdke-api:0.1.0 cdke-gateway:0.1.0
-smoke candidate
+candidate_ok=0
+rollback_ok=0
+if start_pair "$candidate_api_id" "$candidate_gateway_id"; then
+  if smoke candidate; then candidate_ok=1; fi
+fi
 stop_pair
-start_pair cdke-api:dei12-baseline cdke-gateway:dei12-baseline
-smoke rollback
+rollback_phase=rollback
+if [[ "$candidate_ok" == 0 ]]; then rollback_phase=rollback-after-candidate-failure; fi
+if start_pair "$rollback_api_id" "$rollback_gateway_id"; then
+  if smoke "$rollback_phase"; then rollback_ok=1; fi
+fi
 
-python3 - "$evidence/DEI-13-wsl-package-rollback.json" \
-  "$candidate_api_id" "$candidate_gateway_id" "$rollback_api_id" "$rollback_gateway_id" <<'PY'
+result_exit=0
+if [[ "$rollback_ok" == 0 ]]; then
+  result_exit=2
+elif [[ "$candidate_ok" == 0 ]]; then
+  result_exit=1
+fi
+record_name=DEI-13-wsl-package-rollback.json
+if [[ "$inject_candidate_failure" == 1 ]]; then
+  record_name=DEI-13-wsl-failure-probe.json
+fi
+
+python3 - "$evidence/$record_name" \
+  "$candidate_api_id" "$candidate_gateway_id" "$rollback_api_id" "$rollback_gateway_id" \
+  "$candidate_ok" "$rollback_ok" "$result_exit" "$inject_candidate_failure" "$rollback_phase" <<'PY'
 import hashlib, json, subprocess, sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -129,7 +159,9 @@ from pathlib import Path
 paths = [Path("src/cdke"), Path("ops/api/Dockerfile"), Path("ops/gateway/Dockerfile"),
          Path("models/manifest.yaml"), Path("models/embedding-manifest.yaml"),
          Path("evaluation/datasets/catalog.json"), Path("evaluation/sufficiency-policy.json"),
-         Path("prompts/answer-v1.txt")]
+         Path("prompts/answer-v1.txt"),
+         Path("scripts/local-checks/dei-13-rollback-wsl.sh"),
+         Path("scripts/local-checks/dei-13-package-smoke.py")]
 files = sorted((f for path in paths for f in (path.rglob("*") if path.is_dir() else [path])
                 if f.is_file() and "__pycache__" not in f.parts and f.suffix != ".pyc"),
                key=lambda f: f.as_posix())
@@ -140,14 +172,21 @@ record = {
     "wsl_kernel": subprocess.check_output(["uname", "-r"], text=True).strip(),
     "branch": subprocess.check_output(["git", "branch", "--show-current"], text=True).strip(),
     "head": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
-    "approved_bundle_sha256": "c75457cae027371e8547c23fd78252f308199913b457fc77f530d4ae4d78aedb",
+    "approved_bundle_sha256": "93491f8156a963268a128cdd818341af7137a5a202aac8416ccc0d5b505cba54",
+    "invocation": "bash scripts/local-checks/dei-13-rollback-wsl.sh",
+    "candidate_failure_injected": sys.argv[9] == "1",
+    "exit_code": int(sys.argv[8]),
+    "candidate_ok": sys.argv[6] == "1", "rollback_ok": sys.argv[7] == "1",
     "candidate_source_sha256": hashlib.sha256(lines.encode()).hexdigest(),
+    "script_sha256": hashlib.sha256(Path("scripts/local-checks/dei-13-rollback-wsl.sh").read_bytes()).hexdigest(),
+    "smoke_script_sha256": hashlib.sha256(Path("scripts/local-checks/dei-13-package-smoke.py").read_bytes()).hexdigest(),
     "candidate_api_image": sys.argv[2], "candidate_gateway_image": sys.argv[3],
     "rollback_api_image": sys.argv[4], "rollback_gateway_image": sys.argv[5],
     "runtime": "delayed private fixture; no GPU inference claim",
-    "candidate_smoke": "DEI-13-wsl-candidate-smoke.json",
-    "rollback_smoke": "DEI-13-wsl-rollback-smoke.json",
+    "candidate_smoke": "DEI-13-wsl-candidate-smoke.json" if sys.argv[6] == "1" else None,
+    "rollback_smoke": f"DEI-13-wsl-{sys.argv[10]}-smoke.json" if sys.argv[7] == "1" else None,
 }
 Path(sys.argv[1]).write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
-print("WSL2 candidate and rollback smokes passed")
+print(f"WSL2 candidate={record['candidate_ok']} rollback={record['rollback_ok']} exit={record['exit_code']}")
 PY
+exit "$result_exit"
