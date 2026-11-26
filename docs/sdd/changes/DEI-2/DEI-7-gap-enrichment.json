@@ -1,0 +1,17 @@
+{
+  "absent_outcome": "abstained",
+  "absent_repeat_outcome": "already_abstained",
+  "bounded_delta_version": "v0-gap-4a12269ebeb1",
+  "delta_records": 1,
+  "development_sha256": "6410a52795b158b8c4bde9a8d9d27b914ebfe8f686bb02152b399d4f51800c6a",
+  "live_ckan_read": true,
+  "observer": "Codex",
+  "outage_gap_status": "open",
+  "outage_outcome": "source_failure",
+  "repeat_outcome": "already_resolved",
+  "resolved_evidence_hash": "9df6e99ebf8284b5306379a1b0f0385802e618d37f32aee84fa0de3795fb4b82",
+  "resolved_source_id": "c48dc547-2328-56bc-a752-1b34b5705926",
+  "resolved_status": "resolved",
+  "source_failure_events": 1,
+  "utc": "2026-11-26T19:07:47.573572+00:00"
+}

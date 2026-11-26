@@ -1,0 +1,13 @@
+{
+  "mode": "one",
+  "observer": "Codex",
+  "results": [
+    {
+      "kind": "expected_abstention",
+      "outcome": "abstained",
+      "request_id": "dei12-abstain-0",
+      "status": 200
+    }
+  ],
+  "utc": "2026-11-26T20:16:27.212113+00:00"
+}

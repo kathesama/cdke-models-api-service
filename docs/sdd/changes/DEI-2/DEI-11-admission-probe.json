@@ -1,0 +1,29 @@
+{
+  "observer": "Codex",
+  "utc": "2026-11-26T20:32:58.208636+00:00",
+  "configuration": {
+    "api_instances": 1,
+    "api_workers_per_instance": 1,
+    "api_max_inflight": 3,
+    "gateway_running": 1,
+    "gateway_waiting": 1,
+    "gateway_wait_timeout_s": 2
+  },
+  "runtime": "delayed private fixture; no GPU inference claimed",
+  "status_codes": [
+    200,
+    504,
+    429,
+    200
+  ],
+  "error_codes": [
+    null,
+    "inference_queue_timeout",
+    "inference_queue_full",
+    null
+  ],
+  "gateway_rejected": 1,
+  "gateway_wait_timeouts": 1,
+  "api_metrics_before": "# TYPE cdke_api_requests_total counter\ncdke_api_requests_total 0\n# TYPE cdke_api_inflight gauge\ncdke_api_inflight 0\n# TYPE cdke_api_unavailable_total counter\ncdke_api_unavailable_total 0\n# TYPE cdke_api_health gauge\ncdke_api_health 1\n# TYPE cdke_api_abstentions_total counter\ncdke_api_abstentions_total 0\n# TYPE cdke_api_unresolved_gaps_total counter\ncdke_api_unresolved_gaps_total 0\n# TYPE cdke_api_answered_total counter\ncdke_api_answered_total 0\n# TYPE cdke_api_model_output_errors_total counter\ncdke_api_model_output_errors_total 0\n# TYPE cdke_api_admission_rejected_total counter\ncdke_api_admission_rejected_total 0\n# TYPE cdke_api_inference_queue_full_total counter\ncdke_api_inference_queue_full_total 0\n# TYPE cdke_api_inference_queue_timeout_total counter\ncdke_api_inference_queue_timeout_total 0\n# TYPE cdke_open_gaps gauge\ncdke_open_gaps 1\n# TYPE cdke_gap_store_available gauge\ncdke_gap_store_available 1\n",
+  "api_metrics_after": "# TYPE cdke_api_requests_total counter\ncdke_api_requests_total 4\n# TYPE cdke_api_inflight gauge\ncdke_api_inflight 0\n# TYPE cdke_api_unavailable_total counter\ncdke_api_unavailable_total 0\n# TYPE cdke_api_health gauge\ncdke_api_health 1\n# TYPE cdke_api_abstentions_total counter\ncdke_api_abstentions_total 0\n# TYPE cdke_api_unresolved_gaps_total counter\ncdke_api_unresolved_gaps_total 0\n# TYPE cdke_api_answered_total counter\ncdke_api_answered_total 2\n# TYPE cdke_api_model_output_errors_total counter\ncdke_api_model_output_errors_total 0\n# TYPE cdke_api_admission_rejected_total counter\ncdke_api_admission_rejected_total 0\n# TYPE cdke_api_inference_queue_full_total counter\ncdke_api_inference_queue_full_total 1\n# TYPE cdke_api_inference_queue_timeout_total counter\ncdke_api_inference_queue_timeout_total 1\n# TYPE cdke_open_gaps gauge\ncdke_open_gaps 1\n# TYPE cdke_gap_store_available gauge\ncdke_gap_store_available 1\n"
+}

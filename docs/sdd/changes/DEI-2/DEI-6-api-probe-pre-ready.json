@@ -1,0 +1,31 @@
+{
+  "checks": [
+    {
+      "answer": null,
+      "citations": [],
+      "error": null,
+      "gap_id": "9844905d-ae35-4a21-a8a0-1fcc7426d7b0",
+      "http_status": 200,
+      "outcome": "abstained",
+      "query_id": "D17",
+      "request_id": "dei6-d17"
+    },
+    {
+      "answer": null,
+      "citations": null,
+      "error": {
+        "code": "backend_unavailable",
+        "type": "infrastructure"
+      },
+      "gap_id": null,
+      "http_status": 503,
+      "outcome": null,
+      "query_id": "D01",
+      "request_id": "dei6-d01"
+    }
+  ],
+  "metrics_status": 200,
+  "observer": "Codex",
+  "requests_total_present": true,
+  "utc": "2026-11-26T19:43:36.604603+00:00"
+}

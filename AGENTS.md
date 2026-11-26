@@ -2,7 +2,13 @@
 
 ## Project context
 
-This repository is the reusable on-premise inference API for CDKE. Its current README names CPU embeddings, reranking, and GPU LLM generation through vLLM and gRPC. Inspect the actual code and task before choosing a stack, architecture, or checks; the repository is currently only a README.
+This repository owns the first, local CDKE delivery train under Jira DEI-2:
+the CDKE API and orchestration, CKAN corpus, PostgreSQL retrieval, evaluation,
+local persistence and the reusable inference gateway. Its current README only
+describes the inference API, CPU embeddings, reranking and GPU generation
+through vLLM and gRPC; no service code exists yet. The future UNLu repository
+is a cloud consumer and has separate stories after this local train. Inspect
+actual files and approved SPECs before choosing implementation details.
 
 ## Alexandria installation
 
@@ -17,7 +23,12 @@ entire rule-pack catalog by default.
 
 ## Work in this repository
 
-Follow this repository's explicit task scope and preserve existing files and untracked work. Keep this project's SPEC, PLAN, CHANGELOG, STATUS, SELF-REVIEW, tests, and evidence here under docs/sdd/changes/<change-id>/ when an SDD change is started. Use SPEC as the sole editable acceptance contract and obtain the required approval of its actual SPEC and PLAN before implementation. Read-only questions and small investigations do not require new SDD artifacts.
+Follow this repository's explicit task scope and preserve existing files
+and untracked work. Keep this project's SPEC, PLAN, CHANGELOG, STATUS,
+SELF-REVIEW, tests, and evidence here under docs/sdd/changes/<change-id>/
+when an SDD change is started. Use SPEC as the sole editable acceptance
+contract and obtain approval of its actual SPEC and PLAN before implementation.
+Read-only questions and small investigations do not require new SDD artifacts.
 
 Use the project's real build and test commands once they exist. Installed
 Alexandria content alone does not validate this repository; run the applicable

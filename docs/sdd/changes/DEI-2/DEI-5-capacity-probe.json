@@ -1,0 +1,19 @@
+{
+  "metrics": {
+    "cdke_gateway_inflight": 0.0,
+    "cdke_gateway_queued": 0.0,
+    "cdke_gateway_rejected": 2.0,
+    "cdke_gateway_runtime_available": 1.0,
+    "cdke_gateway_runtime_failures_total": 0.0,
+    "cdke_gateway_runtime_recoveries_total": 0.0,
+    "cdke_gateway_timeouts": 0.0
+  },
+  "observer": "Codex",
+  "phase": "capacity",
+  "status_codes": [
+    429,
+    200,
+    429
+  ],
+  "utc": "2026-11-26T18:20:18.883004+00:00"
+}

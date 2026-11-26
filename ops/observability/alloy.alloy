@@ -1,0 +1,17 @@
+local.file_match "cdke_api" {
+  path_targets = [
+    {__path__ = "/var/log/cdke/api.jsonl", job = "cdke-api"},
+  ]
+  sync_period = "5s"
+}
+
+loki.source.file "cdke_api" {
+  targets = local.file_match.cdke_api.targets
+  forward_to = [loki.write.local.receiver]
+}
+
+loki.write "local" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "command_validated": true,
+  "container_started_at": "2026-11-26T17:30:58.453895621Z",
+  "dtype": "bfloat16",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "host_bind": "127.0.0.1:18186",
+  "image_id": "sha256:4823596c11e8077ec69bd5ecf6520909610a76d7002a2aca7dc63efa5f6b6dc3",
+  "kv_cache_dtype": "bfloat16",
+  "manifest_sha256": "c32697af097296260b359dd71dda2c12f1fc3f645371f97875d5a9cbeedb8622",
+  "model_id": "pytorch/gemma-3-12b-it-INT4",
+  "observer": "Codex",
+  "quantization": "TorchAO INT4; vLLM quantization=torchao and Int4TilePackedTo4dTensor observed",
+  "revision": "f55137ff3ef4ca01d1cb97b924dd7c505cd38cc9",
+  "runtime_lock_sha256": "30aeedb785d9222def3d3b65483320bf23037daf97034232ce165dcb02a19a07",
+  "served_model_name": "gemma-3-12b-int4",
+  "utc": "2026-11-26T17:37:43.023280+00:00",
+  "weight_sha256": {
+    "model.safetensors": "5b360ed65d3e717442f78f9d278a7197d3e6c31a79be0ae267455c6f9848f360"
+  },
+  "weights_external_read_only": true,
+  "workload_sha256": "ab8ed200edc970928af907c3f7d1816173851090d0ac8a0eb02d570e1c43e9fd"
+}

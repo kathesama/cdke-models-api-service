@@ -1,0 +1,11 @@
+{
+  "observer": "Codex",
+  "utc": "2026-11-26T19:56:35.2701556Z",
+  "gap_count_before": 5,
+  "gap_count_after": 5,
+  "request_id": "dei6-outage-d01",
+  "event": "infrastructure_failure:GatewayUnavailable",
+  "no_new_gap": true,
+  "prompt_sha256": "ed583da349650a341aa742d119ab3118f4a019bf028b18987b2c6efeaca9db1b",
+  "api_image_id": "sha256:43355d84c38efedc769675adfaad1b7efb65645a2ea29c97069d38c8acbb4c97"
+}

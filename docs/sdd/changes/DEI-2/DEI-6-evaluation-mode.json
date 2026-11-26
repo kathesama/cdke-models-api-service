@@ -1,0 +1,44 @@
+{
+  "checks": {
+    "D01_v1": {
+      "body": {
+        "answer": "Subsecretar\u00eda de Ambiente [1]",
+        "citations": [
+          {
+            "corpus_version": "v1",
+            "id": "a3943d40bde351f029dcdcd33d4713e93df664a1f0aa45b07adeee4258bb3bfd",
+            "marker": "[1]",
+            "quote": "Dataset: Acceso a la informaci\u00f3n p\u00fablica. Publisher: Subsecretar\u00eda de Ambiente",
+            "source_hash": "9df6e99ebf8284b5306379a1b0f0385802e618d37f32aee84fa0de3795fb4b82",
+            "source_id": "c48dc547-2328-56bc-a752-1b34b5705926",
+            "source_url": "https://datos.gob.ar/api/3/action/package_show?id=acceso-a-la-informacion-publica"
+          }
+        ],
+        "corpus_version": "v1",
+        "degraded": false,
+        "gap_id": null,
+        "model": "qwen3-14b-awq",
+        "outcome": "answered",
+        "request_id": "dei6-eval-d01"
+      },
+      "status": 200
+    },
+    "D02_v0": {
+      "body": {
+        "answer": null,
+        "citations": [],
+        "corpus_version": "v0",
+        "degraded": false,
+        "gap_id": null,
+        "model": "qwen3-14b-awq",
+        "outcome": "abstained",
+        "request_id": "dei6-eval-d02"
+      },
+      "status": 200
+    }
+  },
+  "mode": "eval",
+  "observer": "Codex",
+  "utc": "2026-11-26T19:52:32.244014+00:00",
+  "valid": true
+}

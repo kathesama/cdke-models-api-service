@@ -1,0 +1,48 @@
+{
+  "observer": "Codex",
+  "utc": "2026-11-26T18:19:43.9520891Z",
+  "model_id": "ISTA-DASLab/gemma-3-12b-it-GPTQ-4b-128g",
+  "revision": "67efa0d967f006e11a06c1d6699bf74a8403a9ac",
+  "manifest_sha256": "03e083991e72c829e415098b33c181d190a510f0036330790ca68230e5c76e3d",
+  "workload_sha256": "ab8ed200edc970928af907c3f7d1816173851090d0ac8a0eb02d570e1c43e9fd",
+  "direct": {
+    "1": {
+      "count": 10,
+      "decode_tokens_per_second_mean": 150.5089486444857,
+      "latency_p50_s": 0.8961195249976299,
+      "latency_p95_s": 0.9213778732468199,
+      "ttft_p50_s": 0.053975768500095,
+      "ttft_p95_s": 0.06967203079911996
+    },
+    "2": {
+      "count": 20,
+      "decode_tokens_per_second_mean": 151.3728876475354,
+      "latency_p50_s": 0.9439794805002748,
+      "latency_p95_s": 0.9608388764499978,
+      "ttft_p50_s": 0.10567416249978123,
+      "ttft_p95_s": 0.11942609979996632
+    }
+  },
+  "gateway": {
+    "1": {
+      "count": 10,
+      "decode_tokens_per_second_mean": 148.27968915933948,
+      "latency_p50_s": 0.9248331275011878,
+      "latency_p95_s": 0.9491296638989297,
+      "ttft_p50_s": 0.06733362849990954,
+      "ttft_p95_s": 0.09412363599658416
+    },
+    "2": {
+      "count": 20,
+      "decode_tokens_per_second_mean": 149.48814399939644,
+      "latency_p50_s": 0.9799666330000036,
+      "latency_p95_s": 1.0333482500507671,
+      "ttft_p50_s": 0.1315141710001626,
+      "ttft_p95_s": 0.1876572955497977
+    }
+  },
+  "gateway_image_id": "sha256:22f7f58fcc400c5649aaf83096157424785478d62fc407f96fc2f04677e4167c",
+  "runtime_image_id": "sha256:4823596c11e8077ec69bd5ecf6520909610a76d7002a2aca7dc63efa5f6b6dc3",
+  "isolated_network": "cdke-dei5-runtime",
+  "gateway_port_published": false
+}

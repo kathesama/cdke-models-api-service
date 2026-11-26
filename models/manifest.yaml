@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "models": [
+    {
+      "id": "Qwen/Qwen3-14B-AWQ",
+      "folder": "Qwen3-14B-AWQ",
+      "served_model_name": "qwen3-14b-awq",
+      "revision": "31c69efc29464b6bb0aee1398b5a7b50a99340c3",
+      "license": "apache-2.0",
+      "license_url": "https://huggingface.co/Qwen/Qwen3-14B-AWQ/blob/31c69efc29464b6bb0aee1398b5a7b50a99340c3/LICENSE",
+      "quantization": "AWQ 4-bit, group size 128; Hugging Face config quant_method=awq",
+      "files": {
+        "model-00001-of-00002.safetensors": {
+          "size": 4988339832,
+          "sha256": "668eb0f1356638310db286f4819b223c12e3916934123f1a81b2b2c0e148c6a2"
+        },
+        "model-00002-of-00002.safetensors": {
+          "size": 4988350408,
+          "sha256": "c3c1625df80fe01211038bfa520629ebde6adf776556aa80cd49696d986d6657"
+        }
+      }
+    },
+    {
+      "id": "ISTA-DASLab/gemma-3-12b-it-GPTQ-4b-128g",
+      "folder": "gemma-3-12b-it-GPTQ-4b-128g",
+      "served_model_name": "gemma-3-12b-gptq-4b-128g",
+      "revision": "67efa0d967f006e11a06c1d6699bf74a8403a9ac",
+      "license": "gemma",
+      "license_url": "https://huggingface.co/ISTA-DASLab/gemma-3-12b-it-GPTQ-4b-128g/blob/67efa0d967f006e11a06c1d6699bf74a8403a9ac/README.md",
+      "base_model_terms_url": "https://gemma.ai/resources/terms/",
+      "quantization": "GPTQ 4-bit symmetric group size 128; compressed-tensors pack-quantized",
+      "files": {
+        "model-00001-of-00004.safetensors": {
+          "size": 1849663656,
+          "sha256": "625588781ce709aa10721fca85524c3dd46d265ee168db4c272c3186412c89da"
+        },
+        "model-00002-of-00004.safetensors": {
+          "size": 1849663928,
+          "sha256": "5027638035003b5cbfe974741a3eeff19ebede0634862afd0e82b32927412cb4"
+        },
+        "model-00003-of-00004.safetensors": {
+          "size": 1849663928,
+          "sha256": "b7adba493ede598bec007fe5575d7f9a6ea02d3fa6115fbb8081524948373cf8"
+        },
+        "model-00004-of-00004.safetensors": {
+          "size": 2856407704,
+          "sha256": "1b6819b0f74306bbec582d59e9563895b6805c7c200b19ebf93cb79042737244"
+        }
+      }
+    }
+  ]
+}

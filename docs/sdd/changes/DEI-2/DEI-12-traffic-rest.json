@@ -1,0 +1,31 @@
+{
+  "mode": "rest",
+  "observer": "Codex",
+  "results": [
+    {
+      "kind": "expected_abstention",
+      "outcome": "abstained",
+      "request_id": "dei12-abstain-1",
+      "status": 200
+    },
+    {
+      "kind": "expected_abstention",
+      "outcome": "abstained",
+      "request_id": "dei12-abstain-2",
+      "status": 200
+    },
+    {
+      "kind": "expected_abstention",
+      "outcome": "abstained",
+      "request_id": "dei12-abstain-3",
+      "status": 200
+    },
+    {
+      "error_type": "infrastructure",
+      "kind": "gateway_outage",
+      "request_id": "dei12-backend-outage",
+      "status": 503
+    }
+  ],
+  "utc": "2026-11-26T20:21:56.762781+00:00"
+}

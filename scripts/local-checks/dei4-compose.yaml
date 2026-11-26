@@ -1,0 +1,39 @@
+name: cdke-dei4-spike
+
+services:
+  api:
+    image: python:3.12-slim-bookworm
+    command: python /app/dei4_stub.py api
+    volumes:
+      - ./dei4_stub.py:/app/dei4_stub.py:ro
+    environment:
+      DEI4_TOKEN: ${DEI4_TOKEN:?ephemeral test identity required}
+    networks:
+      - front
+      - api_private
+    ports:
+      - 127.0.0.1:18184:8081
+  gateway:
+    image: python:3.12-slim-bookworm
+    command: python /app/dei4_stub.py gateway
+    volumes:
+      - ./dei4_stub.py:/app/dei4_stub.py:ro
+    environment:
+      DEI4_TOKEN: ${DEI4_TOKEN:?ephemeral test identity required}
+    networks:
+      - api_private
+      - runtime_private
+  runtime:
+    image: python:3.12-slim-bookworm
+    command: python /app/dei4_stub.py runtime
+    volumes:
+      - ./dei4_stub.py:/app/dei4_stub.py:ro
+    networks:
+      - runtime_private
+
+networks:
+  front: {}
+  api_private:
+    internal: true
+  runtime_private:
+    internal: true

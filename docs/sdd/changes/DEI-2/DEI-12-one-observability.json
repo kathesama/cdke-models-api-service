@@ -1,0 +1,23 @@
+{
+  "mode": "one",
+  "observer": "Codex",
+  "snapshot": {
+    "abstentions": 1.0,
+    "api_health": 1.0,
+    "backend_failures": 0.0,
+    "dashboard_uid": "cdke-local",
+    "datasource_uids": [
+      "loki",
+      "prometheus"
+    ],
+    "firing_alerts": [
+      "CDKEOpenGaps"
+    ],
+    "loki_records": 4,
+    "open_gaps": 1.0,
+    "panel_count": 5,
+    "target_up": 1.0
+  },
+  "utc": "2026-11-26T20:19:21.766182+00:00",
+  "valid": true
+}

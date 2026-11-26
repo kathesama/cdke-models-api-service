@@ -1,0 +1,22 @@
+{
+  "observer": "Codex",
+  "utc": "2026-11-26T20:34:10.407394+00:00",
+  "configuration": {
+    "api_instances": 1,
+    "api_workers_per_instance": 1,
+    "api_max_inflight": 1,
+    "gateway_running": 1,
+    "gateway_waiting": 1
+  },
+  "runtime": "delayed private fixture; no GPU inference claimed",
+  "status_codes": [
+    200,
+    429,
+    200
+  ],
+  "rejection_code": "api_capacity_full",
+  "api_admission_rejected": 1,
+  "api_inflight_after": 0,
+  "api_unavailable_after": 0,
+  "api_open_gaps_after": 1
+}

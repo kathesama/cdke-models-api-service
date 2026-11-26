@@ -1,0 +1,48 @@
+{
+  "observer": "Codex",
+  "utc": "2026-11-26T18:33:25.1283846Z",
+  "model_id": "Qwen/Qwen3-14B-AWQ",
+  "revision": "31c69efc29464b6bb0aee1398b5a7b50a99340c3",
+  "manifest_sha256": "03e083991e72c829e415098b33c181d190a510f0036330790ca68230e5c76e3d",
+  "workload_sha256": "ab8ed200edc970928af907c3f7d1816173851090d0ac8a0eb02d570e1c43e9fd",
+  "direct": {
+    "1": {
+      "count": 10,
+      "decode_tokens_per_second_mean": 144.94007111348725,
+      "latency_p50_s": 0.915959012501844,
+      "latency_p95_s": 0.940341591899778,
+      "ttft_p50_s": 0.04187257500234409,
+      "ttft_p95_s": 0.05956386049947468
+    },
+    "2": {
+      "count": 20,
+      "decode_tokens_per_second_mean": 144.05480645589745,
+      "latency_p50_s": 0.9615198304963997,
+      "latency_p95_s": 1.003332855150802,
+      "ttft_p50_s": 0.08358377949843998,
+      "ttft_p95_s": 0.10203393149531621
+    }
+  },
+  "gateway": {
+    "1": {
+      "count": 10,
+      "decode_tokens_per_second_mean": 143.5674892419352,
+      "latency_p50_s": 0.9449257689957449,
+      "latency_p95_s": 0.957352978050767,
+      "ttft_p50_s": 0.05838068799857865,
+      "ttft_p95_s": 0.07275576784850273
+    },
+    "2": {
+      "count": 20,
+      "decode_tokens_per_second_mean": 144.66741896322534,
+      "latency_p50_s": 0.9753333890002978,
+      "latency_p95_s": 0.9868062901969097,
+      "ttft_p50_s": 0.09446379100336344,
+      "ttft_p95_s": 0.10853434914715762
+    }
+  },
+  "gateway_image_id": "sha256:a8445df745aa31fc995453f29d5d72d0d3503e7cd382f359e74d5043452dea26",
+  "runtime_image_id": "sha256:4823596c11e8077ec69bd5ecf6520909610a76d7002a2aca7dc63efa5f6b6dc3",
+  "isolated_network": "cdke-dei5-runtime",
+  "gateway_port_published": false
+}

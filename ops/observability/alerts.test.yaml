@@ -1,0 +1,62 @@
+rule_files:
+  - alerts.yaml
+evaluation_interval: 10s
+tests:
+  - interval: 10s
+    input_series:
+      - series: 'cdke_api_unavailable_total{job="cdke-api-real"}'
+        values: '0 0 1+0x10'
+      - series: 'cdke_api_abstentions_total{job="cdke-api-real"}'
+        values: '0 1 2 3+0x9'
+      - series: 'cdke_api_requests_total{job="cdke-api-real"}'
+        values: '0 1 2 4+0x9'
+      - series: 'cdke_open_gaps{job="cdke-api-real"}'
+        values: '0 0 2 2 0+0x8'
+    alert_rule_test:
+      - eval_time: 10s
+        alertname: CDKEBackendUnavailable
+        exp_alerts: []
+      - eval_time: 30s
+        alertname: CDKEBackendUnavailable
+        exp_alerts:
+          - exp_labels: {job: cdke-api-real, severity: warning}
+            exp_annotations: {summary: Local CDKE dependency unavailable}
+      - eval_time: 30s
+        alertname: CDKEElevatedAbstention
+        exp_alerts:
+          - exp_labels: {job: cdke-api-real, severity: warning}
+            exp_annotations: {summary: Local CDKE abstention rate above 50 percent with at least three cases}
+      - eval_time: 30s
+        alertname: CDKEOpenGaps
+        exp_alerts:
+          - exp_labels: {job: cdke-api-real, severity: warning}
+            exp_annotations: {summary: Local CDKE has unresolved knowledge gaps}
+      - eval_time: 1m40s
+        alertname: CDKEBackendUnavailable
+        exp_alerts: []
+      - eval_time: 1m40s
+        alertname: CDKEElevatedAbstention
+        exp_alerts: []
+      - eval_time: 1m40s
+        alertname: CDKEOpenGaps
+        exp_alerts: []
+  - interval: 10s
+    input_series:
+      - series: 'cdke_api_unavailable_total{job="cdke-api-real"}'
+        values: '0 0 0 0 0'
+      - series: 'cdke_api_abstentions_total{job="cdke-api-real"}'
+        values: '0 1 1 1 1'
+      - series: 'cdke_api_requests_total{job="cdke-api-real"}'
+        values: '0 1 1 1 1'
+      - series: 'cdke_open_gaps{job="cdke-api-real"}'
+        values: '0 0 0 0 0'
+    alert_rule_test:
+      - eval_time: 30s
+        alertname: CDKEBackendUnavailable
+        exp_alerts: []
+      - eval_time: 30s
+        alertname: CDKEElevatedAbstention
+        exp_alerts: []
+      - eval_time: 30s
+        alertname: CDKEOpenGaps
+        exp_alerts: []

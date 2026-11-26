@@ -1,0 +1,15 @@
+{
+  "uid": "cdke-local",
+  "title": "CDKE Local",
+  "schemaVersion": 40,
+  "version": 1,
+  "refresh": "5s",
+  "time": {"from": "now-15m", "to": "now"},
+  "panels": [
+    {"id": 1, "title": "API process health", "type": "stat", "gridPos": {"h": 7, "w": 6, "x": 0, "y": 0}, "datasource": {"type": "prometheus", "uid": "prometheus"}, "targets": [{"expr": "cdke_api_health{job=\"cdke-api-real\"}", "refId": "A"}]},
+    {"id": 2, "title": "Backend unavailable", "type": "timeseries", "gridPos": {"h": 7, "w": 6, "x": 6, "y": 0}, "datasource": {"type": "prometheus", "uid": "prometheus"}, "targets": [{"expr": "increase(cdke_api_unavailable_total{job=\"cdke-api-real\"}[5m])", "refId": "A"}]},
+    {"id": 3, "title": "CDKE abstention fraction", "type": "timeseries", "gridPos": {"h": 7, "w": 6, "x": 12, "y": 0}, "datasource": {"type": "prometheus", "uid": "prometheus"}, "targets": [{"expr": "increase(cdke_api_abstentions_total{job=\"cdke-api-real\"}[5m]) / clamp_min(increase(cdke_api_requests_total{job=\"cdke-api-real\"}[5m]), 1)", "refId": "A"}]},
+    {"id": 4, "title": "Open knowledge gaps", "type": "stat", "gridPos": {"h": 7, "w": 6, "x": 18, "y": 0}, "datasource": {"type": "prometheus", "uid": "prometheus"}, "targets": [{"expr": "cdke_open_gaps{job=\"cdke-api-real\"}", "refId": "A"}]},
+    {"id": 5, "title": "Correlated CDKE events", "type": "logs", "gridPos": {"h": 10, "w": 24, "x": 0, "y": 7}, "datasource": {"type": "loki", "uid": "loki"}, "targets": [{"expr": "{job=\"cdke-api\"} | json", "refId": "A"}]}
+  ]
+}

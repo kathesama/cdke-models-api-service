@@ -1,0 +1,25 @@
+{
+  "command_validated": true,
+  "container_started_at": "2026-11-26T17:59:57.394057123Z",
+  "dtype": "bfloat16",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "host_bind": "127.0.0.1:18186",
+  "image_id": "sha256:4823596c11e8077ec69bd5ecf6520909610a76d7002a2aca7dc63efa5f6b6dc3",
+  "kv_cache_dtype": "bfloat16",
+  "manifest_sha256": "03e083991e72c829e415098b33c181d190a510f0036330790ca68230e5c76e3d",
+  "model_id": "ISTA-DASLab/gemma-3-12b-it-GPTQ-4b-128g",
+  "observer": "Codex",
+  "quantization": "compressed-tensors GPTQ symmetric 4-bit group 128; vLLM CompressedTensorsWNA16 and MarlinLinearKernel observed",
+  "revision": "67efa0d967f006e11a06c1d6699bf74a8403a9ac",
+  "runtime_lock_sha256": "9c32634846da854647b4428dbec5af28705fa322c90c472840917c3f2522ca7a",
+  "served_model_name": "gemma-3-12b-gptq-4b-128g",
+  "utc": "2026-11-26T18:05:01.086897+00:00",
+  "weight_sha256": {
+    "model-00001-of-00004.safetensors": "625588781ce709aa10721fca85524c3dd46d265ee168db4c272c3186412c89da",
+    "model-00002-of-00004.safetensors": "5027638035003b5cbfe974741a3eeff19ebede0634862afd0e82b32927412cb4",
+    "model-00003-of-00004.safetensors": "b7adba493ede598bec007fe5575d7f9a6ea02d3fa6115fbb8081524948373cf8",
+    "model-00004-of-00004.safetensors": "1b6819b0f74306bbec582d59e9563895b6805c7c200b19ebf93cb79042737244"
+  },
+  "weights_external_read_only": true,
+  "workload_sha256": "ab8ed200edc970928af907c3f7d1816173851090d0ac8a0eb02d570e1c43e9fd"
+}

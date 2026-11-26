@@ -1,0 +1,18 @@
+{
+  "device": "cuda",
+  "dimensions": 384,
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "local_files_only": true,
+  "manifest_sha256": "491195749e4b2decf59e737431e6eb35d0500a406eabbaedf307ff3bc1552cc7",
+  "model_id": "intfloat/multilingual-e5-small",
+  "observer": "Codex",
+  "passage_norm": 1.0,
+  "query_norm": 1.0,
+  "query_passage_cosine": 0.9059284112049305,
+  "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "torch": "2.10.0+cu128",
+  "transformers": "4.57.3",
+  "utc": "2026-11-26T18:25:44.100421+00:00",
+  "weight_integrity_checked": true,
+  "weight_sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477"
+}

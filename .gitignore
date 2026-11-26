@@ -1,4 +1,7 @@
 /.idea/
+/.env
+.pytest_cache/
+__pycache__/
 # >>> alisd managed >>>
 .alisd/*
 !.alisd/project.json

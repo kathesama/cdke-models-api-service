@@ -1,0 +1,29 @@
+{
+  "absence_scope": "Exact dataset titles absent from the complete paginated public CKAN catalog snapshot, not a claim about arbitrary data resources",
+  "catalog_count": 1293,
+  "catalog_pages": [
+    {
+      "items": 1000,
+      "sha256": "06681ae01367f40bb7792633ffe4b2566830dbac7a07bedd5874a4f2a33600e4",
+      "url": "https://datos.gob.ar/api/3/action/package_search?rows=1000&start=0&sort=name+asc"
+    },
+    {
+      "items": 293,
+      "sha256": "297248a072283e706abcf9388c52f5ef64858e3e162f8a66366a564021a51a22",
+      "url": "https://datos.gob.ar/api/3/action/package_search?rows=1000&start=1000&sort=name+asc"
+    }
+  ],
+  "files_sha256": {
+    "catalog.json": "f0e4450e1695121b48863089ac3cac0ab0021018694195d95865ace140805bb2",
+    "development.json": "6410a52795b158b8c4bde9a8d9d27b914ebfe8f686bb02152b399d4f51800c6a",
+    "final.json": "a23740167d73d23fa563bb6cd0f5765613cb18c47719652e66600c66035aab6e",
+    "sources.json": "3aed741a08c5052c8700930e1d28969559ceac6f956f89c94e1d16cb3b52cf7c"
+  },
+  "portal": "https://datos.gob.ar",
+  "portal_about": "https://datos.gob.ar/about",
+  "portal_identity": "Portal Nacional de Datos Publicos (Argentina), CKAN catalog",
+  "rubric_sha256": "2891ad19af4b215350bd2c82920ee50f24d032968b84457ed62e5f2a4abc1a96",
+  "selection": "36 evenly spaced by normalized title among active, public, CC BY 4.0 datasets with all three metadata fields",
+  "snapshot_utc": "2026-11-26T11:22:27.894231+00:00",
+  "version": "DEI-36-v1"
+}

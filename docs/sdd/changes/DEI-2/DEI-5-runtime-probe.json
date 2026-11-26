@@ -1,0 +1,49 @@
+{
+  "observer": "Codex",
+  "observed_utc": "2026-11-26T16:48:12.375922+00:00",
+  "approved_bundle_sha256": "c75457cae027371e8547c23fd78252f308199913b457fc77f530d4ae4d78aedb",
+  "branch": "feat/DEI-2-local-cdke",
+  "checks": [
+    {
+      "command": "docker pull vllm/vllm-openai:v0.32.0",
+      "exit_code": 0,
+      "observed_digest": "sha256:befccf0e7e4089aa23926bb6f887a85c0d46c2a99e6de5c5ffdf5cb7957c5b34"
+    },
+    {
+      "command": "docker build --pull=false --no-cache -f ops/runtime/Dockerfile.vllm -t cdke-vllm:0.32.0-torchao0.18.0 ops/runtime",
+      "exit_code": 0,
+      "build_context_bytes": 323,
+      "local_image_id": "sha256:4823596c11e8077ec69bd5ecf6520909610a76d7002a2aca7dc63efa5f6b6dc3"
+    },
+    {
+      "command": "docker run --rm --network none --gpus all -e CUDA_DEVICE_ORDER=PCI_BUS_ID -e CUDA_VISIBLE_DEVICES=1 --entrypoint /usr/bin/python3 cdke-vllm:0.32.0-torchao0.18.0 -c <version-and-device-probe>",
+      "exit_code": 0,
+      "python": "3.12.3",
+      "vllm": "0.32.0",
+      "pytorch": "2.13.0+cu130",
+      "torchao": "0.18.0",
+      "triton": "3.7.1",
+      "transformers": "5.19.0",
+      "pytorch_cuda": "13.0",
+      "device_count": 1,
+      "device": "NVIDIA GeForce RTX 5090",
+      "compute_capability": [12, 0]
+    },
+    {
+      "command": "docker run --rm --network none --entrypoint /bin/sh cdke-vllm:0.32.0-torchao0.18.0 -c <nvcc-and-cuda-version-probe>",
+      "exit_code": 0,
+      "cuda_container_version": "13.0.2",
+      "nvcc": "13.0.88"
+    },
+    {
+      "command": "wsl.exe -d Ubuntu -- bash -lc 'cd <cdke-repository> && bash scripts/local-checks/probe-host.sh'",
+      "exit_code": 0,
+      "windows_nvidia_driver": "617.14",
+      "wsl_nvidia_driver": "617.14",
+      "wsl_kernel": "6.6.87.2-microsoft-standard-WSL2",
+      "docker_server": "29.9.3"
+    }
+  ],
+  "model_loads_completed": false,
+  "benchmark_completed": false
+}

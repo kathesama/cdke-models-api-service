@@ -1,0 +1,10 @@
+{
+  "decision": "exact_title_and_labeled_field_and_cosine",
+  "development_sha256": "6410a52795b158b8c4bde9a8d9d27b914ebfe8f686bb02152b399d4f51800c6a",
+  "embedding_model_id": "intfloat/multilingual-e5-small",
+  "embedding_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "negative_count": 8,
+  "positive_count": 16,
+  "retrieval_limit": 20,
+  "similarity_threshold": 0.842
+}

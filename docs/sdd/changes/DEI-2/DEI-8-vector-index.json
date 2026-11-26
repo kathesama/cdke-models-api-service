@@ -1,0 +1,25 @@
+{
+  "counts": {
+    "v0": {
+      "embedded": 667,
+      "newly_embedded": 667,
+      "records": 667
+    },
+    "v1": {
+      "embedded": 2659,
+      "newly_embedded": 2659,
+      "records": 2659
+    }
+  },
+  "device": "cuda",
+  "elapsed_s": 29.456,
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "manifest_sha256": "491195749e4b2decf59e737431e6eb35d0500a406eabbaedf307ff3bc1552cc7",
+  "model_id": "intfloat/multilingual-e5-small",
+  "observer": "Codex",
+  "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "sample_dimensions": 384,
+  "sample_norm": 1.000000005058259,
+  "utc": "2026-11-26T16:13:28.032794-03:00",
+  "weight_sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477"
+}

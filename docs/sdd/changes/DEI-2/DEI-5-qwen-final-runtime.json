@@ -1,0 +1,23 @@
+{
+  "command_validated": true,
+  "container_started_at": "2026-11-26T18:08:08.612839215Z",
+  "dtype": "bfloat16",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "host_bind": "127.0.0.1:18186",
+  "image_id": "sha256:4823596c11e8077ec69bd5ecf6520909610a76d7002a2aca7dc63efa5f6b6dc3",
+  "kv_cache_dtype": "bfloat16",
+  "manifest_sha256": "03e083991e72c829e415098b33c181d190a510f0036330790ca68230e5c76e3d",
+  "model_id": "Qwen/Qwen3-14B-AWQ",
+  "observer": "Codex",
+  "quantization": "AWQ 4-bit; vLLM AutoAWQMarlinLinearMethod and MarlinLinearKernel observed",
+  "revision": "31c69efc29464b6bb0aee1398b5a7b50a99340c3",
+  "runtime_lock_sha256": "9c32634846da854647b4428dbec5af28705fa322c90c472840917c3f2522ca7a",
+  "served_model_name": "qwen3-14b-awq",
+  "utc": "2026-11-26T18:13:44.184606+00:00",
+  "weight_sha256": {
+    "model-00001-of-00002.safetensors": "668eb0f1356638310db286f4819b223c12e3916934123f1a81b2b2c0e148c6a2",
+    "model-00002-of-00002.safetensors": "c3c1625df80fe01211038bfa520629ebde6adf776556aa80cd49696d986d6657"
+  },
+  "weights_external_read_only": true,
+  "workload_sha256": "ab8ed200edc970928af907c3f7d1816173851090d0ac8a0eb02d570e1c43e9fd"
+}

@@ -1,0 +1,26 @@
+{
+  "http_status": 200,
+  "observer": "Codex",
+  "query_id": "D02",
+  "result": {
+    "answer": "R/P3M [1]",
+    "citations": [
+      {
+        "corpus_version": "v0-gap-b07fed58977c",
+        "id": "489b45844a2bc7f1133a839542afbd1ac045b7163523138bc6ed06728e6d364b",
+        "marker": "[1]",
+        "quote": "Dataset: Ambiente y demarcaci\u00f3n - Gesti\u00f3n de residuos. Update periodicity: R/P3M",
+        "source_hash": "534dd82021dc77c3820c45f68d7166b615ab5a70d0369b4fca8d7d9001f7d676",
+        "source_id": "c2107335-e412-59fd-90f6-bdb2fc7b2e65",
+        "source_url": "https://datos.gob.ar/api/3/action/package_show?id=ambiente-y-demarcacion-gestion-de-residuos"
+      }
+    ],
+    "corpus_version": "v0-gap-b07fed58977c",
+    "degraded": false,
+    "gap_id": "6750b091-aa85-448f-b52a-d94dfce9ce76",
+    "model": "qwen3-14b-awq",
+    "outcome": "answered",
+    "request_id": "dei6-d02"
+  },
+  "utc": "2026-11-26T19:50:41.634312+00:00"
+}

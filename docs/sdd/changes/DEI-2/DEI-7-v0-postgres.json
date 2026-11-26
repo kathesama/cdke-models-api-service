@@ -1,0 +1,12 @@
+{
+  "corpus_version": "v0",
+  "db_image_id": "sha256:484e838076e04939d27d3e176e91c86eea96236126023be8d3059761122e579f",
+  "expected_rows": 667,
+  "index_sha256": "462a1b9ceddaf16b4b39feef7aad97b77db99bb6fa8fdf4846feff9bd68d79a7",
+  "manifest_sha256": "56b35da014467d37e9b7d194d3b7539a41f6551423dbf60e4ad1993b002e88da",
+  "observed_rows": 667,
+  "observer": "Codex",
+  "source_snapshot_id": "ckan-20261126-local-v0",
+  "transaction_committed": true,
+  "utc": "2026-11-26T18:59:36.638462+00:00"
+}

@@ -1,0 +1,33 @@
+{
+  "manifest_sha256": "c32697af097296260b359dd71dda2c12f1fc3f645371f97875d5a9cbeedb8622",
+  "model": "pytorch/gemma-3-12b-it-INT4",
+  "observer": "Codex",
+  "reason": "generated only pad token ID 0; no visible answer",
+  "revision": "f55137ff3ef4ca01d1cb97b924dd7c505cd38cc9",
+  "runtime_lock_sha256": "30aeedb785d9222def3d3b65483320bf23037daf97034232ce165dcb02a19a07",
+  "served_model": "gemma-3-12b-int4",
+  "text": "<pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad>",
+  "token_ids": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "usage": {
+    "completion_tokens": 12,
+    "completion_tokens_details": null,
+    "prompt_tokens": 22,
+    "prompt_tokens_details": null,
+    "total_tokens": 34
+  },
+  "utc": "2026-11-26T17:40:27.907342+00:00",
+  "valid_for_benchmark": false
+}

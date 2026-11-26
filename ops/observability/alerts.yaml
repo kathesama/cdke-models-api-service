@@ -1,0 +1,24 @@
+groups:
+  - name: cdke-local
+    rules:
+      - alert: CDKEBackendUnavailable
+        expr: increase(cdke_api_unavailable_total{job="cdke-api-real"}[1m]) >= 1
+        for: 0s
+        labels:
+          severity: warning
+        annotations:
+          summary: Local CDKE dependency unavailable
+      - alert: CDKEElevatedAbstention
+        expr: increase(cdke_api_abstentions_total{job="cdke-api-real"}[1m]) >= 3 and increase(cdke_api_abstentions_total{job="cdke-api-real"}[1m]) / clamp_min(increase(cdke_api_requests_total{job="cdke-api-real"}[1m]), 1) > 0.5
+        for: 0s
+        labels:
+          severity: warning
+        annotations:
+          summary: Local CDKE abstention rate above 50 percent with at least three cases
+      - alert: CDKEOpenGaps
+        expr: cdke_open_gaps{job="cdke-api-real"} > 0
+        for: 0s
+        labels:
+          severity: warning
+        annotations:
+          summary: Local CDKE has unresolved knowledge gaps

@@ -1,0 +1,18 @@
+{
+  "checks": {
+    "D01_v1": {
+      "body": {
+        "error": {
+          "code": "backend_unavailable",
+          "type": "infrastructure"
+        },
+        "request_id": "dei6-outage-d01"
+      },
+      "status": 503
+    }
+  },
+  "mode": "outage",
+  "observer": "Codex",
+  "utc": "2026-11-26T19:53:11.592035+00:00",
+  "valid": true
+}

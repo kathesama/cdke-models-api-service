@@ -1,0 +1,246 @@
+name: cdke-local
+
+services:
+  proxy:
+    image: nginxinc/nginx-unprivileged:1.27-alpine
+    volumes:
+      - type: bind
+        source: ../proxy/nginx.conf
+        target: /etc/nginx/nginx.conf
+        read_only: true
+    ports:
+      - 127.0.0.1:18185:8080
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, wget, -qO-, "http://127.0.0.1:8080/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    networks:
+      - front
+      - api_private
+    mem_limit: 256m
+    cpus: 1
+    restart: unless-stopped
+
+  api:
+    image: python:3.12-slim-bookworm
+    command: python /app/dei4_stub.py api
+    volumes:
+      - type: bind
+        source: ../../scripts/local-checks/dei4_stub.py
+        target: /app/dei4_stub.py
+        read_only: true
+    environment:
+      DEI4_TOKEN_FILE: /run/secrets/gateway_token
+    secrets:
+      - gateway_token
+    depends_on:
+      gateway:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8081/healthz', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    networks:
+      - api_private
+      - db_private
+    mem_limit: 512m
+    cpus: 1
+    restart: unless-stopped
+
+  gateway:
+    image: python:3.12-slim-bookworm
+    command: python /app/dei4_stub.py gateway
+    volumes:
+      - type: bind
+        source: ../../scripts/local-checks/dei4_stub.py
+        target: /app/dei4_stub.py
+        read_only: true
+    environment:
+      DEI4_TOKEN_FILE: /run/secrets/gateway_token
+    secrets:
+      - gateway_token
+    depends_on:
+      runtime:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    networks:
+      - api_private
+      - runtime_private
+    mem_limit: 512m
+    cpus: 1
+    restart: unless-stopped
+
+  runtime:
+    image: python:3.12-slim-bookworm
+    command: python /app/dei4_stub.py runtime
+    volumes:
+      - type: bind
+        source: ../../scripts/local-checks/dei4_stub.py
+        target: /app/dei4_stub.py
+        read_only: true
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8082/healthz', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    networks:
+      - runtime_private
+    mem_limit: 512m
+    cpus: 1
+    restart: unless-stopped
+
+  db:
+    image: pgvector/pgvector@sha256:484e838076e04939d27d3e176e91c86eea96236126023be8d3059761122e579f
+    environment:
+      POSTGRES_USER: cdke
+      POSTGRES_DB: cdke
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets:
+      - postgres_password
+    volumes:
+      - type: bind
+        source: ${PERSISTENCE_ROOT:?external persistence root required}/cdke/postgres
+        target: /var/lib/postgresql/data
+      - type: bind
+        source: ../../db/migrations
+        target: /migrations
+        read_only: true
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U cdke -d cdke"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    networks:
+      - db_private
+    mem_limit: 8g
+    cpus: 4
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v2.50.1
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.path=/prometheus"]
+    volumes:
+      - type: bind
+        source: ../observability/prometheus.yml
+        target: /etc/prometheus/prometheus.yml
+        read_only: true
+      - type: bind
+        source: ../observability/alerts.yaml
+        target: /etc/prometheus/alerts.yaml
+        read_only: true
+      - type: bind
+        source: ${PERSISTENCE_ROOT:?external persistence root required}/cdke/prometheus
+        target: /prometheus
+    depends_on:
+      - proxy
+    healthcheck:
+      test: [CMD, wget, -qO-, "http://127.0.0.1:9090/-/healthy"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    networks:
+      - front
+    mem_limit: 1g
+    cpus: 1
+    restart: unless-stopped
+
+  loki:
+    image: grafana/loki:3.0.0
+    command: ["--config.file=/etc/loki/local.yaml"]
+    volumes:
+      - type: bind
+        source: ../observability/loki.yaml
+        target: /etc/loki/local.yaml
+        read_only: true
+      - type: bind
+        source: ${PERSISTENCE_ROOT:?external persistence root required}/cdke/loki
+        target: /loki
+    networks:
+      - front
+    mem_limit: 1g
+    cpus: 1
+    restart: unless-stopped
+
+  alloy:
+    image: grafana/alloy:v1.0.0
+    command: ["run", "--storage.path=/var/lib/alloy", "/etc/alloy/config.alloy"]
+    volumes:
+      - type: bind
+        source: ../observability/alloy.alloy
+        target: /etc/alloy/config.alloy
+        read_only: true
+      - type: bind
+        source: ${PERSISTENCE_ROOT:?external persistence root required}/cdke/logs
+        target: /var/log/cdke
+        read_only: true
+      - type: bind
+        source: ${PERSISTENCE_ROOT:?external persistence root required}/cdke/alloy
+        target: /var/lib/alloy
+    depends_on:
+      - loki
+    networks:
+      - front
+    mem_limit: 512m
+    cpus: 1
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana@sha256:2d1f9ae67c1778d33e291d4c3c759cd8b650e67491f02533499eb950e075eeb5
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD__FILE: /run/secrets/grafana_admin_password
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+    secrets:
+      - grafana_admin_password
+    volumes:
+      - type: bind
+        source: ../observability/grafana/datasources.yaml
+        target: /etc/grafana/provisioning/datasources/cdke.yaml
+        read_only: true
+      - type: bind
+        source: ../observability/grafana/dashboards.yaml
+        target: /etc/grafana/provisioning/dashboards/cdke.yaml
+        read_only: true
+      - type: bind
+        source: ../observability/grafana/cdke-local.json
+        target: /etc/grafana/dashboards/cdke-local.json
+        read_only: true
+      - type: bind
+        source: ${PERSISTENCE_ROOT:?external persistence root required}/cdke/grafana
+        target: /var/lib/grafana
+    ports:
+      - 127.0.0.1:18187:3000
+    depends_on:
+      - prometheus
+      - loki
+    networks:
+      - front
+    mem_limit: 1g
+    cpus: 1
+    restart: unless-stopped
+
+secrets:
+  postgres_password:
+    file: ${PERSISTENCE_ROOT:?external persistence root required}/cdke/secrets/postgres_password
+  gateway_token:
+    file: ${PERSISTENCE_ROOT:?external persistence root required}/cdke/secrets/gateway_token
+  grafana_admin_password:
+    file: ${PERSISTENCE_ROOT:?external persistence root required}/cdke/secrets/grafana_admin_password
+
+networks:
+  front: {}
+  api_private:
+    internal: true
+  runtime_private:
+    internal: true
+  db_private:
+    internal: true

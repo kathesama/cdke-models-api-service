@@ -1,0 +1,218 @@
+{
+  "model_id": "intfloat/multilingual-e5-small",
+  "observer": "Codex",
+  "results": [
+    {
+      "candidate_count": 20,
+      "corpus_version": "v0",
+      "expected_source_rank": 1,
+      "query_id": "D01",
+      "top": [
+        {
+          "record_id": "03f866e048785f95f4537c7181e89c7826b4382cad9dc51aadc55eba9c531edd",
+          "rrf_score": 0.01639344262295082,
+          "source_id": "c48dc547-2328-56bc-a752-1b34b5705926",
+          "text_rank": null,
+          "text_score": null,
+          "vector_rank": 1,
+          "vector_score": 0.8654775023460388
+        },
+        {
+          "record_id": "3027e97c5302261ff3397e62500d74bedb7ae8e8e1effc522fba6c1d90d2ba89",
+          "rrf_score": 0.016129032258064516,
+          "source_id": "fc4aea8a-53f7-5876-8b03-de54c6e0b910",
+          "text_rank": null,
+          "text_score": null,
+          "vector_rank": 2,
+          "vector_score": 0.8601524829864502
+        },
+        {
+          "record_id": "63776808a6520b60cd3d5a0c32728da8c4a6cfd07c412336c80b7c8e7aae7231",
+          "rrf_score": 0.015873015873015872,
+          "source_id": "02eabc71-7646-57a4-aee7-f820401e520a",
+          "text_rank": null,
+          "text_score": null,
+          "vector_rank": 3,
+          "vector_score": 0.8538038730621338
+        }
+      ]
+    },
+    {
+      "candidate_count": 20,
+      "corpus_version": "v1",
+      "expected_source_rank": 3,
+      "query_id": "D01",
+      "top": [
+        {
+          "record_id": "0c8690a6d0edacd56d34bd9ba0ee5f3a75d5b25afbb563c886dadb4645c33776",
+          "rrf_score": 0.01639344262295082,
+          "source_id": "fc4aea8a-53f7-5876-8b03-de54c6e0b910",
+          "text_rank": null,
+          "text_score": null,
+          "vector_rank": 1,
+          "vector_score": 0.8786793351173401
+        },
+        {
+          "record_id": "c571743b5ed9e180e32e5a468ae58a15cb211334e427a08a49c389a625909acd",
+          "rrf_score": 0.016129032258064516,
+          "source_id": "02eabc71-7646-57a4-aee7-f820401e520a",
+          "text_rank": null,
+          "text_score": null,
+          "vector_rank": 2,
+          "vector_score": 0.8740909099578857
+        },
+        {
+          "record_id": "134b16c4c19a0debea7326a24b8d0815e994eeda0cbe75c71d15271b4f2628ce",
+          "rrf_score": 0.015873015873015872,
+          "source_id": "c48dc547-2328-56bc-a752-1b34b5705926",
+          "text_rank": null,
+          "text_score": null,
+          "vector_rank": 3,
+          "vector_score": 0.8654775023460388
+        }
+      ]
+    },
+    {
+      "candidate_count": 20,
+      "corpus_version": "v0",
+      "expected_source_rank": 1,
+      "query_id": "D02",
+      "top": [
+        {
+          "record_id": "2e84aaf00dd707e105245e21185a70e89daf728383181ec63dd637639a1555c1",
+          "rrf_score": 0.01639344262295082,
+          "source_id": "c2107335-e412-59fd-90f6-bdb2fc7b2e65",
+          "text_rank": null,
+          "text_score": null,
+          "vector_rank": 1,
+          "vector_score": 0.844283138385921
+        },
+        {
+          "record_id": "08aa3e457a75ca8df0ea00f55eebb76bb569972ebc51e248c2f4faaafd83b40a",
+          "rrf_score": 0.016129032258064516,
+          "source_id": "4181ba12-2624-57e4-8d66-91e26a53691b",
+          "text_rank": null,
+          "text_score": null,
+          "vector_rank": 2,
+          "vector_score": 0.8368250824913348
+        },
+        {
+          "record_id": "fe0482cc72d6e6c06ef2e74ab410520a1928901a9620f124ec7a8033e66a2c2b",
+          "rrf_score": 0.015873015873015872,
+          "source_id": "5c677a7e-5316-5c98-bd36-74bd25c5446a",
+          "text_rank": null,
+          "text_score": null,
+          "vector_rank": 3,
+          "vector_score": 0.8227416382585994
+        }
+      ]
+    },
+    {
+      "candidate_count": 20,
+      "corpus_version": "v1",
+      "expected_source_rank": 1,
+      "query_id": "D02",
+      "top": [
+        {
+          "record_id": "669e7eba3b8d8997e1cfd60300eacba6d4f75a41f75bfb21c434f7bc256a8709",
+          "rrf_score": 0.01639344262295082,
+          "source_id": "c2107335-e412-59fd-90f6-bdb2fc7b2e65",
+          "text_rank": null,
+          "text_score": null,
+          "vector_rank": 1,
+          "vector_score": 0.8763806297552226
+        },
+        {
+          "record_id": "b00a3281fb56b294d49decf5a96054a25535880d88f71514c396ca961a4f2f39",
+          "rrf_score": 0.016129032258064516,
+          "source_id": "4181ba12-2624-57e4-8d66-91e26a53691b",
+          "text_rank": null,
+          "text_score": null,
+          "vector_rank": 2,
+          "vector_score": 0.8521341769615322
+        },
+        {
+          "record_id": "75ddbe57d24f34739b0c6ad0a199133b06c4ae57ce2bf885e48a84f2f71c0b5d",
+          "rrf_score": 0.015873015873015872,
+          "source_id": "84ceb595-1027-5578-a4f9-4a35e30a05bb",
+          "text_rank": null,
+          "text_score": null,
+          "vector_rank": 3,
+          "vector_score": 0.8511685817737248
+        }
+      ]
+    },
+    {
+      "candidate_count": 20,
+      "corpus_version": "v0",
+      "expected_source_rank": 1,
+      "query_id": "D03",
+      "top": [
+        {
+          "record_id": "a15072cbee75a4c321779fef81661d6964b7c7dda3e9f004546de81f868f6961",
+          "rrf_score": 0.01639344262295082,
+          "source_id": "7957fe97-5c9b-5b2b-b595-d77b75571b1e",
+          "text_rank": null,
+          "text_score": null,
+          "vector_rank": 1,
+          "vector_score": 0.8774193525314331
+        },
+        {
+          "record_id": "486c4dd0d083a870d5431680c8a47e27e2bcb9c999a4ae900d5fe7fdb30a5f5c",
+          "rrf_score": 0.016129032258064516,
+          "source_id": "bbfa5578-9357-573f-827e-6eee67bbb135",
+          "text_rank": null,
+          "text_score": null,
+          "vector_rank": 2,
+          "vector_score": 0.8469874262809753
+        },
+        {
+          "record_id": "dbb9ffd2035997cac3a3efa32a011c68b6eb27fa845447f5cf3339efa00ea400",
+          "rrf_score": 0.015873015873015872,
+          "source_id": "8f0abdc9-ead3-5155-9849-4f425b6f8292",
+          "text_rank": null,
+          "text_score": null,
+          "vector_rank": 3,
+          "vector_score": 0.8452063798904419
+        }
+      ]
+    },
+    {
+      "candidate_count": 20,
+      "corpus_version": "v1",
+      "expected_source_rank": 1,
+      "query_id": "D03",
+      "top": [
+        {
+          "record_id": "adcd3515ecb33570918467674eebdcb67c136744a83d16cd13171161ea3b842e",
+          "rrf_score": 0.01639344262295082,
+          "source_id": "7957fe97-5c9b-5b2b-b595-d77b75571b1e",
+          "text_rank": null,
+          "text_score": null,
+          "vector_rank": 1,
+          "vector_score": 0.9079069495201111
+        },
+        {
+          "record_id": "a4f518034bbcfdc0e30b551038ff8b39410ce851b99cbaa972dc273f31d71544",
+          "rrf_score": 0.016129032258064516,
+          "source_id": "7957fe97-5c9b-5b2b-b595-d77b75571b1e",
+          "text_rank": null,
+          "text_score": null,
+          "vector_rank": 2,
+          "vector_score": 0.9014008313834919
+        },
+        {
+          "record_id": "985dcca890bcdc8f4e74853de1081db2c385d3f4dbe34f1812186d6709875e14",
+          "rrf_score": 0.015873015873015872,
+          "source_id": "7957fe97-5c9b-5b2b-b595-d77b75571b1e",
+          "text_rank": null,
+          "text_score": null,
+          "vector_rank": 3,
+          "vector_score": 0.8853172659873962
+        }
+      ]
+    }
+  ],
+  "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "utc": "2026-11-26T19:19:25.087073+00:00"
+}

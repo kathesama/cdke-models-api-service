@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "models": [
+    {
+      "id": "intfloat/multilingual-e5-small",
+      "folder": "multilingual-e5-small",
+      "served_model_name": "multilingual-e5-small",
+      "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "license": "mit",
+      "license_url": "https://huggingface.co/intfloat/multilingual-e5-small/blob/614241f622f53c4eeff9890bdc4f31cfecc418b3/LICENSE",
+      "dimensions": 384,
+      "max_tokens": 512,
+      "exclude_patterns": ["onnx/*", "openvino/*", "pytorch_model.bin"],
+      "files": {
+        "model.safetensors": {
+          "size": 470641600,
+          "sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477"
+        }
+      }
+    }
+  ]
+}

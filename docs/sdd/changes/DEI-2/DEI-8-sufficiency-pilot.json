@@ -1,0 +1,402 @@
+{
+  "max_supported_similarity": 0.9129785351169999,
+  "min_supported_similarity": 0.8525354862213135,
+  "observations": [
+    {
+      "answerable": true,
+      "corpus_version": "v0",
+      "query_id": "D01",
+      "reason": "no_supported_field_evidence",
+      "score": null,
+      "supported": false
+    },
+    {
+      "answerable": true,
+      "corpus_version": "v1",
+      "query_id": "D01",
+      "reason": null,
+      "score": 0.8525354862213135,
+      "supported": true
+    },
+    {
+      "answerable": true,
+      "corpus_version": "v0",
+      "query_id": "D02",
+      "reason": "no_supported_field_evidence",
+      "score": null,
+      "supported": false
+    },
+    {
+      "answerable": true,
+      "corpus_version": "v1",
+      "query_id": "D02",
+      "reason": null,
+      "score": 0.8763806297552226,
+      "supported": true
+    },
+    {
+      "answerable": true,
+      "corpus_version": "v0",
+      "query_id": "D03",
+      "reason": "no_supported_field_evidence",
+      "score": null,
+      "supported": false
+    },
+    {
+      "answerable": true,
+      "corpus_version": "v1",
+      "query_id": "D03",
+      "reason": null,
+      "score": 0.9079069495201111,
+      "supported": true
+    },
+    {
+      "answerable": true,
+      "corpus_version": "v0",
+      "query_id": "D04",
+      "reason": "no_supported_field_evidence",
+      "score": null,
+      "supported": false
+    },
+    {
+      "answerable": true,
+      "corpus_version": "v1",
+      "query_id": "D04",
+      "reason": null,
+      "score": 0.8803507089614868,
+      "supported": true
+    },
+    {
+      "answerable": true,
+      "corpus_version": "v0",
+      "query_id": "D05",
+      "reason": "no_supported_field_evidence",
+      "score": null,
+      "supported": false
+    },
+    {
+      "answerable": true,
+      "corpus_version": "v1",
+      "query_id": "D05",
+      "reason": null,
+      "score": 0.8666825552786162,
+      "supported": true
+    },
+    {
+      "answerable": true,
+      "corpus_version": "v0",
+      "query_id": "D06",
+      "reason": "no_supported_field_evidence",
+      "score": null,
+      "supported": false
+    },
+    {
+      "answerable": true,
+      "corpus_version": "v1",
+      "query_id": "D06",
+      "reason": null,
+      "score": 0.9022305011749268,
+      "supported": true
+    },
+    {
+      "answerable": true,
+      "corpus_version": "v0",
+      "query_id": "D07",
+      "reason": "no_supported_field_evidence",
+      "score": null,
+      "supported": false
+    },
+    {
+      "answerable": true,
+      "corpus_version": "v1",
+      "query_id": "D07",
+      "reason": null,
+      "score": 0.8712749481201172,
+      "supported": true
+    },
+    {
+      "answerable": true,
+      "corpus_version": "v0",
+      "query_id": "D08",
+      "reason": "no_supported_field_evidence",
+      "score": null,
+      "supported": false
+    },
+    {
+      "answerable": true,
+      "corpus_version": "v1",
+      "query_id": "D08",
+      "reason": null,
+      "score": 0.875076413154602,
+      "supported": true
+    },
+    {
+      "answerable": true,
+      "corpus_version": "v0",
+      "query_id": "D09",
+      "reason": "no_supported_field_evidence",
+      "score": null,
+      "supported": false
+    },
+    {
+      "answerable": true,
+      "corpus_version": "v1",
+      "query_id": "D09",
+      "reason": null,
+      "score": 0.8770019673407669,
+      "supported": true
+    },
+    {
+      "answerable": true,
+      "corpus_version": "v0",
+      "query_id": "D10",
+      "reason": "no_supported_field_evidence",
+      "score": null,
+      "supported": false
+    },
+    {
+      "answerable": true,
+      "corpus_version": "v1",
+      "query_id": "D10",
+      "reason": null,
+      "score": 0.8739795684814453,
+      "supported": true
+    },
+    {
+      "answerable": true,
+      "corpus_version": "v0",
+      "query_id": "D11",
+      "reason": "no_supported_field_evidence",
+      "score": null,
+      "supported": false
+    },
+    {
+      "answerable": true,
+      "corpus_version": "v1",
+      "query_id": "D11",
+      "reason": null,
+      "score": 0.9038638415255452,
+      "supported": true
+    },
+    {
+      "answerable": true,
+      "corpus_version": "v0",
+      "query_id": "D12",
+      "reason": "no_supported_field_evidence",
+      "score": null,
+      "supported": false
+    },
+    {
+      "answerable": true,
+      "corpus_version": "v1",
+      "query_id": "D12",
+      "reason": null,
+      "score": 0.9115712642669678,
+      "supported": true
+    },
+    {
+      "answerable": true,
+      "corpus_version": "v0",
+      "query_id": "D13",
+      "reason": "no_supported_field_evidence",
+      "score": null,
+      "supported": false
+    },
+    {
+      "answerable": true,
+      "corpus_version": "v1",
+      "query_id": "D13",
+      "reason": null,
+      "score": 0.9129785351169999,
+      "supported": true
+    },
+    {
+      "answerable": true,
+      "corpus_version": "v0",
+      "query_id": "D14",
+      "reason": "no_supported_field_evidence",
+      "score": null,
+      "supported": false
+    },
+    {
+      "answerable": true,
+      "corpus_version": "v1",
+      "query_id": "D14",
+      "reason": null,
+      "score": 0.8746343180319276,
+      "supported": true
+    },
+    {
+      "answerable": true,
+      "corpus_version": "v0",
+      "query_id": "D15",
+      "reason": "no_supported_field_evidence",
+      "score": null,
+      "supported": false
+    },
+    {
+      "answerable": true,
+      "corpus_version": "v1",
+      "query_id": "D15",
+      "reason": null,
+      "score": 0.8928432464599609,
+      "supported": true
+    },
+    {
+      "answerable": true,
+      "corpus_version": "v0",
+      "query_id": "D16",
+      "reason": "no_supported_field_evidence",
+      "score": null,
+      "supported": false
+    },
+    {
+      "answerable": true,
+      "corpus_version": "v1",
+      "query_id": "D16",
+      "reason": null,
+      "score": 0.8840644359588623,
+      "supported": true
+    },
+    {
+      "answerable": false,
+      "corpus_version": "v0",
+      "query_id": "D17",
+      "reason": "no_supported_field_evidence",
+      "score": null,
+      "supported": false
+    },
+    {
+      "answerable": false,
+      "corpus_version": "v1",
+      "query_id": "D17",
+      "reason": "no_supported_field_evidence",
+      "score": null,
+      "supported": false
+    },
+    {
+      "answerable": false,
+      "corpus_version": "v0",
+      "query_id": "D18",
+      "reason": "no_supported_field_evidence",
+      "score": null,
+      "supported": false
+    },
+    {
+      "answerable": false,
+      "corpus_version": "v1",
+      "query_id": "D18",
+      "reason": "no_supported_field_evidence",
+      "score": null,
+      "supported": false
+    },
+    {
+      "answerable": false,
+      "corpus_version": "v0",
+      "query_id": "D19",
+      "reason": "no_supported_field_evidence",
+      "score": null,
+      "supported": false
+    },
+    {
+      "answerable": false,
+      "corpus_version": "v1",
+      "query_id": "D19",
+      "reason": "no_supported_field_evidence",
+      "score": null,
+      "supported": false
+    },
+    {
+      "answerable": false,
+      "corpus_version": "v0",
+      "query_id": "D20",
+      "reason": "no_supported_field_evidence",
+      "score": null,
+      "supported": false
+    },
+    {
+      "answerable": false,
+      "corpus_version": "v1",
+      "query_id": "D20",
+      "reason": "no_supported_field_evidence",
+      "score": null,
+      "supported": false
+    },
+    {
+      "answerable": false,
+      "corpus_version": "v0",
+      "query_id": "D21",
+      "reason": "no_supported_field_evidence",
+      "score": null,
+      "supported": false
+    },
+    {
+      "answerable": false,
+      "corpus_version": "v1",
+      "query_id": "D21",
+      "reason": "no_supported_field_evidence",
+      "score": null,
+      "supported": false
+    },
+    {
+      "answerable": false,
+      "corpus_version": "v0",
+      "query_id": "D22",
+      "reason": "no_supported_field_evidence",
+      "score": null,
+      "supported": false
+    },
+    {
+      "answerable": false,
+      "corpus_version": "v1",
+      "query_id": "D22",
+      "reason": "no_supported_field_evidence",
+      "score": null,
+      "supported": false
+    },
+    {
+      "answerable": false,
+      "corpus_version": "v0",
+      "query_id": "D23",
+      "reason": "no_supported_field_evidence",
+      "score": null,
+      "supported": false
+    },
+    {
+      "answerable": false,
+      "corpus_version": "v1",
+      "query_id": "D23",
+      "reason": "no_supported_field_evidence",
+      "score": null,
+      "supported": false
+    },
+    {
+      "answerable": false,
+      "corpus_version": "v0",
+      "query_id": "D24",
+      "reason": "no_supported_field_evidence",
+      "score": null,
+      "supported": false
+    },
+    {
+      "answerable": false,
+      "corpus_version": "v1",
+      "query_id": "D24",
+      "reason": "no_supported_field_evidence",
+      "score": null,
+      "supported": false
+    }
+  ],
+  "observer": "Codex",
+  "policy": {
+    "decision": "exact_title_and_labeled_field_and_cosine",
+    "development_sha256": "6410a52795b158b8c4bde9a8d9d27b914ebfe8f686bb02152b399d4f51800c6a",
+    "embedding_model_id": "intfloat/multilingual-e5-small",
+    "embedding_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "negative_count": 8,
+    "positive_count": 16,
+    "retrieval_limit": 20,
+    "similarity_threshold": 0.842
+  },
+  "utc": "2026-11-26T19:24:02.614202+00:00"
+}
