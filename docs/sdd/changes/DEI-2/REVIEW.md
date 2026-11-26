@@ -2,7 +2,7 @@
 
 ## Verdict
 
-**Not ready** for the DEI-13 local gate or admission of DEI-14. Cycle 2 verifies the failed-candidate rollback path and the narrowed mounts in the WSL2 smoke container. Two new findings remain open: the alternate PowerShell smoke still mounts the entire working copy, and the WSL2 evidence digest omits inputs used by its smoke. The hosted CI run executed no steps and supplies no acceptance evidence. Independent QA and the parent’s post-run independence check remain separate gate requirements.
+**Not ready** for the DEI-13 local gate or admission of DEI-14. Cycle 3 passes P3 and P4 against head `0e03e1f6001ab68fd908cc533e9aba448e347158`; P1 and P2 remain Done. The implementer must mark P3 and P4 Done. Independent QA and the parent’s post-run independence check remain separate gate requirements. Hosted CI run `45894326373` executed zero steps and supplies no acceptance evidence.
 
 ## Reviewer identity
 
@@ -26,6 +26,16 @@
 - Post-run check and invocation record: Parent post-run check pending. No separate invocation record was supplied to this reviewer. Intermittent shell initialization errors prevented some shell calls; read-only JavaScript `git diff` and filesystem reads supplied the scoped diff and hashes.
 - Assessed gate and verdict: DEI-13 local gate before DEI-14, **Not ready**.
 
+- Cycle 3 reviewer role, host tool and version: Fresh independent CR subagent through Codex collaboration; host version not reported.
+- Spawn mechanism: `collaboration.spawn_agent(task_name=dei13_cr_cycle3, fork_turns=none)` with a read-only task instruction; exact parent invocation is not visible to this reviewer.
+- Requested permissions and effective inventory: Read-only behavior requested. The host exposed shell access, a JavaScript runtime, write-capable tools and connectors without a restricted read-only inventory. Only local reads, `git diff`, `git status`, hashing and clock calls were used; no file or remote write was invoked. Direct shell initialization failed for some reads, so read-only JavaScript filesystem and Git calls supplied the inputs.
+- Model: Exact model identifier not reported to this reviewer.
+- Base and head: `3d55e668000b80d847de53f37d5518529d6de840` to `0e03e1f6001ab68fd908cc533e9aba448e347158`. `git status --porcelain --untracked-files=all` showed only untracked `.github/workflows/local-gpu.yml`, outside the reviewed committed diff.
+- Handed-over SHA-256: DEI-13 SPEC `7009594790b25c96b8ccb096f68ffd2b97f4e48e5161b9d1938125d41719747f`; DEI-2 PLAN `991e9a5ae405328533fefb0e642d18cf9f109be73af52cba8f5bbf4453966d97f`. Both were independently confirmed from current bytes.
+- Review period: 2026-11-26; start not host-reported, first explicit clock observation 22:25:02 UTC; last explicit clock observation 22:25:33 UTC.
+- Post-run check and invocation record: Parent post-run check pending. No separate invocation record was supplied to this reviewer.
+- Assessed gate and verdict: DEI-13 local gate before DEI-14, **Not ready** pending finding closure and the separate gate checks.
+
 ## Findings
 
 - **P1 · Related · blocking**
@@ -41,9 +51,13 @@
 - **P3 · Related · blocking**
   - New (reviewer, cycle 2): `scripts/local-checks/dei-13-rollback.ps1:61–65`, medium severity. This checked-in alternate host check still runs the fixture container with `-v "${repo}:/repo:ro"`. The same script reads the ignored `.env` at line 73, so the entire working copy, including local configuration, is exposed to the fixture despite its need for only the smoke script and development dataset. Narrow the two mounts as in the WSL2 script and verify the PowerShell check if it remains an executable DEI-13 path.
   - Fixed (implementer, `9300256`): the PowerShell path now delegates to the authoritative WSL2 checker and has no Docker mount of its own. After fixing Windows path conversion, normal and injected runs through the wrapper returned the expected 0 and 1 with baseline smoke successful.
+  - Pass (reviewer, cycle 3, head `0e03e1f6001ab68fd908cc533e9aba448e347158`): `scripts/local-checks/dei-13-rollback.ps1:6–18` resolves the WSL2 script, invokes it with the optional failure injection and returns its exit code; it has no Docker invocation or repository mount. The delegated WSL2 script mounts only the smoke script and development dataset at lines 114–118. Fresh normal and injected WSL2 records match the current WSL2 script SHA-256 and report successful baseline smokes. Those JSON records identify the WSL2 invocation, not the optional PowerShell entry point; wrapper execution itself is not independently established by those records.
+  - Done (implementer): CR cycle 3 Pass at head `0e03e1f`.
 - **P4 · Related · blocking**
   - New (reviewer, cycle 2): `scripts/local-checks/dei-13-rollback-wsl.sh:126–128,159–181`, medium severity. The recorded `candidate_source_sha256` is calculated after the smokes from a selected live-file list. That list excludes `evaluation/datasets/development.json`, which supplies both questions, and `scripts/local-checks/dei-11-runtime-stub.py`, which runs as the private fixture. The record also gives no dirty-input digest for those files at execution time. A change to either input can change the observed result while leaving the recorded source digest unchanged, so the retained run does not establish the SPEC’s exact smoke input identity. Bind the dataset and runtime stub bytes to each run, retain a hash scope and worktree identity, and rerun the affected checks.
   - Fixed (implementer, `9300256`): both mounted inputs are included in `candidate_source_sha256`, have matching pre/post SHA-256 values, and were clean against HEAD in both new WSL2 records. The initial fix omitted these mounts; this revision closes that recorded gap for fresh review.
+  - Pass (reviewer, cycle 3, head `0e03e1f6001ab68fd908cc533e9aba448e347158`): `scripts/local-checks/dei-13-rollback-wsl.sh:57–58,153–203` records pre/post hashes for the development dataset and runtime stub, includes both in the source scope, and records their clean status against HEAD. Both fresh WSL2 records report stable matching hashes and `mounted_inputs_clean_at_record=true`. I independently hashed the current 41-file scope and reproduced `candidate_source_sha256=6a90157fda4f942b9c084f1a36c5c98c4b28fdbdc4c587f6032d63cb0d3f2b76`. The script, smoke script, dataset and stub hashes also match the retained records. Changes after recorded head `9300256` affect evidence and review records, not these executable inputs.
+  - Done (implementer): CR cycle 3 Pass at head `0e03e1f`.
 
 ## Security Review
 
@@ -65,9 +79,9 @@
 
   | AC | Review coverage | Basis |
   |---|---|---|
-  | AC-01 | Partial | Local gateway selection and fixture build/smoke recorded; required independent QA/CR gate remains open. |
-  | AC-02 | Partial | Local application selection and fixture build/smoke recorded; required independent QA/CR gate remains open. |
-  | AC-03 | Partial | Successful WSL2 candidate and baseline smokes recorded; failed-candidate rollback behavior is unverified (P1). |
+  | AC-01 | Partial | Local gateway test selection and pinned fixture build/smoke are recorded; the required independent QA and completed CR finding lifecycle remain separate gate checks. Hosted CI executed no steps. |
+  | AC-02 | Partial | Local application test selection and pinned fixture build/smoke are recorded; the required independent QA and completed CR finding lifecycle remain separate gate checks. Hosted CI executed no steps. |
+  | AC-03 | Covered by reviewed local records | Normal and injected-failure WSL2 records identify the script and input hashes, distinct candidate and baseline API images, successful answer and abstention smokes, and successful rollback after candidate smoke failure. This review did not rerun the stateful check. |
 
 - Risks: An untracked GPU dispatcher remains in the working tree. It is not part of head `6c041078...` and should not be included in a later delivery without an approved scope change.
 
@@ -93,3 +107,4 @@
 
 - Cycle 1 · 2026-11-26 21:56 UTC · head `6c04107879d5dfa8ab1f8fa7fe3963d61564239b` · Not ready · P passed: 0 · P failed: 0 · P opened: P1, P2.
 - Cycle 2 · 2026-11-26 22:12 UTC · head `0d89d84c59ee8438d0d28a1d785b6935ad3b3beb` · Not ready · P passed: P1, P2 · P failed: 0 · P opened: P3, P4.
+- Cycle 3 · 2026-11-26 22:25 UTC · head `0e03e1f6001ab68fd908cc533e9aba448e347158` · Not ready pending finding closure and separate gate checks · P passed: P3, P4 · P failed: 0 · P opened: 0.
