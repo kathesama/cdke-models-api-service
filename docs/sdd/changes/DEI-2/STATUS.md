@@ -64,7 +64,7 @@ Resume step: On the existing `feat/DEI-2-local-cdke` branch, verify DEI-5 sprint
 | 8 | DEI-12 | [SPEC](../DEI-12/SPEC.md) | 3 | In Progress with DEI-47/48, read back 2026-11-26 | Local gate passed | Real API telemetry, Prometheus/Loki/Grafana read-back and controlled alert checks recorded; shared independent QA/CR pending |
 | 9 | DEI-11 | [SPEC](../DEI-11/SPEC.md) | 3 | In Progress with DEI-45/46, read back 2026-11-26 | Local gate passed | Real API/gateway with delayed private runtime: admission, queue full, wait timeout and recovery observed; shared independent QA/CR pending |
 | 10 | DEI-13 | [SPEC](../DEI-13/SPEC.md) | 3 | In Progress with DEI-49/50/51, last Jira read-back 2026-11-26 | Local gate passed: QA cycle 4 Pass, CR cycle 4 Ready, all findings Done | AC-01/02 local selections and fixture smokes passed; AC-03 normal and injected-failure WSL2 rollback passed; hosted jobs did not start and are not acceptance evidence; DEI-14 is eligible |
-| 11 | DEI-14 | [SPEC](../DEI-14/SPEC.md) | 2 | To Do on 2026-11-26 | Future member | DEI-13 local gate; no AC covered |
+| 11 | DEI-14 | [SPEC](../DEI-14/SPEC.md) | 2 | In Progress with DEI-52, Jira read back 2026-11-26; DEI-53 To Do | Admitted after DEI-13 local gate | No DEI-14 AC covered yet; 12-cell load script and real RTX 5090 measurements remain |
 | 12 | DEI-9 | [SPEC](../DEI-9/SPEC.md) | 4 | To Do on 2026-11-26 | Future member | DEI-36 early input sealed; final evaluation awaits DEI-14 local gate |
 | 13 | DEI-15 | [SPEC](../DEI-15/SPEC.md) | 2 | To Do on 2026-11-26 | Future member | DEI-9 local gate; no AC covered |
 
