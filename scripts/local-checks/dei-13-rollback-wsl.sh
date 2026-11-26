@@ -54,6 +54,8 @@ candidate_api_id="$(docker.exe image inspect cdke-api:0.1.0 --format '{{.Id}}')"
 candidate_gateway_id="$(docker.exe image inspect cdke-gateway:0.1.0 --format '{{.Id}}')"
 rollback_api_id="$(docker.exe image inspect cdke-api:dei12-baseline --format '{{.Id}}')"
 rollback_gateway_id="$(docker.exe image inspect cdke-gateway:dei12-baseline --format '{{.Id}}')"
+development_sha_before="$(sha256sum evaluation/datasets/development.json | cut -d' ' -f1)"
+runtime_stub_sha_before="$(sha256sum scripts/local-checks/dei-11-runtime-stub.py | cut -d' ' -f1)"
 
 stop_pair() {
   docker.exe rm -f "$api" "$gateway" >/dev/null 2>&1 || true
@@ -148,10 +150,19 @@ record_name=DEI-13-wsl-package-rollback.json
 if [[ "$inject_candidate_failure" == 1 ]]; then
   record_name=DEI-13-wsl-failure-probe.json
 fi
+development_sha_after="$(sha256sum evaluation/datasets/development.json | cut -d' ' -f1)"
+runtime_stub_sha_after="$(sha256sum scripts/local-checks/dei-11-runtime-stub.py | cut -d' ' -f1)"
+if [[ "$development_sha_before" != "$development_sha_after" ||
+      "$runtime_stub_sha_before" != "$runtime_stub_sha_after" ]]; then
+  echo 'A mounted smoke input changed during execution' >&2
+  result_exit=3
+fi
 
 python3 - "$evidence/$record_name" \
   "$candidate_api_id" "$candidate_gateway_id" "$rollback_api_id" "$rollback_gateway_id" \
-  "$candidate_ok" "$rollback_ok" "$result_exit" "$inject_candidate_failure" "$rollback_phase" <<'PY'
+  "$candidate_ok" "$rollback_ok" "$result_exit" "$inject_candidate_failure" "$rollback_phase" \
+  "$development_sha_before" "$development_sha_after" \
+  "$runtime_stub_sha_before" "$runtime_stub_sha_after" <<'PY'
 import hashlib, json, subprocess, sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -161,7 +172,9 @@ paths = [Path("src/cdke"), Path("ops/api/Dockerfile"), Path("ops/gateway/Dockerf
          Path("evaluation/datasets/catalog.json"), Path("evaluation/sufficiency-policy.json"),
          Path("prompts/answer-v1.txt"),
          Path("scripts/local-checks/dei-13-rollback-wsl.sh"),
-         Path("scripts/local-checks/dei-13-package-smoke.py")]
+         Path("scripts/local-checks/dei-13-package-smoke.py"),
+         Path("scripts/local-checks/dei-11-runtime-stub.py"),
+         Path("evaluation/datasets/development.json")]
 files = sorted((f for path in paths for f in (path.rglob("*") if path.is_dir() else [path])
                 if f.is_file() and "__pycache__" not in f.parts and f.suffix != ".pyc"),
                key=lambda f: f.as_posix())
@@ -181,6 +194,13 @@ record = {
     "candidate_source_sha256": hashlib.sha256(lines.encode()).hexdigest(),
     "script_sha256": hashlib.sha256(Path("scripts/local-checks/dei-13-rollback-wsl.sh").read_bytes()).hexdigest(),
     "smoke_script_sha256": hashlib.sha256(Path("scripts/local-checks/dei-13-package-smoke.py").read_bytes()).hexdigest(),
+    "development_sha256_before": sys.argv[11], "development_sha256_after": sys.argv[12],
+    "runtime_stub_sha256_before": sys.argv[13], "runtime_stub_sha256_after": sys.argv[14],
+    "mounted_inputs_stable": sys.argv[11] == sys.argv[12] and sys.argv[13] == sys.argv[14],
+    "mounted_inputs_clean_at_record": subprocess.run(
+        ["git", "diff", "--quiet", "HEAD", "--", "evaluation/datasets/development.json",
+         "scripts/local-checks/dei-11-runtime-stub.py", "scripts/local-checks/dei-13-rollback-wsl.sh",
+         "scripts/local-checks/dei-13-package-smoke.py"], check=False).returncode == 0,
     "candidate_api_image": sys.argv[2], "candidate_gateway_image": sys.argv[3],
     "rollback_api_image": sys.argv[4], "rollback_gateway_image": sys.argv[5],
     "runtime": "delayed private fixture; no GPU inference claim",
