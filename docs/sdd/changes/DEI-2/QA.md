@@ -2,7 +2,7 @@
 
 ## Verdict
 
-**Pass with risks** for DEI-13 local functional QA at head `0e03e1f6001ab68fd908cc533e9aba448e347158`. The recorded gateway and application selections, fixture image smokes, normal WSL2 rollback, and injected candidate-failure recovery passed. Cycle 3 verified P2’s executed-input identity and opened no new finding. The DEI-13 local gate and DEI-14 eligibility remain pending until the implementer marks P2 Done and the separate independent CR gate clears. Hosted CI run `45894326373` executed zero steps and supplies no test evidence. Historical narrative sections below retain earlier-cycle observations; the latest assessment is this verdict, the AC table, and the finding transitions.
+**Pass** for the independent DEI-13 local QA gate at head `9b3ee72a142991b2403345a805d176232b63a7b4`. The retained gateway and application selections, fixture image smokes, normal WSL2 rollback, and injected candidate-failure recovery support the local functional assessment. QA findings P1–P3 are Done, and this cycle found no new material defect. The separate independent CR gate must be checked independently before admitting DEI-14. Hosted CI run `45894326373` executed zero steps and supplies no test evidence. Historical narrative sections below retain earlier-cycle observations; the latest assessment is this verdict and the AC table.
 
 ## Reviewer identity
 
@@ -39,13 +39,24 @@
 - Invocation record: not exposed to reviewer. Post-run check: pending with implementing agent.
 - Verdict and scope: Pass with risks for DEI-13 local functional QA; DEI-13 local gate and DEI-14 eligibility remain pending. I did not read the CR report.
 
+- Role: independent QA reviewer in a fresh Codex subagent context; cycle 4.
+- Host and spawn: Codex collaboration subagent `/root/dei13_qa_cycle4`; host tool version and exact spawn definition were not exposed.
+- Permissions: read-only requested by the implementing agent. The host did not report a restricted effective tool inventory; write-capable tools were available. I used repository reads, read-only hash calculations, `git diff` and `git status`; I made no file or remote changes. The implementing agent must perform the required post-run check.
+- Model: GPT-6 family per host instruction; exact model identifier not exposed.
+- Base/head: `3d55e668000b80d847de53f37d5518529d6de840` / `9b3ee72a142991b2403345a805d176232b63a7b4`; branch `feat/DEI-2-local-cdke`.
+- SPEC SHA-256: `7009594790b25c96b8ccb096f68ffd2b97f4e48e5161b9d1938125d41719747f`, independently recalculated.
+- PLAN SHA-256: `991e9a5ae405328533fefb0e642d18cf9f109be73af52cba8f5bbf4453966d97f`, independently recalculated.
+- Review end: 2026-11-26T22:33:48Z. Start time was not exposed by the host.
+- Invocation record: not exposed to reviewer. Post-run check: pending with implementing agent.
+- Verdict and scope: Pass for the isolated DEI-13 local QA gate. I did not read the CR report or its findings; the separate CR gate and combined DEI-14 admission remain for the implementing agent to verify.
+
 ## AC coverage
 
 | SPEC AC | Status | Evidence / input identity | Cycle |
 |---|---|---|---|
-| DEI-13 AC-01 | Partial | `DEI-13-local-gate.json` records 27 gateway tests and pinned-base fixture build/smoke, all exit 0, with image ID `sha256:f4d7f0db…a1e385`. The relevant implementation did not change since that run. Independent QA functional checks passed in cycle 3; completion still requires finding closure and separate CR. Hosted run `45894326373` executed zero steps and is not acceptance evidence. | 3 |
-| DEI-13 AC-02 | Partial | The same local record reports 71 application tests and pinned-base fixture build/smoke, all exit 0, with image ID `sha256:4b2c3804…1a34`. The relevant implementation did not change since that run. Independent QA functional checks passed in cycle 3; completion still requires finding closure and separate CR. Hosted run `45894326373` executed zero steps and is not acceptance evidence. | 3 |
-| DEI-13 AC-03 | Partial | At execution head `93002568…`, normal and injected WSL2 records report exits 0 and 1, respectively, with `rollback_ok=true`; candidate and baseline smoke outputs show a 200 answer with one citation and a 200 abstention. I independently reproduced the 41-file source digest `6a90157f…2b76` and matched the wrapper, smoke script, development-question and runtime-stub hashes. Both mounted inputs have matching pre/post hashes and a recorded clean tracked-input check; relevant source is unchanged between execution head and reviewed head. QA P2 passed verification, but its Done transition and the separate CR gate remain pending. | 3 |
+| DEI-13 AC-01 | Covered for local QA | `DEI-13-local-gate.json` records the exact gateway selection with 27 passed, exit 0, and pinned-base fixture build and no-network smoke, both exit 0; image ID `sha256:f4d7f0db…a1e385`. No relevant implementation changed after that run. This cycle supplies the independent QA assessment with no open QA finding. The separate CR gate is outside this report. Hosted run `45894326373` executed zero steps and is not acceptance evidence. | 4 |
+| DEI-13 AC-02 | Covered for local QA | The same local record reports the exact application selection with 71 passed, exit 0, and pinned-base fixture build and no-network smoke, both exit 0; image ID `sha256:4b2c3804…1a34`. No relevant implementation changed after that run. This cycle supplies the independent QA assessment with no open QA finding. The separate CR gate is outside this report. Hosted run `45894326373` executed zero steps and is not acceptance evidence. | 4 |
+| DEI-13 AC-03 | Covered for local QA | At execution head `93002568…`, normal and injected WSL2 records report the exact invocations, exits 0 and 1, respectively, and `rollback_ok=true`. Candidate and baseline smoke outputs show a 200 answer with one citation and a 200 abstention. I reproduced the 41-file source digest `6a90157f…2b76` and matched the wrapper, smoke script, development-question and runtime-stub hashes. Mounted inputs have matching pre/post hashes and a recorded clean tracked-input check. Relevant source is unchanged between the execution head and reviewed head; QA P1–P3 are Done. | 4 |
 
 ## Train Coverage
 
@@ -140,3 +151,4 @@ The current workflow is manual dispatch only. Its trigger changed after the loca
 - Cycle 1 · 2026-11-26T21:57:45Z · head `6c04107879d5dfa8ab1f8fa7fe3963d61564239b` · Fail · P passed 0 · P failed 0 · P opened 3.
 - Cycle 2 · 2026-11-26T22:10:59Z · head `0d89d84c59ee8438d0d28a1d785b6935ad3b3beb` · Fail · P passed 2 · P failed 1 · P opened 0.
 - Cycle 3 · 2026-11-26T22:24:37Z · head `0e03e1f6001ab68fd908cc533e9aba448e347158` · Pass with risks for local functional QA · P passed 1 · P failed 0 · P opened 0.
+- Cycle 4 · 2026-11-26T22:33:48Z · head `9b3ee72a142991b2403345a805d176232b63a7b4` · Pass for local QA · P passed 0 · P failed 0 · P opened 0.
