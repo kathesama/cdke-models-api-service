@@ -4,7 +4,8 @@ Load this repository's shared agent instructions:
 
 @AGENTS.md
 
-The Alexandria path in AGENTS.md is a temporary local source bootstrap. Verify that it is readable before using its skills. This file does not install skills or configure a model.
+The installed Alexandria content and bootstrap rules are referenced from
+`AGENTS.md`. This file does not configure a model or activate Git hooks.
 <!-- alisd:begin -->
 # Alexandria SDD consumer Claude entrypoint
 
