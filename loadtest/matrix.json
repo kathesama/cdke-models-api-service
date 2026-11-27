@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "description": "DEI-14 local load matrix. Run each cell separately against the isolated Compose proxy; warm up before measuring.",
+  "api_replicas": [1, 2, 3],
+  "concurrent_requests": [1, 2, 5, 10],
+  "proxy_url": "http://proxy:8080",
+  "request": {
+    "dataset": "evaluation/datasets/development.json",
+    "question_id": "D01",
+    "corpus_version": "v1",
+    "model": "qwen3-14b-awq",
+    "evaluation_mode": true
+  },
+  "warmup_iterations_per_vu": 1,
+  "measured_iterations_per_vu": 3,
+  "request_timeout": "240s",
+  "max_duration": "20m",
+  "environment": {
+    "CDKE_REPLICAS": "Number of Compose API replicas for this cell: 1, 2 or 3.",
+    "CDKE_CONCURRENCY": "Concurrent k6 virtual users for this cell: 1, 2, 5 or 10.",
+    "CDKE_PHASE": "warmup or measure; invoke warmup before each measured cell.",
+    "CDKE_RUN_ID": "Unique lowercase alphanumeric/hyphen run identity for request IDs and evidence.",
+    "CDKE_PROXY_URL": "Must equal proxy_url; k6 must share the isolated Compose proxy network."
+  }
+}

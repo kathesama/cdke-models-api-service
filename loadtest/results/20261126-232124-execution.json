@@ -1,0 +1,30 @@
+﻿{
+    "observer":  "Codex",
+    "utc_start":  "2026-11-26T23:21:24.6139506Z",
+    "branch":  "feat/DEI-2-local-cdke",
+    "head":  "01b899f88faf5f3c93378648c82dbfe1848cb912",
+    "approved_bundle_sha256":  "93491f8156a963268a128cdd818341af7137a5a202aac8416ccc0d5b505cba54",
+    "execution":  "Ubuntu WSL2 wrapper, Windows Docker client, RTX 5090",
+    "k6_image":  "grafana/k6:0.55.0@sha256:b24f418fc99a26dd57904c952c03bfaf79462be18508acc45aafa07ff68e7df2",
+    "runtime_image_id":  "sha256:4823596c11e8077ec69bd5ecf6520909610a76d7002a2aca7dc63efa5f6b6dc3",
+    "selected_model_id":  "Qwen/Qwen3-14B-AWQ",
+    "selected_model_revision":  "31c69efc29464b6bb0aee1398b5a7b50a99340c3",
+    "input_sha256":  {
+                         "loadtest/compose.yaml":  "13b4e1a7ce04043be7403d9c21d6e20b92e2eb34897883d8eea962b5582fd184",
+                         "loadtest/nginx.conf":  "f4c7ca564653ae06382f77a745ea9a96a63099a77c075ce92e7ebd59c8297a1c",
+                         "loadtest/matrix.json":  "a4be24e84e446d5988ed743a1d5505b9b4a5488f4f601e8a5d7a75c0a2a0281e",
+                         "loadtest/local-k6.js":  "df75a73bc88dc8826e7621c934f68a14f46e9feb56b268cb9beb813acc151a54",
+                         "loadtest/sample_metrics.py":  "da938fa5cd58aaaa831c4093a0bfee26fba0d81309b25fc634c5e90ee81ab65c",
+                         "scripts/local-checks/dei-14-ac-02.ps1":  "898fc6193376f7d6adcfc2c38cf9a3fc3fa7ac238be1ae2f71742250a931d98b",
+                         "scripts/local-checks/dei-14-ac-02.sh":  "1e99688930cb9623020327177b6c2c60240a696a5be9054955470b581d18b0b3",
+                         "evaluation/datasets/development.json":  "6410a52795b158b8c4bde9a8d9d27b914ebfe8f686bb02152b399d4f51800c6a",
+                         "models/manifest.yaml":  "03e083991e72c829e415098b33c181d190a510f0036330790ca68230e5c76e3d",
+                         "ops/runtime-lock.yaml":  "9c32634846da854647b4428dbec5af28705fa322c90c472840917c3f2522ca7a"
+                     },
+    "requested_cells":  "1-1",
+    "cells":  [
+
+              ],
+    "utc_end":  "2026-11-26T23:27:22.3645027Z",
+    "all_cells_executed":  false
+}

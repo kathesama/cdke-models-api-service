@@ -1,0 +1,141 @@
+name: cdke-dei14
+
+services:
+  proxy:
+    image: nginxinc/nginx-unprivileged:1.27-alpine
+    volumes:
+      - type: bind
+        source: ./nginx.conf
+        target: /etc/nginx/nginx.conf
+        read_only: true
+    ports:
+      - 127.0.0.1:18188:8080
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      - api_private
+    healthcheck:
+      test: [CMD, wget, -qO-, "http://127.0.0.1:8080/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  api:
+    image: cdke-api:0.1.0
+    environment:
+      GATEWAY_URL: http://gateway:8080
+      GATEWAY_TOKEN_FILE: /run/secrets/gateway_token
+      POSTGRES_HOST: db
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      API_MAX_INFLIGHT: "8"
+    volumes:
+      - type: bind
+        source: ${MODEL_STORE_DIR:?external model root required}/multilingual-e5-small
+        target: /models/embeddings
+        read_only: true
+    secrets:
+      - gateway_token
+      - postgres_password
+    depends_on:
+      gateway:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, python3, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8081/healthz', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+    networks:
+      - api_private
+      - db_private
+
+  gateway:
+    image: cdke-gateway:0.1.0
+    environment:
+      MODEL_ID: Qwen/Qwen3-14B-AWQ
+      RUNTIME_URL: http://runtime:8000
+      RUNTIME_VERSION: vllm-0.32.0
+      GATEWAY_TOKEN_FILE: /run/secrets/gateway_token
+      EMBEDDING_DEVICE: cpu
+      INFERENCE_MAX_RUNNING: "1"
+      INFERENCE_MAX_WAITING: "1"
+      INFERENCE_WAIT_TIMEOUT_S: "30"
+    volumes:
+      - type: bind
+        source: ../models
+        target: /app/models
+        read_only: true
+      - type: bind
+        source: ${MODEL_STORE_DIR:?external model root required}/multilingual-e5-small
+        target: /models/embeddings
+        read_only: true
+    secrets:
+      - gateway_token
+    depends_on:
+      runtime:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, python3, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+    networks:
+      - api_private
+      - runtime_private
+
+  runtime:
+    image: cdke-vllm:0.32.0-torchao0.18.0
+    command:
+      - /models
+      - --served-model-name
+      - qwen3-14b-awq
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --dtype
+      - bfloat16
+      - --kv-cache-dtype
+      - bfloat16
+      - --max-model-len
+      - "4096"
+      - --max-num-seqs
+      - "2"
+      - --gpu-memory-utilization
+      - "0.8"
+    environment:
+      CUDA_DEVICE_ORDER: PCI_BUS_ID
+      CUDA_VISIBLE_DEVICES: "1"
+      VLLM_DISABLE_COMPILE_CACHE: "1"
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    gpus: all
+    shm_size: 8gb
+    volumes:
+      - type: bind
+        source: ${MODEL_STORE_DIR:?external model root required}/Qwen3-14B-AWQ
+        target: /models
+        read_only: true
+    healthcheck:
+      test: [CMD, python3, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/v1/models', timeout=2)"]
+      interval: 10s
+      timeout: 5s
+      retries: 90
+      start_period: 30s
+    networks:
+      - runtime_private
+
+secrets:
+  gateway_token:
+    file: ${PERSISTENCE_ROOT:?external persistence root required}/cdke/secrets/gateway_token
+  postgres_password:
+    file: ${PERSISTENCE_ROOT:?external persistence root required}/cdke/secrets/postgres_password
+
+networks:
+  api_private:
+    internal: true
+  runtime_private:
+    internal: true
+  db_private:
+    external: true
+    name: cdke-local_db_private
