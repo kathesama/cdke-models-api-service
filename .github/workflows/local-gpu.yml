@@ -1,0 +1,53 @@
+name: Local GPU approved dispatch
+
+on:
+  workflow_dispatch:
+    inputs:
+      candidate_sha:
+        description: Exact approved feature commit SHA
+        required: true
+        type: string
+      runner_label:
+        description: One-time label registered only by the trusted host launcher
+        required: true
+        type: string
+      check_id:
+        description: Approved local check
+        required: true
+        type: choice
+        options:
+          - host-probe
+          - stack-probe
+          - vllm-direct
+          - gateway-compare
+          - load-matrix
+          - final-eval
+          - rollback
+
+permissions: {}
+
+jobs:
+  guarded-local-check:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, linux, cdke-local, "${{ inputs.runner_label }}"]
+    timeout-minutes: 30
+    steps:
+      - name: Recheck approved run before any checkout or local resource access
+        shell: bash
+        env:
+          REQUESTED_SHA: ${{ inputs.candidate_sha }}
+          REQUESTED_LABEL: ${{ inputs.runner_label }}
+          REQUESTED_CHECK: ${{ inputs.check_id }}
+          DISPATCH_WORKFLOW_REF: ${{ github.workflow_ref }}
+        run: |
+          set -euo pipefail
+          exec /opt/cdke-trusted/guard-and-run \
+            --repository "$GITHUB_REPOSITORY" \
+            --event "$GITHUB_EVENT_NAME" \
+            --ref "$GITHUB_REF" \
+            --workflow-ref "$DISPATCH_WORKFLOW_REF" \
+            --workflow-sha "$GITHUB_SHA" \
+            --run-id "$GITHUB_RUN_ID" \
+            --candidate-sha "$REQUESTED_SHA" \
+            --runner-label "$REQUESTED_LABEL" \
+            --check-id "$REQUESTED_CHECK"
