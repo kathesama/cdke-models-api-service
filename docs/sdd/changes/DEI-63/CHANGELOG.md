@@ -98,3 +98,10 @@
 - The maintainer approved including the benchmark directory move in the same DEI-63 PR as a separate commit. Relocated both versioned JSON workloads to `docs/benchmarks/`. Updated the runner, GPU evidence recheck and LF normalization rule for the new path.
 - Kept one active workload path in the benchmark runner and derived the recheck fingerprint key from it. Historical receipts and approved planning documents retain their recorded revisions and paths.
 - Verified both JSON files byte-for-byte against the parent Git blobs and checked the new LF attributes. The active JSON workflow retained SHA-256 `6c6a74996d942cb3294eb6253614dde091d5abe41db499803f69e5e490fafcf3`. Loaded it in the runner before a mocked transport and computed all 12 recheck fingerprints from outside the repo. The 37 gateway regression tests passed. Validation did not use the GPU or contact vLLM.
+
+## 2026-11-30T20:10:18+00:00 | Cloudflare execution and Bruno receipt correction
+
+- Executed the dedicated Cloudflare and Docker preflight. The first run encountered a negative local DNS cache and restored the baseline. The second reached Cloudflare with local and public DNS on Cloudflare ranges.
+- Correlated the four HTTP 403 responses at 20:05 UTC with Security Events and the Under Attack Mode rule. Restored the provider inventory and verified NXDOMAIN and zero spike Docker containers and networks.
+- Reproduced the reporter false positive with the new test, exit 1, and verified the unchanged test after the fix, exit 0. The origin and probe suites and two pinned Bruno smoke checks passed.
+- Preserved the approved bundle. Recorded [the live gate evidence](evidence/live-cloudflare.md). Authorized application responses, the live failure cases and the PR gate remain pending.

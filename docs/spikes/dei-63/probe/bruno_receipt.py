@@ -22,7 +22,7 @@ def safe_results(report):
             duration = response.get("duration")
             tests = row.get("testResults", [])
             edge = any(t["description"] == EDGE_TEST and t["status"] == "pass" for t in tests)
-            passed = row.get("status") == "pass" and edge
+            passed = row.get("status") == "pass" and edge and all(t["status"] == "pass" for t in tests)
             result = {"case": case, "cf_ray_asserted": edge, "passed": passed}
             if type(status) is int and 100 <= status <= 599:
                 result["status"] = status

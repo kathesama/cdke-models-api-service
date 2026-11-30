@@ -32,6 +32,18 @@ class Receipts(unittest.TestCase):
     def test_missing_edge_header_fails_even_on_http_success(self):
         self.assertFalse(self.receipt(name="health", status="pass", response={"status": 200})["passed"])
 
+    def test_failed_contract_assertion_does_not_pass_with_ray_header(self):
+        receipt = self.receipt(**{
+            "name": "health", "status": "pass", "response": {"status": 403, "duration": 220},
+            "testResults": [
+                {"description": EDGE_TEST, "status": "pass"},
+                {"description": "Expected contract for health", "status": "fail"},
+            ],
+        })
+        self.assertTrue(receipt["cf_ray_asserted"])
+        self.assertEqual(receipt["status"], 403)
+        self.assertFalse(receipt["passed"])
+
     def test_live_524_without_elapsed_time_fails(self):
         receipt = self.receipt(**{
             "name": "edge-524", "status": "pass", "response": {"status": 524},

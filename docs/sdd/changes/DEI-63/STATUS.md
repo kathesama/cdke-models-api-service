@@ -1,6 +1,6 @@
 # DEI-63: Planning status
 
-Phase: Repository layout amendment applied and validated locally. Live acceptance remains pending.
+Phase: Live acceptance blocked by Cloudflare Under Attack Mode. The receipt regression is fixed locally.
 Target: `cdke-models-api-service`.
 Base: `main` at `8733e7807f1c0323cc587928604638628329c026`, the merge of gateway PR #2.
 Branch: `feat/DEI-63-cloudflare-internet-spike`.
@@ -26,16 +26,20 @@ The bundle hashes the lexically sorted UTF-8 records `<path> <file SHA-256>\n`. 
 
 Katherine authorized this layout amendment in Codex, instructing the agent to proceed with the spike and Bruno moves. The two files above are frozen. The approved delegation covers branch, implementation, staging/commit, push and PR for CDKE. Live provider actions retain separate scope.
 
-The shared ignore rules and frozen plan were recorded in signed commit `4c510c5b98a2aad41738b83fd1dc7faff07775b4`. See the [local evidence](evidence/local-validation.md) for individual AC results. The Cloudflare endpoint has no live observation in this package. The push and PR gate remain pending live evidence.
+The shared ignore rules and frozen plan were recorded in signed commit `4c510c5b98a2aad41738b83fd1dc7faff07775b4`. See the [local evidence](evidence/local-validation.md) for individual AC results. The push and PR gate remain pending the live acceptance checks.
 
 ## Local review
 
 QA cycle 4 gave **Pass with risks** for local functional preflight on signed commit `7df58871dd034e08255fa55c72fced04a64e8e81`. QA P1 through P4 and REV P1 through P2 were closed after read-only independent verification. CR verified its fixes on the exported diff. Its sandbox did not run the unit tests or compute digests independently. The implementing session recorded those checks. Raw independent reports and invocation records are retained locally.
 
-The candidate passed 14 unit tests and 37 gateway regressions, with 84% branch coverage of the origin, timing probe and receipt normalizer. Bruno 4.4.0 recorded the local deadline at 60.218 s without HTTP response and a simulated 524 at 185.024 s. The local Docker origin answered readiness with zero published ports, and the temporary container and network were removed. Bot Fight Mode was enabled in the Cloudflare baseline. The scoped approval for the live window remains pending.
+The candidate passed 14 unit tests and 37 gateway regressions, with 84% branch coverage of the origin, timing probe and receipt normalizer. Bruno 4.4.0 recorded the local deadline at 60.218 s without HTTP response and a simulated 524 at 185.024 s. The local Docker origin answered readiness with zero published ports, and the temporary container and network were removed. Bot Fight Mode was enabled in the Cloudflare baseline. This was the baseline before the live attempts.
 
 The spike moved to `docs/spikes/dei-63/` and the versioned collection moved to root `bruno/`. Historical runs retain their original commit and paths.
 
 The [layout validation](evidence/layout-validation.md) records the relocated checks. DEI-63 Jira and Bruno Desktop were verified on the new collection location. Six local legacy directories contained only ignored Python caches, with 24 files copied to local backup before removal.
 
-Independent QA rated the relocation **Pass with risks** on `4baad882c6bee037c7dd27f34311e9cdfb7feea6`. CR verified the runbook fix against the exact export. The implementing host verified the read-only session records, candidate identity and unchanged status including ignored paths, and closed QA P5 and REV P3. The raw review reports are retained locally with the reported sandbox limits. Live Cloudflare evidence and the PR gate remain pending.
+Independent QA rated the relocation **Pass with risks** on `4baad882c6bee037c7dd27f34311e9cdfb7feea6`. CR verified the runbook fix against the exact export. The implementing host verified the read-only session records, candidate identity and unchanged status including ignored paths, and closed QA P5 and REV P3. The raw review reports are retained locally with the reported sandbox limits. This review covered the local relocation.
+
+## Live Cloudflare gate
+
+At 20:05 UTC, Bruno received four HTTP 403 challenges from Cloudflare Security level, rule `iuam`. The dedicated provider and Docker resources were withdrawn and independent public DNS returned NXDOMAIN. The [live evidence](evidence/live-cloudflare.md) records the receipt correction and the remaining ACs. A retry with a temporary hostname-scoped Under Attack Mode change requires separate maintainer approval. The local branch remains open for that run.
