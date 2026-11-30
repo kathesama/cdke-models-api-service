@@ -19,7 +19,10 @@ class Receipts(unittest.TestCase):
             "name": "edge-524",
             "status": "pass",
             "response": {"status": 524, "duration": 125000, "body": "never copy"},
-            "testResults": [{"description": EDGE_TEST, "status": "pass"}],
+            "testResults": [
+                {"description": EDGE_TEST, "status": "pass"},
+                {"description": "Expected contract for edge-524", "status": "pass"},
+            ],
             "path": "private local path",
             "request": {"url": "private address", "headers": {"Authorization": "secret"}},
         })
@@ -44,10 +47,42 @@ class Receipts(unittest.TestCase):
         self.assertEqual(receipt["status"], 403)
         self.assertFalse(receipt["passed"])
 
+    def test_receipt_rejects_a_missing_contract_assertion(self):
+        receipt = self.receipt(**{
+            "name": "health", "status": "pass", "response": {"status": 403},
+            "testResults": [{"description": EDGE_TEST, "status": "pass"}],
+        })
+        self.assertTrue(receipt["cf_ray_asserted"])
+        self.assertFalse(receipt["passed"])
+
+    def test_receipt_rejects_a_report_without_http_status(self):
+        receipt = self.receipt(**{
+            "name": "health", "status": "pass", "response": {},
+            "testResults": [
+                {"description": EDGE_TEST, "status": "pass"},
+                {"description": "Expected contract for health", "status": "pass"},
+            ],
+        })
+        self.assertFalse(receipt["passed"])
+        self.assertNotIn("status", receipt)
+
+    def test_receipt_rejects_an_unversioned_case(self):
+        with self.assertRaisesRegex(ValueError, "Unexpected case name"):
+            self.receipt(**{
+                "name": "unversioned", "status": "pass", "response": {"status": 200},
+                "testResults": [
+                    {"description": EDGE_TEST, "status": "pass"},
+                    {"description": "Expected contract for unversioned", "status": "pass"},
+                ],
+            })
+
     def test_live_524_without_elapsed_time_fails(self):
         receipt = self.receipt(**{
             "name": "edge-524", "status": "pass", "response": {"status": 524},
-            "testResults": [{"description": EDGE_TEST, "status": "pass"}],
+            "testResults": [
+                {"description": EDGE_TEST, "status": "pass"},
+                {"description": "Expected contract for edge-524", "status": "pass"},
+            ],
         })
         self.assertFalse(receipt["passed"])
         self.assertNotIn("margin_above_60s_ms", receipt)

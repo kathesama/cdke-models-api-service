@@ -9,22 +9,29 @@ from pathlib import Path
 CASE_ID = re.compile(r"[a-z0-9-]{1,64}")
 TIMEOUT = re.compile(r"\btimeout of 60000ms exceeded\b", re.IGNORECASE)
 EDGE_TEST = "Cloudflare edge supplied a Ray header"
+COLLECTION = Path(__file__).resolve().parents[4] / "bruno"
 
 
 def safe_results(report):
+    cases = {path.stem for path in COLLECTION.glob("*.bru") if path.name != "collection.bru"}
     for iteration in report:
         for row in iteration["results"]:
             case = row["name"]
-            if not CASE_ID.fullmatch(case):
+            if not CASE_ID.fullmatch(case) or case not in cases:
                 raise ValueError("Unexpected case name")
             response = row.get("response") or {}
             status = response.get("status")
             duration = response.get("duration")
             tests = row.get("testResults", [])
-            edge = any(t["description"] == EDGE_TEST and t["status"] == "pass" for t in tests)
-            passed = row.get("status") == "pass" and edge and all(t["status"] == "pass" for t in tests)
-            result = {"case": case, "cf_ray_asserted": edge, "passed": passed}
-            if type(status) is int and 100 <= status <= 599:
+            passing_tests = {test["description"] for test in tests if test["status"] == "pass"}
+            required_tests = {EDGE_TEST, f"Expected contract for {case}"}
+            http_status = type(status) is int and 100 <= status <= 599
+            passed = (
+                http_status and row.get("status") == "pass"
+                and required_tests <= passing_tests and all(test["status"] == "pass" for test in tests)
+            )
+            result = {"case": case, "cf_ray_asserted": EDGE_TEST in passing_tests, "passed": passed}
+            if http_status:
                 result["status"] = status
             if "status" in result and type(duration) is int and duration >= 0:
                 result["elapsed_ms"] = duration
