@@ -4,7 +4,7 @@ This fixture checks public HTTPS access to an isolated CPU-only origin. It uses 
 
 ## Local validation
 
-Run from `spikes/dei-63/`:
+Run from `docs/spikes/dei-63/`:
 
 ```text
 python -B -m unittest discover -s stub -v
@@ -36,7 +36,7 @@ Before issuing live requests, review the client's hosts file and compare the eff
 
 Pass the required credentials via process environment from the operator's private credential store. Supply `SPIKE_INFERENCE_ID` and `SPIKE_INFERENCE_SECRET` for inference, `SPIKE_MONITOR_ID` and `SPIKE_MONITOR_SECRET` for monitoring, and `SPIKE_GATEWAY_BEARER` for the inference origin. Supply `SPIKE_INVALID_ID`, `SPIKE_INVALID_SECRET` and `SPIKE_INVALID_BEARER` with synthetic invalid inputs for negative cases. Use `SPIKE_RETIRED_ID` and `SPIKE_RETIRED_SECRET` for previously valid, now revoked credentials. Clear the process environment after use.
 
-From `spikes/dei-63/bruno/`, use a report path outside the checkout:
+From `bruno/`, use a report path outside the checkout:
 
 ```text
 bru run completion.bru models.bru health.bru metrics.bru --disable-cookies --noproxy --env-var mode=spike --env-var base_url=https://cdke-spike-api.kathesama.ar --env-var model=cdke-spike-synthetic --env-var metric_name=cdke_spike_up --reporter-json <private-report-path> --reporter-skip-all-headers --reporter-skip-body
@@ -44,7 +44,7 @@ bru run completion.bru models.bru health.bru metrics.bru --disable-cookies --nop
 
 Use the same flags with the explicit negative cases `access-missing.bru`, `access-invalid.bru`, `monitor-token-for-models.bru`, `inference-token-for-health.bru`, `bearer-missing.bru`, `bearer-invalid.bru`, `method-denied.bru` and `path-denied.bru`. Read the stub's structured events with `docker compose -p cdke-dei63 logs stub`. Edge rejections must have zero corresponding stub events. Bearer and method rejections reaching the stub have a `received` and `denied` event but no `handled` event. The fixture logs only case ID, stage and safe route category. Confirm denial at the correct layer for each observed status.
 
-Convert every JSON report using `python -B ../probe/bruno_receipt.py <private-report-path>`. Retain only the sanitized result. Use distinct reports for each test phase. Any Bot Fight Mode event must be recorded separately from Access results. One call from mobile data is optional.
+Convert every JSON report using `python -B ../docs/spikes/dei-63/probe/bruno_receipt.py <private-report-path>`. Retain only the sanitized result. Use distinct reports for each test phase. Any Bot Fight Mode event must be recorded separately from Access results. One call from mobile data is optional.
 
 ## Timeouts, recovery and teardown
 
@@ -54,4 +54,4 @@ Convert every JSON report using `python -B ../probe/bruno_receipt.py <private-re
 4. Rotate both Access identities and the stub bearer. Rerun allowed cases with new credentials. After revocation, use `access-retired.bru` for the retired inference token and `monitor-retired.bru` with `SPIKE_RETIRED_MONITOR_ID` and `SPIKE_RETIRED_MONITOR_SECRET` for the retired monitoring token. Both must return Access denial with zero stub events. Use `bearer-invalid.bru` with the retired bearer to verify the typed 401. Use the clean new credentials for the final recovery confirmation.
 5. Withdraw the spike DNS route and revoke the remaining test credentials. Stop the dedicated Compose project and remove only the spike-owned provider objects. Restore Bot Fight Mode if changed. Compare the final route, app, token, tunnel and bot mode read-back with the baseline and record a negative public-route check.
 
-Keep all committed evidence public-safe. The DEI-64 handoff records the full tested CDKE commit, this collection's `spikes/dei-63/bruno/` directory, the observed edge margin and the cases to repeat from GKE. The collection remains in CDKE and can be retrieved from its pinned revision by a user with repository read access. Set `mode=integration` and the actual allowed `kathesama.ar` host, model, series and credentials through the DEI-64 environment. DEI-68 owns the workload identity and permanent secret handling.
+Keep all committed evidence public-safe. The DEI-64 handoff records the full tested CDKE commit, this collection's `bruno/` directory, the observed edge margin and the cases to repeat from GKE. The collection remains in CDKE and can be retrieved from its pinned revision by a user with repository read access. Set `mode=integration` and the actual allowed `kathesama.ar` host, model, series and credentials through the DEI-64 environment. DEI-68 owns the workload identity and permanent secret handling.

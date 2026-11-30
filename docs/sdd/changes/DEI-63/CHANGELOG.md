@@ -71,3 +71,14 @@
 - Closed QA P1 through P4 and REV P1 through P2. Both final reviewers examined the same head in separate read-only Codex CLI 0.171.0 sessions with no Apps or approvals. The no-write invocation and unchanged Git state checks passed, including ignored paths. No exact model identity was emitted.
 - QA cycle 4 UTC interval 18:39:44 to 18:42:54, original output SHA-256 `46b52c4ebff72e5ed1653e022f125c35d91bc3391724a8e92fef5e597f53fc23`. CR cycle 3 retry UTC interval 18:37:46 to 18:40:00, original output SHA-256 `a68a361695c87db221aa7b63114e9ae768bdb1907b8f224868eba76aac8d1f99`. Host limitations are preserved in the local reports.
 - Revalidated the frozen plan in a disposable validation checkout of the signed head. The direct invocation still expects the source-layout engineering catalog. Live provider acceptance, push and PR remain pending.
+
+## 2026-11-30T18:56:35+00:00 | Approved repository layout amendment
+
+- Recorded maintainer authority for bundle `6c7fc2bfa951088b14f5474ff1e1c89931ad7aa9c9725e57af801be54c5b20be`, PLAN `bdcd7f89285f25eb11e02ca524bf1e0f7ac6f1f855d87d052b6b0fbc4e0e8a6a` and SPEC `b46f8ad79bc8e269bac83c53af79f41a5dc24f9ad882d942d310610fb2606a7a`.
+- Moved the spike to `docs/spikes/dei-63/` and moved the identical versioned Bruno cases. Updated the runbook and smoke runner paths. The existing generation service did not change.
+
+## 2026-11-30T19:01:18+00:00 | Verified the relocated spike and collection
+
+- Verified 28 relocations and identical bytes for the 19 collection files. Local stub and probe tests, 37 gateway regressions, Docker readiness and cleanup, Compose and ingress and native SDD planning checks passed.
+- Re-ran pinned Bruno on the relocated collection and smoke runner. Eight regular checks and the negative Ray check passed. Long timing exited 0 with a 60.202 s client deadline and a separate simulated 524 at 185.017 s.
+- Reopened root `bruno/` in Bruno Desktop. Verified the corrected Jira description at 15:57 ART. Removed six local untracked legacy directories after verifying and backing up their 24 ignored Python caches.

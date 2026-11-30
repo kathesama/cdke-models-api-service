@@ -15,6 +15,7 @@ from pathlib import Path
 from bruno_receipt import safe_results
 
 ROOT = Path(__file__).resolve().parents[1]
+COLLECTION = ROOT.parents[2] / "bruno"
 sys.path.insert(0, str(ROOT / "stub"))
 from stub import make_handler
 
@@ -68,7 +69,7 @@ def smoke(bru_js, timing, missing_ray):
                         "--reporter-skip-all-headers", "--reporter-skip-body",
                     ]
                     process = subprocess.run(
-                        cmd, cwd=ROOT / "bruno", env=env, capture_output=True,
+                        cmd, cwd=COLLECTION, env=env, capture_output=True,
                         text=True, encoding="utf-8", timeout=225 if timing else 30,
                     )
                     source = raw.read_text(encoding="utf-8")
