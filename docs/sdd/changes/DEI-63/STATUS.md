@@ -1,6 +1,6 @@
 # DEI-63: Planning status
 
-Phase: Corrected live acceptance and provider teardown verified. Fresh independent QA and code review pending.
+Phase: Live acceptance verified and local PR handoff passed.
 Target: `cdke-models-api-service`.
 Base: `main` at `8733e7807f1c0323cc587928604638628329c026`, the merge of gateway PR #2.
 Branch: `feat/DEI-63-cloudflare-internet-spike`.
@@ -26,7 +26,7 @@ The bundle hashes the lexically sorted UTF-8 records `<path> <file SHA-256>\n`. 
 
 Katherine authorized this layout amendment in Codex, instructing the agent to proceed with the spike and Bruno moves. The two files above are frozen. The approved delegation covers branch, implementation, staging/commit, push and PR for CDKE. Live provider actions retain separate scope.
 
-The shared ignore rules and frozen plan were recorded in signed commit `4c510c5b98a2aad41738b83fd1dc7faff07775b4`. See the [local evidence](evidence/local-validation.md) for individual AC results. Push and PR publication are pending the required handoff reviews.
+The shared ignore rules and frozen plan were recorded in signed commit `4c510c5b98a2aad41738b83fd1dc7faff07775b4`. See the [local evidence](evidence/local-validation.md) for individual AC results. The signed branch is ready for authorized PR publication and human merge.
 
 ## Local review
 
@@ -44,4 +44,6 @@ Independent QA rated the relocation **Pass with risks** on `4baad882c6bee037c7dd
 
 At 20:05 UTC, Bruno received four HTTP 403 challenges from Cloudflare Security level, rule `iuam`. The dedicated provider and Docker resources were withdrawn and independent public DNS returned NXDOMAIN. The [live evidence](evidence/live-cloudflare.md) records the receipt correction and the remaining ACs. Katherine approved the temporary exact-host Under Attack rule. The subsequent run passed authorized calls, denials, deadlines, the real 524 and connector cutoff/recovery. Replacement credentials returned 401 on the immediate check after policy read-back. DNS, Access, the tunnel and the temporary rule were withdrawn. The isolated recheck succeeded after 11.875 s of readiness polling. Both retired Access identities were denied at the edge, the retired bearer was denied at the stub, and the replacement identities passed the last four checks. The live evidence covers all seven criteria and the temporary rule is absent. The DEI-64 handoff pins the tested commit and measured timeout margin.
 
-The first PR-handoff review raised incomplete receipt assertions, connector identity/isolation evidence and missing chronological revocation evidence. The reporter was hardened in `bb80f9f`. The final live matrix and local isolation and signature checks are retained in the linked evidence. The fresh gate reviews evaluate these fixes.
+The first PR-handoff review raised incomplete receipt assertions, connector identity/isolation evidence and missing chronological revocation evidence. The reporter was hardened in `bb80f9f`. The final live matrix and local isolation and signature checks are retained in the linked evidence. The fresh reviewers independently verified the fixes. The closing gate returned QA Pass and code review Ready with all seven ACs Covered and zero open findings.
+
+The closing review input is `ca2f848a094ba97b87064b46d023e383eee2b618`. The parent verified the unchanged branch, HEAD, ignored-path status and exact prior report content. The host returned scoped read-only reviewer tool-use attestations and the final report text. QA recorded one incidental generic marker line from a search across the other report and repeated the check on the authorized files. The search exposed no verdict or findings. Remote CI has no configured workflow on the branch. Human integration remains pending.
