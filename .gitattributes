@@ -1,7 +1,7 @@
 # Keep release fingerprints stable in Windows and Linux checkouts.
 /.dockerignore text eol=lf
 /requirements.txt text eol=lf
-/benchmarks/*.json text eol=lf
+/docs/benchmarks/*.json text eol=lf
 /docs/contracts/openapi.yaml text eol=lf
 /docs/sdd/changes/DEI-56/** text=auto eol=lf
 /docs/sdd/changes/DEI-5[7-9]/SPEC.md text eol=lf

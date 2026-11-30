@@ -14,7 +14,7 @@ from cdke.inference.api import artifact_digest
 from cdke.inference.queue import AdmissionController
 
 
-WORKLOAD = Path(__file__).resolve().parents[1] / "benchmarks" / "workload-json-v1.json"
+WORKLOAD = Path(__file__).resolve().parents[1] / "docs" / "benchmarks" / "workload-json-v1.json"
 CHAT = "/v1/chat/completions"
 METRICS = (
     "vllm:time_to_first_token_seconds",

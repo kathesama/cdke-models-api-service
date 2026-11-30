@@ -11,6 +11,7 @@ import sys
 import httpx
 
 from measure_local_gateway import ROOT, benchmark, run
+from benchmark_vllm import WORKLOAD
 from calibrate_gateway import exercise, prompts
 from probe_gateway_context import blob, development_cases
 from fetch_models import verify_complete_model
@@ -18,7 +19,7 @@ from fetch_models import verify_complete_model
 
 ANCHOR = ROOT / "docs/sdd/changes/DEI-56/evidence"
 INPUTS = (
-    "models/manifest.yaml", "ops/runtime-lock.yaml", "benchmarks/workload-json-v1.json",
+    "models/manifest.yaml", "ops/runtime-lock.yaml", WORKLOAD.relative_to(ROOT).as_posix(),
     "scripts/fetch_models.py", "scripts/benchmark_vllm.py",
     "scripts/local-checks/measure_local_gateway.py", "scripts/local-checks/calibrate_gateway.py",
     "scripts/local-checks/probe_gateway_context.py", "scripts/local-checks/recheck_gpu_evidence.py",
