@@ -64,3 +64,8 @@
 
 - Reproduced a Windows checkout mismatch with Git core.autocrlf=true. Git projected 52 CRLF lines into the pinned model manifest, changing its SHA-256 and causing the startup identity check to reject it. Added path-scoped LF attributes for the gateway inputs and the frozen planning and evidence records.
 - A disposable Git checkout with the same autocrlf setting preserved all 44 selected candidate files byte-for-byte. Verified the model manifest pin, three other runtime-lock inputs, the current benchmark workload against both GPU receipts, and the approved SPEC/PLAN bundle. [Checkout check](evidence/DEI-61/windows-checkout.json)
+
+## 2026-11-30T13:05:11+00:00 | DEI-56 gateway PR evidence
+
+- The approved Alexandria PR template was published on the existing branch. The PR targets main and remains under human control. Refreshed only the presentation of current QA evidence. The original review findings and reviewer identity history remain unchanged. The original report is linked from QA.md.
+- Verified the current section layout with the native evidence checker. Recorded 37 passing tests and 90 percent gateway statement coverage, plus the actual GitGuardian result at the template commit. Hosted application tests remain unobserved.

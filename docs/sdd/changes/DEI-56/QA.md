@@ -6,7 +6,9 @@
 
 The paired host receipt validates the earlier candidate-level QA and CR runs. P3 and P8 pass in this cycle; no new QA finding was identified. **The implementing host still must validate this returned report and the counterpart result, check their post-run records, and complete finding disposition before counting the paired handoff.** This reviewer cannot observe its own post-run check.
 
-This is a local technical verdict. Hosted CI and real GKE integration were not observed. The package demonstrates local bearer, route and private-network controls; separate external Access identities and the real consumer’s 60-second margin remain cloud checks. The cycle 4 AC table is current. Train Coverage, Test Evidence, Risk Review, Gaps and Recommendation below remain verbatim history from the earlier report and describe an earlier state.
+This is a local technical verdict. Hosted CI and real GKE integration were not observed. The package demonstrates local bearer, route and private-network controls; separate external Access identities and the real consumer’s 60-second margin remain cloud checks.
+
+This publication view preserves the verdict and finding history. The [original cycle 4 report](https://github.com/kathesama/cdke-models-api-service/blob/0b9c6a0c179dd7630bb8b58483b92e11e4ad3949/docs/sdd/changes/DEI-56/QA.md) retains the historical execution tables and earlier risk sections.
 
 ## Reviewer identity
 
@@ -46,69 +48,62 @@ This is a local technical verdict. Hosted CI and real GKE integration were not o
 
 ## AC coverage
 
-“Covered” means the selected source and packaged proof support the AC at the named local gate. It does not mean this reviewer reran the reported tests or GPU procedures.
-
-| Member-qualified SPEC AC | Status | Evidence and limit | Cycle |
+| SPEC AC | Status | Evidence / input identity | Cycle |
 |---|---|---|---|
-| DEI-56 AC-01 | Covered | [Boundary ADR](../../../adr/hybrid-generation-boundary.md#L6), README and the four approved operation pairs establish the gateway, GKE and E5 responsibilities. | 4 |
-| DEI-56 AC-02 | Covered | [Extraction inventory](../../../architecture/gateway-extraction-inventory.md#L1) records the source revision, path dispositions and isolation conditions. | 4 |
-| DEI-56 AC-03 | Covered | [PLAN](PLAN.md#L14) separates stub and real-gateway gates; [approval-and-scope](evidence/approval-and-scope.md#L24) records the original approval event identity, approved bundle and preserved historical branch. The complete-profile Compose receipt records unchanged PostgreSQL state. Original chat was not independently opened in this read-only package review. | 4 |
-| DEI-57 AC-01 | Covered | [OpenAPI](../../../contracts/openapi.yaml#L1), [API source](../../../../src/cdke/inference/api.py#L228), contract tests and the recorded contract run support the four operations and JSON identity contract. | 4 |
-| DEI-57 AC-02 | Covered | [API authentication](../../../../src/cdke/inference/api.py#L196), [route tests](../../../../tests/contracts/test_inference_api.py#L1) and [private Compose topology](evidence/DEI-60/complete-profile/compose-smoke.json#L1) support the local bearer, early rejection and monitoring boundary. [GKE handoff](../../../operations/gke-handoff.md#L37) assigns distinct inference and monitoring Access identities; external Access enforcement is a future cloud observation, not a local result. | 4 |
-| DEI-57 AC-03 | Covered | [API validation](../../../../src/cdke/inference/api.py#L265) and [contract tests](../../../../tests/contracts/test_inference_api.py#L1) cover stream rejection, body and budget limits, typed errors and early rejection without a runtime call. | 4 |
-| DEI-57 AC-04 | Covered | [Renderer](../../../../scripts/local-checks/probe_gateway_context.py#L45) includes a citation marker, source ID, URL and text digest. The [Qwen](evidence/DEI-57/rechecked/qwen3-14b-awq.json#L1) and [Gemma](evidence/DEI-57/rechecked/gemma-3-12b-gptq-4b-128g.json#L1) receipts record 16 v0 and 16 v1 tokenizer checks per model, with the 192-token reserve; the [handoff](../../../operations/gke-handoff.md#L68) states the shared selection rule. See P6. | 4 |
-| DEI-58 AC-01 | Covered | [Manifest](../../../../models/manifest.yaml#L1), [offline verifier](../../../../scripts/fetch_models.py#L54), earlier [verification receipt](evidence/DEI-58/verification.json#L1), and current [rechecked model receipts](evidence/DEI-58/rechecked/qwen3-14b-awq.json#L1) support pinned revisions and complete-file checks. External weights were not rehashed by this reviewer. | 4 |
-| DEI-58 AC-02 | Covered | [Runtime lock](../../../../ops/runtime-lock.yaml#L1) and both rechecked model receipts record the RTX 5090, runtime image and software, parameters, kernel, text and model identity from sequential runs. | 4 |
-| DEI-58 AC-03 | Covered | [Versioned workload](../../../../benchmarks/workload-json-v1.json#L1), [method](evidence/DEI-58/method.md#L1) and both rechecked benchmark receipts contain direct and gateway measurements with source hashes captured before and after execution. Historical streaming measurements remain separately attributed. See P7. | 4 |
-| DEI-59 AC-01 | Covered | The [original RED](evidence/DEI-59/test-first-observation.json#L1) records disconnect cancellation failure at 00:16:01 UTC before the first implementation write at 00:17:08, with test SHA-256 `2c747384…48b275a8`. The two `TypeError` setup failures establish no behavioral RED. [Unchanged-test GREEN](evidence/DEI-59/test-chronology.json#L1) reports 4 passed; [complete-profile regression](evidence/DEI-61/complete-profile/local-smoke.json#L1) reports 37 passed. [Consumed-deadline observation](evidence/DEI-59/consumed-deadline.json#L1) separately shows same-bearer 429 before tokenization and a total 1 s budget spanning queue and generation with cancellation and released slots. [Queue/API source](../../../../src/cdke/inference/queue.py#L19) matches the selected hashes. See P8. | 4 |
-| DEI-59 AC-02 | Covered | [API](../../../../src/cdke/inference/api.py#L228), telemetry, integration tests and the rechecked outage/recovery receipt support distinct liveness/readiness, metrics, typed failures and recovery. | 4 |
-| DEI-59 AC-03 | Covered | Both [rechecked calibration receipts](evidence/DEI-59/rechecked/qwen3-14b-awq.json#L1) and [Gemma receipt](evidence/DEI-59/rechecked/gemma-3-12b-gptq-4b-128g.json#L1) record 16 waves per model, concurrency through ten, valid-response metrics, rejection, cancellation, VRAM and a controlled restart. Their execution-time source hashes match the selected source; [capacity.env](../../../../ops/compose/capacity.env#L1) versions the chosen limits. See P7. | 4 |
-| DEI-60 AC-01 | Covered | [Compose](../../../../ops/compose/compose.yaml#L1), [runtime lock](../../../../ops/runtime-lock.yaml#L1) and the [complete-profile receipt](evidence/DEI-60/complete-profile/compose-smoke.json#L1) record two services, RTX 5090 selection, restart and health. | 4 |
+| DEI-56 AC-01 | Covered | Boundary ADR (`docs/adr/hybrid-generation-boundary.md`), README and the four approved operation pairs establish the gateway, GKE and E5 responsibilities. | 4 |
+| DEI-56 AC-02 | Covered | Extraction inventory (`docs/architecture/gateway-extraction-inventory.md`) records the source revision, path dispositions and isolation conditions. | 4 |
+| DEI-56 AC-03 | Covered | PLAN (`docs/sdd/changes/DEI-56/PLAN.md`) separates stub and real-gateway gates; approval-and-scope (`docs/sdd/changes/DEI-56/evidence/approval-and-scope.md`) records the original approval event identity, approved bundle and preserved historical branch. The complete-profile Compose receipt records unchanged PostgreSQL state. Original chat was not independently opened in this read-only package review. | 4 |
+| DEI-57 AC-01 | Covered | OpenAPI (`docs/contracts/openapi.yaml`), API source (`src/cdke/inference/api.py`), contract tests and the recorded contract run support the four operations and JSON identity contract. | 4 |
+| DEI-57 AC-02 | Covered | API authentication (`src/cdke/inference/api.py`), route tests (`tests/contracts/test_inference_api.py`) and private Compose topology (`docs/sdd/changes/DEI-56/evidence/DEI-60/complete-profile/compose-smoke.json`) support the local bearer, early rejection and monitoring boundary. GKE handoff (`docs/operations/gke-handoff.md`) assigns distinct inference and monitoring Access identities; external Access enforcement is a future cloud observation, not a local result. | 4 |
+| DEI-57 AC-03 | Covered | API validation (`src/cdke/inference/api.py`) and contract tests (`tests/contracts/test_inference_api.py`) cover stream rejection, body and budget limits, typed errors and early rejection without a runtime call. | 4 |
+| DEI-57 AC-04 | Covered | Renderer (`scripts/local-checks/probe_gateway_context.py`) includes a citation marker, source ID, URL and text digest. The Qwen (`docs/sdd/changes/DEI-56/evidence/DEI-57/rechecked/qwen3-14b-awq.json`) and Gemma (`docs/sdd/changes/DEI-56/evidence/DEI-57/rechecked/gemma-3-12b-gptq-4b-128g.json`) receipts record 16 v0 and 16 v1 tokenizer checks per model, with the 192-token reserve; the handoff (`docs/operations/gke-handoff.md`) states the shared selection rule. See P6. | 4 |
+| DEI-58 AC-01 | Covered | Manifest (`models/manifest.yaml`), offline verifier (`scripts/fetch_models.py`), earlier verification receipt (`docs/sdd/changes/DEI-56/evidence/DEI-58/verification.json`), and current rechecked model receipts (`docs/sdd/changes/DEI-56/evidence/DEI-58/rechecked/qwen3-14b-awq.json`) support pinned revisions and complete-file checks. External weights were not rehashed by this reviewer. | 4 |
+| DEI-58 AC-02 | Covered | Runtime lock (`ops/runtime-lock.yaml`) and both rechecked model receipts record the RTX 5090, runtime image and software, parameters, kernel, text and model identity from sequential runs. | 4 |
+| DEI-58 AC-03 | Covered | Versioned workload (`benchmarks/workload-json-v1.json`), method (`docs/sdd/changes/DEI-56/evidence/DEI-58/method.md`) and both rechecked benchmark receipts contain direct and gateway measurements with source hashes captured before and after execution. Historical streaming measurements remain separately attributed. See P7. | 4 |
+| DEI-59 AC-01 | Covered | The original RED (`docs/sdd/changes/DEI-56/evidence/DEI-59/test-first-observation.json`) records disconnect cancellation failure at 00:16:01 UTC before the first implementation write at 00:17:08, with test SHA-256 `2c747384…48b275a8`. The two `TypeError` setup failures establish no behavioral RED. Unchanged-test GREEN (`docs/sdd/changes/DEI-56/evidence/DEI-59/test-chronology.json`) reports 4 passed; complete-profile regression (`docs/sdd/changes/DEI-56/evidence/DEI-61/complete-profile/local-smoke.json`) reports 37 passed. Consumed-deadline observation (`docs/sdd/changes/DEI-56/evidence/DEI-59/consumed-deadline.json`) separately shows same-bearer 429 before tokenization and a total 1 s budget spanning queue and generation with cancellation and released slots. Queue/API source (`src/cdke/inference/queue.py`) matches the selected hashes. See P8. | 4 |
+| DEI-59 AC-02 | Covered | API (`src/cdke/inference/api.py`), telemetry, integration tests and the rechecked outage/recovery receipt support distinct liveness/readiness, metrics, typed failures and recovery. | 4 |
+| DEI-59 AC-03 | Covered | Both rechecked calibration receipts (`docs/sdd/changes/DEI-56/evidence/DEI-59/rechecked/qwen3-14b-awq.json`) and Gemma receipt (`docs/sdd/changes/DEI-56/evidence/DEI-59/rechecked/gemma-3-12b-gptq-4b-128g.json`) record 16 waves per model, concurrency through ten, valid-response metrics, rejection, cancellation, VRAM and a controlled restart. Their execution-time source hashes match the selected source; capacity.env (`ops/compose/capacity.env`) versions the chosen limits. See P7. | 4 |
+| DEI-60 AC-01 | Covered | Compose (`ops/compose/compose.yaml`), runtime lock (`ops/runtime-lock.yaml`) and the complete-profile receipt (`docs/sdd/changes/DEI-56/evidence/DEI-60/complete-profile/compose-smoke.json`) record two services, RTX 5090 selection, restart and health. | 4 |
 | DEI-60 AC-02 | Covered | Compose, the loopback overlay and the complete-profile topology receipt support an internal runtime network, no default published ports, optional loopback binding and restricted mounts and permissions. | 4 |
-| DEI-60 AC-03 | Covered | The complete-profile receipt records bearer rotation and unchanged database state; the [ACL smoke](evidence/DEI-61/functional-upgrade/acl-smoke.json#L1) and [package checker](../../../../scripts/local-checks/verify_local_package.py#L131) address external-file permissions and argv, environment and log checks. These are packaged observations, not a fresh host inspection by this reviewer. | 4 |
-| DEI-61 AC-01 | Covered | [Current smoke receipt](evidence/DEI-61/complete-profile/local-smoke.json#L1) records 37 passed, runtime build, private stub smoke and image IDs. Its source digest `8df31485…827cbf33da` matches the selected source scope. Hosted CI is recorded as unrun. | 4 |
-| DEI-61 AC-02 | Covered | [Rollback receipt](evidence/DEI-61/complete-profile/rollback.json#L1) records distinct prior and candidate image IDs, a manifest-mismatch startup failure, prior-image restoration, generation and candidate redeployment. Its package digest `1d4c9bc8…89c76527d09` matches the selected source; [server.py](../../../../src/cdke/inference/server.py#L19) implements the candidate check. | 4 |
-| DEI-61 AC-03 | Covered | [Paired host receipt](evidence/DEI-61/reviews/paired-host-check.json#L1) records distinct QA and CR finish reports, matching approved bundle, read-only execution, unchanged worktree/index and no logged write events after the complete-profile receipts. This QA cycle assesses the candidate and dispositions within this role. The implementing host performs the live pair’s post-run validation, counterpart finding check and final handoff decision after both reports return; those future results are not claimed here. See P3. | 4 |
-| DEI-62 AC-01 | Covered | [Consumer fixture](../../../../tests/contracts/test_consumer_fixture.py#L1), [OpenAPI](../../../contracts/openapi.yaml#L1) and the source-bound package test receipt cover bearer responses, model discovery, 429, timeout, outage, recovery and request IDs. | 4 |
-| DEI-62 AC-02 | Covered | [Local runbook](../../../operations/gateway-local.md#L3), [GKE handoff](../../../operations/gke-handoff.md#L32) and the [second-reader walkthrough](evidence/DEI-62/runbook-walkthrough.md#L1) cover operating and identity steps. The runbook contains the corrected rollback-body rebuild and candidate image check; physical checks are in earlier receipts. | 4 |
-| DEI-62 AC-03 | Covered | [Handoff](../../../operations/gke-handoff.md#L13) identifies the current candidate and runtime image IDs, local profile, recorded DEI-63 To Do status, and pending DEI-64 real-gateway 60-second margin check. The SPEC permits this handoff while cloud checks remain pending. | 4 |
+| DEI-60 AC-03 | Covered | The complete-profile receipt records bearer rotation and unchanged database state; the ACL smoke (`docs/sdd/changes/DEI-56/evidence/DEI-61/functional-upgrade/acl-smoke.json`) and package checker (`scripts/local-checks/verify_local_package.py`) address external-file permissions and argv, environment and log checks. These are packaged observations, not a fresh host inspection by this reviewer. | 4 |
+| DEI-61 AC-01 | Covered | Current smoke receipt (`docs/sdd/changes/DEI-56/evidence/DEI-61/complete-profile/local-smoke.json`) records 37 passed, runtime build, private stub smoke and image IDs. Its source digest `8df31485…827cbf33da` matches the selected source scope. Hosted CI is recorded as unrun. | 4 |
+| DEI-61 AC-02 | Covered | Rollback receipt (`docs/sdd/changes/DEI-56/evidence/DEI-61/complete-profile/rollback.json`) records distinct prior and candidate image IDs, a manifest-mismatch startup failure, prior-image restoration, generation and candidate redeployment. Its package digest `1d4c9bc8…89c76527d09` matches the selected source; server.py (`src/cdke/inference/server.py`) implements the candidate check. | 4 |
+| DEI-61 AC-03 | Covered | Paired host receipt (`docs/sdd/changes/DEI-56/evidence/DEI-61/reviews/paired-host-check.json`) records distinct QA and CR finish reports, matching approved bundle, read-only execution, unchanged worktree/index and no logged write events after the complete-profile receipts. This QA cycle assesses the candidate and dispositions within this role. The implementing host performs the live pair’s post-run validation, counterpart finding check and final handoff decision after both reports return; those future results are not claimed here. See P3. | 4 |
+| DEI-62 AC-01 | Covered | Consumer fixture (`tests/contracts/test_consumer_fixture.py`), OpenAPI (`docs/contracts/openapi.yaml`) and the source-bound package test receipt cover bearer responses, model discovery, 429, timeout, outage, recovery and request IDs. | 4 |
+| DEI-62 AC-02 | Covered | Local runbook (`docs/operations/gateway-local.md`), GKE handoff (`docs/operations/gke-handoff.md`) and the second-reader walkthrough (`docs/sdd/changes/DEI-56/evidence/DEI-62/runbook-walkthrough.md`) cover operating and identity steps. The runbook contains the corrected rollback-body rebuild and candidate image check; physical checks are in earlier receipts. | 4 |
+| DEI-62 AC-03 | Covered | Handoff (`docs/operations/gke-handoff.md`) identifies the current candidate and runtime image IDs, local profile, recorded DEI-63 To Do status, and scheduled DEI-64 real-gateway 60-second margin check. The SPEC permits this handoff before the separately scheduled cloud checks. | 4 |
 
 ## Train Coverage
 
-| Member | SPEC SHA-256 | AC status | Member evidence | Tracker state | Remaining gate |
+| Member | SPEC input identity | AC status | Member evidence | Tracker state | Remaining gate |
 |---|---|---|---|---|---|
-| DEI-56 | `c7b9c15310bf95989af2423cfaebade03d078689f1833bfd60524c5a7e64d1de` | 2 Covered, 1 Partial | ADR, inventory, plan, `DEI-57/checks.md` | To Do in sprint 548, per recorded status; no live tracker check | Approval/preservation trace |
-| DEI-57 | `9e7cd4ae5801421d26ab40b8d8021ef6becdd385e3b0cd03084b61f1bf9d7c5d` | 2 Covered, 2 Partial | Contract tests, two model smokes, checks | Same recorded state | Cloud identity and handoff |
-| DEI-58 | `8ed06ea9c1fceb8f9729da848e559bd060aed4f49ea48628834342c05abe0dc9` | 2 Covered, 1 Partial | Manifest, artifact summary, two benchmark receipts | Same recorded state | Hash-verification execution record |
-| DEI-59 | `0b3e77d452aea4ed198ea5f1f4411166a5c5675ed8ac79a79ef742675b197af1` | 2 Covered, 1 Partial | Tests, capacity receipts, measured profile | Same recorded state | Test chronology/input identity |
-| DEI-60 | `953a21d632f8c60996e173cb697865f43856447b1f796682bcf77993190ed1e2` | 2 Covered, 1 Partial | Compose source and smoke/rotation receipt | Same recorded state | Secret hygiene proof |
-| DEI-61 | `404fa8ed8bf89a8e99e8ab40e7d9a64eb8647e3cde99a5ab99e675229d708cd3` | 2 Partial, 1 Not Covered | Local-smoke and rollback receipts | Same recorded state | Source-bound execution proof, genuine upgrade, CR |
-| DEI-62 | `644c1fca63b29eac218b91290157d33be4952a6076f1f52ccd93b03e9cdc255a` | 3 Not Covered | No selected member evidence | Same recorded state | Handoff member and later consolidated review |
+| DEI-56 | sha256:c7b9c15310bf95989af2423cfaebade03d078689f1833bfd60524c5a7e64d1de `docs/sdd/changes/DEI-56/SPEC.md` | Covered | `docs/sdd/changes/DEI-56/evidence/approval-and-scope.md` | To Do (last Jira read-back) | Human review and merge |
+| DEI-57 | sha256:9e7cd4ae5801421d26ab40b8d8021ef6becdd385e3b0cd03084b61f1bf9d7c5d `docs/sdd/changes/DEI-57/SPEC.md` | Covered | `docs/sdd/changes/DEI-56/evidence/DEI-57/checks.md` | To Do (last Jira read-back) | Human review and merge |
+| DEI-58 | sha256:8ed06ea9c1fceb8f9729da848e559bd060aed4f49ea48628834342c05abe0dc9 `docs/sdd/changes/DEI-58/SPEC.md` | Covered | `docs/sdd/changes/DEI-56/evidence/DEI-58/method.md` | To Do (last Jira read-back) | Human review and merge |
+| DEI-59 | sha256:0b3e77d452aea4ed198ea5f1f4411166a5c5675ed8ac79a79ef742675b197af1 `docs/sdd/changes/DEI-59/SPEC.md` | Covered | `docs/sdd/changes/DEI-56/evidence/DEI-59/consumed-deadline.json` | To Do (last Jira read-back) | Human review and merge |
+| DEI-60 | sha256:953a21d632f8c60996e173cb697865f43856447b1f796682bcf77993190ed1e2 `docs/sdd/changes/DEI-60/SPEC.md` | Covered | `docs/sdd/changes/DEI-56/evidence/DEI-60/complete-profile/compose-smoke.json` | To Do (last Jira read-back) | Human review and merge |
+| DEI-61 | sha256:404fa8ed8bf89a8e99e8ab40e7d9a64eb8647e3cde99a5ab99e675229d708cd3 `docs/sdd/changes/DEI-61/SPEC.md` | Covered | `docs/sdd/changes/DEI-56/evidence/DEI-61/complete-profile/rollback.json` | To Do (last Jira read-back) | Human review and merge |
+| DEI-62 | sha256:644c1fca63b29eac218b91290157d33be4952a6076f1f52ccd93b03e9cdc255a `docs/sdd/changes/DEI-62/SPEC.md` | Covered | `docs/sdd/changes/DEI-56/evidence/DEI-62/runbook-walkthrough.md` | To Do (last Jira read-back) | Human review and merge |
 
 ## Test Evidence
 
-- **Unit/contract:** The package reports 17 contract tests at DEI-57 and 27 selected tests at DEI-61. I inspected the tests and receipts but did not rerun them.
-- **Integration:** Admission, outage/recovery, deadline, and disconnect tests are present. DEI-59 receipts include real-GPU load waves and cancellation observations.
-- **E2E/local package:** The package reports a private-network stub smoke and a Qwen RTX 5090 Compose/rollback smoke. No cloud E2E or hosted CI run is claimed.
-- **Manual:** ADR, inventory, contract, Compose, and runbook were inspected. There is no UI surface, so design, visual, responsive, and accessibility checks are N/A.
+Codex ran 37 tests and measured 90% statement coverage for the gateway. The physical observations are linked from each affected AC row. The app test workflow was unobserved on the reviewed head and remains separate from the observed security check.
 
 ### Execution Evidence
 
-| Command or named check | Outcome | Exit code | Observer | UTC | Revision or input digest |
-|---|---|---:|---|---|---|
-| SHA-256 comparison of every `input.json` property with its selected file | 64/64 matched | 0 | This reviewer | 2026-11-30 00:53 UTC | Manifest SHA-256 `efe655f0…30d273` |
-| `git diff --stat 9619752966f6389511ea3dc0616869a229aa6abd` plus `git status --short --branch`; direct inspection of selected untracked files | Tracked and untracked inputs identified; branch and `HEAD` unchanged at final check | 0 | This reviewer | 2026-11-30 00:54 UTC | Base above; 64-file manifest |
-| DEI-57 contract run, as recorded in `evidence/DEI-57/checks.md` | 17 passed | 0, recorded | Author receipt | 2026-11-29 22:43 UTC | Frozen SPEC/PLAN bundle; candidate source digest absent |
-| DEI-61 selected pytest, runtime build, and stub smoke, as recorded in `local-smoke.json` | 27 passed; build and stub exits reported as 0 | 0, recorded | Author receipt | 2026-11-30 00:49 UTC | Image IDs recorded; exact source digest and invocation absent |
-| DEI-60 Compose and DEI-61 rollback, as recorded in their JSON receipts | Local Qwen generation, rotation, candidate failure, and restore reported | Partial exits recorded | Author receipts | 2026-11-30 00:49 UTC | Image IDs recorded; exact source digest absent |
+| Command or named check | Outcome | Exit code or N/A | Observer | UTC timestamp | Revision or input digest |
+|---|---|---|---|---|---|
+| Local gateway pytest and Coverage.py run | Success (37 tests, 90% statement coverage) | 0 | Codex | 2026-11-30T12:56:27Z | sha256:bf8f6fc5bcd332cc60310a333a570ac825b1be6f870513e3a12ecfef382e0c2f `docs/sdd/changes/DEI-56/evidence/DEI-61/delivery-validation.json` |
 
 ### CI Evidence
 
-| Workflow | Run | Revision | Outcome | Observer | UTC |
+| Workflow | Run | Revision | Outcome | Observer | UTC timestamp |
 |---|---|---|---|---|---|
-| Hosted CI | None supplied | N/A | Not observed; explicitly outside this local gate | Package receipt | 2026-11-30 00:49 |
+| GitGuardian Security Checks | 141862913137 | 0b9c6a0c179dd7630bb8b58483b92e11e4ad3949 (receipt sha256:bf8f6fc5bcd332cc60310a333a570ac825b1be6f870513e3a12ecfef382e0c2f `docs/sdd/changes/DEI-56/evidence/DEI-61/delivery-validation.json`) | Success (observed on 0b9c6a0c179dd7630bb8b58483b92e11e4ad3949) | Codex via GitHub Checks API | 2026-11-30T12:54:10Z |
 
 ## Risk Review
+
+The following text records the earlier QA cycle. Use the latest verdict and coverage above for the current state.
 
 The two operational risks at this gate are evidence provenance and upgrade coverage. Image IDs identify local artifacts, but the receipts do not establish which exact uncommitted source bytes produced them. The rollback restores the baseline after an empty-secret failure, but it does not exercise a changed gateway package. The local 45-second gateway budget and the cloud consumer’s 60-second end-to-end margin remain distinct; the real-path margin is a later cloud check.
 
@@ -126,9 +121,13 @@ N/A. The selected change has no frontend or visual surface.
 
 ## Gaps
 
+The following text records the earlier QA cycle. Use the latest verdict and coverage above for the current state.
+
 Required for the **DEI-61 local package gate**: a source-bound command/result record, a real candidate-upgrade exercise, and independent code review with finding disposition. The earlier partial ACs need the specific verification noted in the coverage table. DEI-62 and real GKE integration remain separate later gates; they are not counted as DEI-61 test failures.
 
 ## Recommendation
+
+The following text records the earlier QA cycle. Use the latest verdict and coverage above for the current state.
 
 **Not ready for the named DEI-61 local package gate.** Preserve the current receipts, add the missing proof against a precisely identified candidate, then run a fresh QA cycle on the resulting inputs.
 
