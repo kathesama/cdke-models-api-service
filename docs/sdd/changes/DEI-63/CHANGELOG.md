@@ -1,0 +1,49 @@
+# DEI-63: Planning changelog
+
+## 2026-11-30T15:18:34+00:00 | Scope and approval draft
+
+- Read DEI-63, its epic and the gateway, integration and identity references. Verified `To Do` with zero subtasks and without an active sprint. Confirmed the producer merge from GitHub and the UNLu working-copy baseline.
+- Read sections 8.1 and 8.2 of the reconciled boundary proposal. Read official references for Access, Tunnel, Prometheus and the live cost assumptions. Observed public Cloudflare NS delegation and NXDOMAIN for the spike hostname.
+- Drafted the standalone spike SPEC and PLAN for human review. Provider account rights, cluster reuse, image pins and exact cost remain execution preflight inputs. Implementation and provisioning are awaiting approval.
+
+## 2026-11-30T15:27:45+00:00 | Scope corrected to isolated Internet access
+
+- Replaced the unapproved GKE-pod draft after the maintainer narrowed the test. The dedicated Cloudflare path and synthetic local origin remain. An authorized client outside the origin LAN supplies the external vantage. The real GKE client, GPU gateway, app failure handling and Prometheus scrape are later integration work.
+- Removed the proposed GKE resource and cost envelope. Recorded the intended zero incremental provider spend conditional on reuse and scope. Recorded the Jira wording gap for reconciliation.
+
+## 2026-11-30T15:29:14+00:00 | Revised planning validation
+
+- Passed Alexandria workspace, SPEC/PLAN and changelog validation in a disposable UNLu checkout. Presented the installed engineering catalog under the validator's source-layout lookup without changing the actual repositories or their Git indexes.
+- Verified seven acceptance criteria, six mapped tasks, five runtime evidence rows and the SPEC/PLAN bundle SHA-256 `1b6e91af7d49afee82e807202bffa57747fb066dfde6162bfdfd5e841ac03bf1`. Runtime and provider checks remain pending execution.
+
+## 2026-11-30T16:00:06+00:00 | Local Bruno revision and Jira description
+
+- Revised AC-01, AC-03 through AC-07 and their mapped tasks and checks for local Bruno, public DNS and `cf-ray`, real and simulated 524, and Bot Fight Mode inventory and restoration.
+- Verified Bruno's documented per-request timeout and report flags. The Windows planning shell did not resolve `bru`. The plan requires a smoke check on the pinned CLI with Python available for timed cases. Bruno secrets are passed in the child process environment and nonsecret overrides use `--env-var`.
+- Updated the DEI-63 description in Jira and confirmed its text verbatim after normalizing Markdown bullet markers. Jira recorded 13:00 ART, with status `To Do`, parent DEI-2 and zero subtasks.
+- Passed Alexandria workspace, SPEC/PLAN and changelog validation in a disposable UNLu checkout. Verified seven acceptance criteria, six mapped tasks, five runtime evidence rows and SPEC/PLAN bundle SHA-256 `aa6adcb36b4f42a5457458ac72cfe15d90553fc11a4dda6380f6c4c308c86805`. Provider and runtime checks remain pending execution.
+
+## 2026-11-30T16:07:09+00:00 | Maintainer approval and preflight
+
+- Recorded Katherine's approval in the Codex conversation of bundle `aa6adcb36b4f42a5457458ac72cfe15d90553fc11a4dda6380f6c4c308c86805`. The frozen PLAN digest is `e87bdafec5dc428b6bd26fb259d252b5c322a40604f518fa4a946aabe4bada52` and the frozen SPEC digest is `c16c0562ecb659b7a53a3c8f2c2219bee73b4ddb1187fe5aff637379773fb0fe`.
+- Rechecked the frozen digests and passed Alexandria workspace, SPEC/PLAN and changelog validation. Read-only preflight confirmed UNLu `main` and the existing unstaged `AGENTS.md` edit, Docker Compose v5.7.1, Node.js and cloudflared. Bruno CLI was absent from the shell PATH.
+- Branch create and checkout authority remains pending under the approved SPEC and Alexandria delivery rules.
+
+## 2026-11-30T17:35:09+00:00 | CDKE repository correction
+
+- Recorded the maintainer's correction directing the spike to `cdke-models-api-service` and clarifying that plan approval includes the documented branch, commit, push and PR workflow, with merge by the maintainer.
+- Rebased the review package's target, base contract and delivery delegation on CDKE PR #2. The previous UNLu package remains historical and the seven AC rows retain identical bytes.
+- Inspected the primary CDKE working copy on `main` at `8733e7807f1c0323cc587928604638628329c026`. It had zero commits ahead of its existing upstream and 72 untracked files, all under `__pycache__`. The branch departure check remains pending.
+- Verified all 72 pending files have the `.pyc` extension. Passed Alexandria workspace, SPEC/PLAN and changelog validation against the CDKE baseline in a disposable validation checkout. The revised review package covers seven unchanged ACs, six mapped tasks and five runtime evidence rows. The SPEC/PLAN bundle SHA-256 is `d3cd951d95cf2308506c3add47d12819d37b498cc0cc348bd0f558bfc973b0ba`.
+
+## 2026-11-30T17:57:13+00:00 | Jira, cache rules and collection handoff
+
+- Verified that the 72 Python cache files are locally ignored and the CDKE working copy is clean on `main`. The planned first spike commit adds the tracked ignore rules.
+- Updated DEI-63 in Jira. Read back and matched the revised title and description, replacement label `cdke-onprem-gateway`, status `To Do` and parent DEI-2.
+- Updated AC-07 and its PLAN mapping to record the tested CDKE revision and path for Bruno reuse by DEI-64. Explicitly scoped evidence checks to future public visibility.
+- Passed Alexandria workspace, SPEC/PLAN and changelog validation against the CDKE base in a disposable validation checkout. Verified seven ACs, six mapped tasks, five runtime evidence rows and bundle SHA-256 `a32b690ddf042b3de5023a1f9750a8afc7dcb2ad1cea23fe577bb46596288d85`.
+
+## 2026-11-30T18:05:39+00:00 | Maintainer approval and branch
+
+- Recorded approval for bundle `a32b690ddf042b3de5023a1f9750a8afc7dcb2ad1cea23fe577bb46596288d85`, PLAN `5f36ebb52116ed1ffa624959c5026081969ab674ac7a856f02024e0a3c9af899` and SPEC `29275e168e05c0fd745dbdb43d65ee61fb5373dd2773ec7d8ca96aeeb2482b84`.
+- Confirmed the primary CDKE working copy was clean with zero local commits ahead of its existing upstream. Rechecked the bundle and native Alexandria validators, then created and verified `feat/DEI-63-cloudflare-internet-spike` at the reviewed gateway merge.

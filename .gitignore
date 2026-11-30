@@ -8,3 +8,7 @@
 
 # Host-specific gateway settings
 /.env
+
+# Python bytecode cache
+__pycache__/
+*.pyc
