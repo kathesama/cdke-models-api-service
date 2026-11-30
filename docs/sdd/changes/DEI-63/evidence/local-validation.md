@@ -27,3 +27,14 @@ All commands below used local synthetic fixtures. Provider resources, live DNS, 
 | DEI-63 AC-05 | Partial | Verified the local deadline and separately simulated 524. A live 524, connector cutoff and recovery are pending. |
 | DEI-63 AC-06 | Not Covered | Live credential replacement, revocation and cleanup are pending. |
 | DEI-63 AC-07 | Partial | Versioned collection, sanitized local receipts and retrieval instructions exist. The tested live revision, real margin and cleanup evidence are pending. |
+
+## Follow-up preflight evidence
+
+Observer: Codex implementing session. Findings checked and recorded at 2026-11-30T18:29:49+00:00.
+
+| Named check | Exit and observation | Input identity |
+|---|---|---|
+| Bruno loopback timing with the longer synthetic edge response | Exit 0. The 75 s origin exceeded the client deadline at 60.188 s, with no HTTP response. The separate case accepted a simulated 524 after 185.023 s under the configured 210 s timeout. No real Cloudflare timing is inferred. | Timing smoke SHA-256 `929787bf3c45724dedd4af6cb3fac898f7a0113011c40cd9f21de42a06a245d6`, with the collection from `70ae7a219135628cddf27d46fffe0eb3c58dd2be`. |
+| Isolated Compose startup and health check | Exit 0. Synthetic bearer file was readable in the non-root stub on Docker Desktop. The container answered internal readiness. Docker inspect showed an internal origin network and zero host bindings. The exact temporary container and network were removed and the project returned to baseline. | Stub, Compose file and collection from `70ae7a219135628cddf27d46fffe0eb3c58dd2be`. Used an existing local Python 3.12 image by immutable local ID. The live connector was outside this test. |
+| Read-only provider and resolver baseline | No matching spike DNS record appeared in the Free zone dashboard. Bot Fight Mode was enabled. A hosts-file check found no override and the effective resolver returned no address. No provider configuration was modified. | Existing `kathesama.ar` zone and expected spike hostname. |
+| Original behavioral RED identity | Exit 1 with five HTTP behavior mismatches. The 404-only fixture SHA-256 was reconstructed from the original emitted source. | RED fixture `8269f86fabc8414fc310f113764c9d1aa0640ca765b5e07cf5c7239847d699a2`; unchanged test file `10285aa68bfd9749212cdaba34b8b7078ef172ebb603234e4aa7987d855ef1af`. |

@@ -53,3 +53,9 @@
 - Implemented the isolated stub, Compose and tunnel templates, Bruno collection, timing probe and report sanitizer on the approved CDKE branch.
 - Recorded RED/GREEN, 12 local unit tests, 37 gateway regressions, 84% combined branch coverage on executable fixture modules, the eight Bruno cases and loopback timing in the local evidence. The 524 result was simulated.
 - Required live Access controls, edge-generated 524, cutoff/recovery, rotation and teardown remain pending at the provider authorization gate.
+
+## 2026-11-30T18:29:49+00:00 | Follow-up on local QA and code review
+
+- The independent local review cycle reported that the longer Bruno timing check was inconclusive and that the requested Git diff could not be read in the reviewer sandbox. QA also required actual stub startup with isolated container credentials.
+- Exercised a longer synthetic response after 180 seconds, verified origin startup and cleanup in Docker, and added the exact local results and input hashes to the retained evidence.
+- Observed the existing Free zone and enabled Bot Fight Mode in a read-only dashboard preflight. The live test window remains pending.

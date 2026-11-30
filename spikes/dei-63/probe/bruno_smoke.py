@@ -26,13 +26,15 @@ INPUTS = (
     "SPIKE_INFERENCE_ID", "SPIKE_INFERENCE_SECRET", "SPIKE_MONITOR_ID",
     "SPIKE_MONITOR_SECRET", "SPIKE_GATEWAY_BEARER", "SPIKE_INVALID_BEARER",
 )
+ORIGIN_DELAY = 75
+LATE_EDGE_DELAY = 185
 
 
 def smoke(bru_js, timing, missing_ray):
     markers = {key: f"dei63-local-fixture-{i}" for i, key in enumerate(INPUTS)}
     env = dict(os.environ, **markers)
     origin = make_handler(
-        markers["SPIKE_GATEWAY_BEARER"], 75 if timing else 0,
+        markers["SPIKE_GATEWAY_BEARER"], ORIGIN_DELAY if timing else 0,
         lambda _: None, time.sleep,
     )
 
@@ -44,6 +46,7 @@ def smoke(bru_js, timing, missing_ray):
 
         def reply(self, status, body, request_id=None):
             if timing and status == 200 and self.headers.get("X-Spike-Case") == "edge-524":
+                time.sleep(LATE_EDGE_DELAY - ORIGIN_DELAY)
                 status, body = 524, {"source": "synthetic loopback"}
             super().reply(status, body, request_id)
 
@@ -66,7 +69,7 @@ def smoke(bru_js, timing, missing_ray):
                     ]
                     process = subprocess.run(
                         cmd, cwd=ROOT / "bruno", env=env, capture_output=True,
-                        text=True, encoding="utf-8", timeout=95 if timing else 30,
+                        text=True, encoding="utf-8", timeout=225 if timing else 30,
                     )
                     source = raw.read_text(encoding="utf-8")
                     for marker in markers.values():
@@ -94,7 +97,7 @@ def smoke(bru_js, timing, missing_ray):
                 assert deadline_code != 0 and deadline_row["passed"]
                 assert 59_000 <= deadline_row["elapsed_ms"] <= 65_000
                 assert delayed_code == 0 and delayed_row["passed"] and delayed_row["status"] == 524
-                assert delayed_row["elapsed_ms"] >= 74_000
+                assert 180_000 <= delayed_row["elapsed_ms"] < 210_000
                 results = [deadline_row, delayed_row]
             return {"simulated": True, "expected_missing_ray_failure": missing_ray, "results": results}
         finally:
