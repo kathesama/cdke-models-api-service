@@ -1,0 +1,10 @@
+services:
+  gateway:
+    networks:
+      - runtime_private
+      - loopback_edge
+    ports:
+      - "127.0.0.1:${CDKE_GATEWAY_PORT:-18080}:8080"
+
+networks:
+  loopback_edge:

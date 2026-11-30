@@ -1,0 +1,41 @@
+{
+  "observer": "Codex",
+  "utc": "2026-11-30T01:37:31.379118+00:00",
+  "manifest_sha256": "448b91c2888a78b4c42f72324ae5880f1827c1e962458d0effb5056a32223fdd",
+  "previous_shard_manifest_sha256": "03e083991e72c829e415098b33c181d190a510f0036330790ca68230e5c76e3d",
+  "method": "Compare every non-shard file to the local Hugging Face metadata revision and ETag. Keep the approved shard hashes. Pin all plain files under the model folder and reject unlisted files when serving.",
+  "profiles": {
+    "Qwen/Qwen3-14B-AWQ": {
+      "revision": "31c69efc29464b6bb0aee1398b5a7b50a99340c3",
+      "matched_cached_git_blob_identity": [
+        ".gitattributes",
+        "config.json",
+        "generation_config.json",
+        "LICENSE",
+        "merges.txt",
+        "model.safetensors.index.json",
+        "README.md",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json"
+      ]
+    },
+    "ISTA-DASLab/gemma-3-12b-it-GPTQ-4b-128g": {
+      "revision": "67efa0d967f006e11a06c1d6699bf74a8403a9ac",
+      "matched_cached_git_blob_identity": [
+        ".gitattributes",
+        "added_tokens.json",
+        "chat_template.json",
+        "config.json",
+        "generation_config.json",
+        "model.safetensors.index.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "README.md",
+        "special_tokens_map.json",
+        "tokenizer.model",
+        "tokenizer_config.json"
+      ]
+    }
+  }
+}

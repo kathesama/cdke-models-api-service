@@ -1,0 +1,56 @@
+{
+  "utc": "2026-11-30T01:09:23.437153+00:00",
+  "observer": "Codex",
+  "source_sha256": "6ceea21624718fdea1b8dd8815016319a8cec99b112d03586f6f22a31910b637",
+  "source_scope": [
+    "requirements.txt",
+    ".dockerignore",
+    "docs/contracts/openapi.yaml",
+    "src/cdke/inference",
+    "ops",
+    "models",
+    "tests",
+    "scripts"
+  ],
+  "commands": [
+    [
+      "python",
+      "-B",
+      "-m",
+      "pytest",
+      "-p",
+      "no:asyncio",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "tests/contracts",
+      "tests/integration",
+      "tests/local"
+    ],
+    [
+      "docker",
+      "build",
+      "--pull=false",
+      "-q",
+      "-f",
+      "ops/runtime/Dockerfile.vllm",
+      "ops/runtime"
+    ],
+    [
+      "internal Docker network",
+      "gateway",
+      "runtime stub"
+    ]
+  ],
+  "pytest": "33 passed in 0.77s",
+  "pytest_exit": 0,
+  "stub_exit": 0,
+  "gateway_image": "sha256:ea65c58ab49c525b3b672d5b07cda3ec1ee309e9646908edce2e9e4a40d193d5",
+  "rebuilt_runtime_image": "sha256:1043b3ad58f0822954d1eec4877963247d14c96789a0f46225566405f740601e",
+  "locally_pinned_runtime_image": "sha256:4823596c11e8077ec69bd5ecf6520909610a76d7002a2aca7dc63efa5f6b6dc3",
+  "runtime_rebuild_layer_identity": true,
+  "runtime_lock_sha256": "9c32634846da854647b4428dbec5af28705fa322c90c472840917c3f2522ca7a",
+  "runtime_build_exit": 0,
+  "stub_network": "private with no published ports",
+  "hosted_ci": "not run by this local gate"
+}

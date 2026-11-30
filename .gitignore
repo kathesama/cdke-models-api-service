@@ -5,3 +5,6 @@
 .agents/skills/
 .claude/skills/
 # <<< alisd managed <<<
+
+# Host-specific gateway settings
+/.env

@@ -1,0 +1,37 @@
+{
+  "observer": "Codex",
+  "recorded_utc": "2026-11-30T01:19:34.589914+00:00",
+  "origin": "Original command tool execution before the implementation was edited in the active session",
+  "command": [
+    "python",
+    "-B",
+    "-m",
+    "pytest",
+    "-p",
+    "no:asyncio",
+    "-p",
+    "no:cacheprovider",
+    "-q",
+    "--tb=line",
+    "tests/integration/test_gateway_admission.py"
+  ],
+  "exit": 1,
+  "observed_tool_chunk": "04df4c",
+  "test_sha256": "2c747384180e1756a897dc5fa8b38f8ed2648cbd7210f519b07f90a3af9da9f4",
+  "behavioral_failures": [
+    "Readiness returned 200 rather than 503 while the stub was offline.",
+    "The request remained active until the disconnect test raised TimeoutError."
+  ],
+  "other_failures": [
+    "Baseline did not accept the per-consumer capacity argument.",
+    "Baseline did not accept the separate upstream timeout argument."
+  ],
+  "stdout_summary": "4 failed in 1.38s",
+  "replay": "test-chronology.json",
+  "observed_red_utc": "2026-11-30T00:16:01.808Z",
+  "observed_first_implementation_write_utc": "2026-11-30T00:17:08.389Z",
+  "implementation_write_tool_chunk": "ca9901",
+  "retained_original_result": "FFFF                                                                     [100%]\r\n================================== FAILURES ===================================\r\n<repo>/tests\\integration\\test_gateway_admission.py:42: TypeError: AdmissionController.__init__() got an unexpected keyword argument 'max_per_consumer'\r\n<repo>/tests\\integration\\test_gateway_admission.py:84: assert 200 == 503\r\n<repo>/tests\\integration\\test_gateway_admission.py:34: TypeError: create_app() got an unexpected keyword argument 'upstream_timeout_s'\r\n<python-lib>/asyncio\\timeouts.py:115: TimeoutError\r\n=========================== short test summary info ===========================\r\nFAILED tests/integration/test_gateway_admission.py::test_single_consumer_limit_and_waiter_cancellation\r\nFAILED tests/integration/test_gateway_admission.py::test_liveness_and_readiness_recover_and_metrics_do_not_leak\r\nFAILED tests/integration/test_gateway_admission.py::test_queue_timeout_and_total_deadline_are_bounded_independently\r\nFAILED tests/integration/test_gateway_admission.py::test_client_disconnect_cancels_the_upstream_and_releases_the_slot\r\n4 failed in 1.38s\r\n",
+  "record_timestamp_correction": "Use the original command-result events for the RED and first repository write times.",
+  "original_result_sha256": "868074fc5da500bd87ca5e9561b029705c7cdd8e82bdcd41659c21b588d34b25"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "dei-5-direct-vllm-v1",
+  "purpose": "Fixed synthetic generation workload, separate from development and final evaluation questions",
+  "prompt": "Evidence: The public catalog contains a dataset titled Annual National Budget. The dataset records publication year and agency. Question: Which two fields are recorded? Answer in one concise Spanish paragraph using only the evidence.",
+  "max_tokens": 128,
+  "temperature": 0,
+  "ignore_eos": true,
+  "warmup_batches": 2,
+  "measured_batches": 10,
+  "concurrency_levels": [1, 2]
+}

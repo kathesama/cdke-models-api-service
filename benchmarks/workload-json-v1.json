@@ -1,0 +1,9 @@
+{
+  "id": "dei-58-json-v1",
+  "prompt": "/no_think\nEvidence: The public catalog contains a dataset titled Annual National Budget. The dataset records publication year and agency. Question: Which two fields are recorded? Answer in one concise Spanish paragraph using only the evidence.",
+  "max_tokens": 192,
+  "temperature": 0,
+  "warmup_batches": 2,
+  "measured_batches": 10,
+  "concurrency_levels": [1, 2]
+}

@@ -1,0 +1,13 @@
+{
+  "utc": "2026-11-30T00:49:26.387357+00:00",
+  "baseline_image": "sha256:ea818c937bdc3f89b31ce8fb3febab7d77e5a5f20427546a69c9c0142cd584dd",
+  "candidate_image": "sha256:0074faaeed11fc133b70c87a2bae45db47cc35887df2aff28f80223644c0b1df",
+  "before_and_after_http": [
+    200,
+    200
+  ],
+  "candidate_http": 200,
+  "candidate_exit_with_empty_secret": 1,
+  "restored_image": "sha256:ea818c937bdc3f89b31ce8fb3febab7d77e5a5f20427546a69c9c0142cd584dd",
+  "runtime_container_unchanged": true
+}

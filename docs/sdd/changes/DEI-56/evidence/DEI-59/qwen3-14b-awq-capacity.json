@@ -1,0 +1,664 @@
+{
+  "max_tokens": 192,
+  "upstream_timeout_s": 32,
+  "total_timeout_s": 45,
+  "development_cases": [
+    [
+      "v0",
+      "D15"
+    ],
+    [
+      "v0",
+      "D07"
+    ],
+    [
+      "v0",
+      "D11"
+    ],
+    [
+      "v1",
+      "D15"
+    ],
+    [
+      "v1",
+      "D07"
+    ],
+    [
+      "v1",
+      "D11"
+    ]
+  ],
+  "waves": [
+    {
+      "active": 1,
+      "waiting": 1,
+      "queue_wait_s": 0.5,
+      "offered": 1,
+      "http_counts": {
+        "200": 1
+      },
+      "valid_p50_s": 0.8759738999651745,
+      "valid_p95_s": 0.8759738999651745,
+      "valid_requests_per_s": 1.1410788854930924,
+      "observed_queue_wait_mean_s": 0.0,
+      "vram_mib_sample_after_wave": 30098,
+      "samples": [
+        {
+          "http": 200,
+          "code": null,
+          "elapsed_s": 0.8759738999651745
+        }
+      ]
+    },
+    {
+      "active": 1,
+      "waiting": 1,
+      "queue_wait_s": 0.5,
+      "offered": 2,
+      "http_counts": {
+        "504": 1,
+        "200": 1
+      },
+      "valid_p50_s": 1.2634249000111595,
+      "valid_p95_s": 1.2634249000111595,
+      "valid_requests_per_s": 0.7908985295468689,
+      "observed_queue_wait_mean_s": 0.0,
+      "vram_mib_sample_after_wave": 30094,
+      "samples": [
+        {
+          "http": 504,
+          "code": "queue_timeout",
+          "elapsed_s": 0.7753157000988722
+        },
+        {
+          "http": 200,
+          "code": null,
+          "elapsed_s": 1.2634249000111595
+        }
+      ]
+    },
+    {
+      "active": 1,
+      "waiting": 1,
+      "queue_wait_s": 0.5,
+      "offered": 5,
+      "http_counts": {
+        "200": 1,
+        "504": 1,
+        "429": 3
+      },
+      "valid_p50_s": 0.8148618000559509,
+      "valid_p95_s": 0.8148618000559509,
+      "valid_requests_per_s": 1.2260283863931438,
+      "observed_queue_wait_mean_s": 0.0,
+      "vram_mib_sample_after_wave": 30090,
+      "samples": [
+        {
+          "http": 200,
+          "code": null,
+          "elapsed_s": 0.8148618000559509
+        },
+        {
+          "http": 504,
+          "code": "queue_timeout",
+          "elapsed_s": 0.8061233001062647
+        },
+        {
+          "http": 429,
+          "code": "queue_full",
+          "elapsed_s": 0.30100689991377294
+        },
+        {
+          "http": 429,
+          "code": "queue_full",
+          "elapsed_s": 0.3003984000533819
+        },
+        {
+          "http": 429,
+          "code": "queue_full",
+          "elapsed_s": 0.2991775000700727
+        }
+      ]
+    },
+    {
+      "active": 1,
+      "waiting": 1,
+      "queue_wait_s": 0.5,
+      "offered": 10,
+      "http_counts": {
+        "429": 8,
+        "504": 1,
+        "200": 1
+      },
+      "valid_p50_s": 0.8919753000373021,
+      "valid_p95_s": 0.8919753000373021,
+      "valid_requests_per_s": 1.1184329948728764,
+      "observed_queue_wait_mean_s": 0.0,
+      "vram_mib_sample_after_wave": 30064,
+      "samples": [
+        {
+          "http": 429,
+          "code": "queue_full",
+          "elapsed_s": 0.343208400066942
+        },
+        {
+          "http": 504,
+          "code": "queue_timeout",
+          "elapsed_s": 0.8458490999182686
+        },
+        {
+          "http": 200,
+          "code": null,
+          "elapsed_s": 0.8919753000373021
+        },
+        {
+          "http": 429,
+          "code": "queue_full",
+          "elapsed_s": 0.3422144000651315
+        },
+        {
+          "http": 429,
+          "code": "queue_full",
+          "elapsed_s": 0.3398890000535175
+        },
+        {
+          "http": 429,
+          "code": "queue_full",
+          "elapsed_s": 0.33951910003088415
+        },
+        {
+          "http": 429,
+          "code": "queue_full",
+          "elapsed_s": 0.33921039989218116
+        },
+        {
+          "http": 429,
+          "code": "queue_full",
+          "elapsed_s": 0.3390431000152603
+        },
+        {
+          "http": 429,
+          "code": "queue_full",
+          "elapsed_s": 0.338684199959971
+        },
+        {
+          "http": 429,
+          "code": "queue_full",
+          "elapsed_s": 0.33746890001930296
+        }
+      ]
+    },
+    {
+      "active": 1,
+      "waiting": 4,
+      "queue_wait_s": 6,
+      "offered": 1,
+      "http_counts": {
+        "200": 1
+      },
+      "valid_p50_s": 1.0120112999575213,
+      "valid_p95_s": 1.0120112999575213,
+      "valid_requests_per_s": 0.9877168520675199,
+      "observed_queue_wait_mean_s": 0.0,
+      "vram_mib_sample_after_wave": 30064,
+      "samples": [
+        {
+          "http": 200,
+          "code": null,
+          "elapsed_s": 1.0120112999575213
+        }
+      ]
+    },
+    {
+      "active": 1,
+      "waiting": 4,
+      "queue_wait_s": 6,
+      "offered": 2,
+      "http_counts": {
+        "200": 2
+      },
+      "valid_p50_s": 1.6429596999660134,
+      "valid_p95_s": 2.1086201499798336,
+      "valid_requests_per_s": 0.9253236944598209,
+      "observed_queue_wait_mean_s": 0.28100000001722947,
+      "vram_mib_sample_after_wave": 30060,
+      "samples": [
+        {
+          "http": 200,
+          "code": null,
+          "elapsed_s": 1.1255591999506578
+        },
+        {
+          "http": 200,
+          "code": null,
+          "elapsed_s": 2.160360199981369
+        }
+      ]
+    },
+    {
+      "active": 1,
+      "waiting": 4,
+      "queue_wait_s": 6,
+      "offered": 5,
+      "http_counts": {
+        "200": 5
+      },
+      "valid_p50_s": 3.1447413999121636,
+      "valid_p95_s": 4.694888440030627,
+      "valid_requests_per_s": 1.0242092126816458,
+      "observed_queue_wait_mean_s": 1.6348000000230969,
+      "vram_mib_sample_after_wave": 30056,
+      "samples": [
+        {
+          "http": 200,
+          "code": null,
+          "elapsed_s": 1.106338300043717
+        },
+        {
+          "http": 200,
+          "code": null,
+          "elapsed_s": 2.314487299998291
+        },
+        {
+          "http": 200,
+          "code": null,
+          "elapsed_s": 3.1447413999121636
+        },
+        {
+          "http": 200,
+          "code": null,
+          "elapsed_s": 3.9632990000536665
+        },
+        {
+          "http": 200,
+          "code": null,
+          "elapsed_s": 4.877785800024867
+        }
+      ]
+    },
+    {
+      "active": 1,
+      "waiting": 4,
+      "queue_wait_s": 6,
+      "offered": 10,
+      "http_counts": {
+        "200": 5,
+        "429": 5
+      },
+      "valid_p50_s": 3.4784960999386385,
+      "valid_p95_s": 5.121454359940253,
+      "valid_requests_per_s": 0.9408660423397844,
+      "observed_queue_wait_mean_s": 1.9277999999932944,
+      "vram_mib_sample_after_wave": 30283,
+      "samples": [
+        {
+          "http": 200,
+          "code": null,
+          "elapsed_s": 2.6136456000385806
+        },
+        {
+          "http": 200,
+          "code": null,
+          "elapsed_s": 1.5664656000444666
+        },
+        {
+          "http": 200,
+          "code": null,
+          "elapsed_s": 3.4784960999386385
+        },
+        {
+          "http": 200,
+          "code": null,
+          "elapsed_s": 4.369046599953435
+        },
+        {
+          "http": 200,
+          "code": null,
+          "elapsed_s": 5.309556299936958
+        },
+        {
+          "http": 429,
+          "code": "queue_full",
+          "elapsed_s": 0.2879716999595985
+        },
+        {
+          "http": 429,
+          "code": "queue_full",
+          "elapsed_s": 0.2848323000362143
+        },
+        {
+          "http": 429,
+          "code": "queue_full",
+          "elapsed_s": 0.28440419991966337
+        },
+        {
+          "http": 429,
+          "code": "queue_full",
+          "elapsed_s": 0.28397729992866516
+        },
+        {
+          "http": 429,
+          "code": "queue_full",
+          "elapsed_s": 0.28351909993216395
+        }
+      ]
+    },
+    {
+      "active": 2,
+      "waiting": 1,
+      "queue_wait_s": 0.5,
+      "offered": 1,
+      "http_counts": {
+        "200": 1
+      },
+      "valid_p50_s": 0.8013680999865755,
+      "valid_p95_s": 0.8013680999865755,
+      "valid_requests_per_s": 1.247291350914024,
+      "observed_queue_wait_mean_s": 0.0,
+      "vram_mib_sample_after_wave": 30250,
+      "samples": [
+        {
+          "http": 200,
+          "code": null,
+          "elapsed_s": 0.8013680999865755
+        }
+      ]
+    },
+    {
+      "active": 2,
+      "waiting": 1,
+      "queue_wait_s": 0.5,
+      "offered": 2,
+      "http_counts": {
+        "200": 2
+      },
+      "valid_p50_s": 1.3153361000004224,
+      "valid_p95_s": 1.4831919499498327,
+      "valid_requests_per_s": 1.330683144740972,
+      "observed_queue_wait_mean_s": 0.0,
+      "vram_mib_sample_after_wave": 30145,
+      "samples": [
+        {
+          "http": 200,
+          "code": null,
+          "elapsed_s": 1.1288296000566334
+        },
+        {
+          "http": 200,
+          "code": null,
+          "elapsed_s": 1.5018425999442115
+        }
+      ]
+    },
+    {
+      "active": 2,
+      "waiting": 1,
+      "queue_wait_s": 0.5,
+      "offered": 5,
+      "http_counts": {
+        "200": 2,
+        "504": 1,
+        "429": 2
+      },
+      "valid_p50_s": 1.4243958499864675,
+      "valid_p95_s": 1.5635689249320421,
+      "valid_requests_per_s": 1.2657655850878988,
+      "observed_queue_wait_mean_s": 0.0,
+      "vram_mib_sample_after_wave": 30140,
+      "samples": [
+        {
+          "http": 200,
+          "code": null,
+          "elapsed_s": 1.2697591000469401
+        },
+        {
+          "http": 200,
+          "code": null,
+          "elapsed_s": 1.5790325999259949
+        },
+        {
+          "http": 504,
+          "code": "queue_timeout",
+          "elapsed_s": 1.0818116000154987
+        },
+        {
+          "http": 429,
+          "code": "queue_full",
+          "elapsed_s": 0.5709868000121787
+        },
+        {
+          "http": 429,
+          "code": "queue_full",
+          "elapsed_s": 0.5693418000591919
+        }
+      ]
+    },
+    {
+      "active": 2,
+      "waiting": 1,
+      "queue_wait_s": 0.5,
+      "offered": 10,
+      "http_counts": {
+        "200": 2,
+        "504": 1,
+        "429": 7
+      },
+      "valid_p50_s": 1.3465216500335373,
+      "valid_p95_s": 1.4754754050110932,
+      "valid_requests_per_s": 1.341081746026019,
+      "observed_queue_wait_mean_s": 0.0,
+      "vram_mib_sample_after_wave": 30221,
+      "samples": [
+        {
+          "http": 200,
+          "code": null,
+          "elapsed_s": 1.2032397000584751
+        },
+        {
+          "http": 200,
+          "code": null,
+          "elapsed_s": 1.4898036000085995
+        },
+        {
+          "http": 504,
+          "code": "queue_timeout",
+          "elapsed_s": 1.0669467999832705
+        },
+        {
+          "http": 429,
+          "code": "queue_full",
+          "elapsed_s": 0.5636869999580085
+        },
+        {
+          "http": 429,
+          "code": "queue_full",
+          "elapsed_s": 0.5624708000104874
+        },
+        {
+          "http": 429,
+          "code": "queue_full",
+          "elapsed_s": 0.5611790000693873
+        },
+        {
+          "http": 429,
+          "code": "queue_full",
+          "elapsed_s": 0.5594367000740021
+        },
+        {
+          "http": 429,
+          "code": "queue_full",
+          "elapsed_s": 0.558365499950014
+        },
+        {
+          "http": 429,
+          "code": "queue_full",
+          "elapsed_s": 0.5584042000118643
+        },
+        {
+          "http": 429,
+          "code": "queue_full",
+          "elapsed_s": 0.557814999949187
+        }
+      ]
+    },
+    {
+      "active": 2,
+      "waiting": 4,
+      "queue_wait_s": 6,
+      "offered": 1,
+      "http_counts": {
+        "200": 1
+      },
+      "valid_p50_s": 0.9432324999943376,
+      "valid_p95_s": 0.9432324999943376,
+      "valid_requests_per_s": 1.0597137014755922,
+      "observed_queue_wait_mean_s": 0.0,
+      "vram_mib_sample_after_wave": 30220,
+      "samples": [
+        {
+          "http": 200,
+          "code": null,
+          "elapsed_s": 0.9432324999943376
+        }
+      ]
+    },
+    {
+      "active": 2,
+      "waiting": 4,
+      "queue_wait_s": 6,
+      "offered": 2,
+      "http_counts": {
+        "200": 2
+      },
+      "valid_p50_s": 1.4650813000043854,
+      "valid_p95_s": 1.6433569900342264,
+      "valid_requests_per_s": 1.2017747328253354,
+      "observed_queue_wait_mean_s": 0.0,
+      "vram_mib_sample_after_wave": 30269,
+      "samples": [
+        {
+          "http": 200,
+          "code": null,
+          "elapsed_s": 1.2669971999712288
+        },
+        {
+          "http": 200,
+          "code": null,
+          "elapsed_s": 1.663165400037542
+        }
+      ]
+    },
+    {
+      "active": 2,
+      "waiting": 4,
+      "queue_wait_s": 6,
+      "offered": 5,
+      "http_counts": {
+        "200": 5
+      },
+      "valid_p50_s": 2.647253799950704,
+      "valid_p95_s": 3.2221827999688686,
+      "valid_requests_per_s": 1.5332127144813965,
+      "observed_queue_wait_mean_s": 0.6780000000260771,
+      "vram_mib_sample_after_wave": 30314,
+      "samples": [
+        {
+          "http": 200,
+          "code": null,
+          "elapsed_s": 1.605153400101699
+        },
+        {
+          "http": 200,
+          "code": null,
+          "elapsed_s": 1.9739950000075623
+        },
+        {
+          "http": 200,
+          "code": null,
+          "elapsed_s": 2.647253799950704
+        },
+        {
+          "http": 200,
+          "code": null,
+          "elapsed_s": 3.258647699956782
+        },
+        {
+          "http": 200,
+          "code": null,
+          "elapsed_s": 3.076323200017214
+        }
+      ]
+    },
+    {
+      "active": 2,
+      "waiting": 4,
+      "queue_wait_s": 6,
+      "offered": 10,
+      "http_counts": {
+        "200": 6,
+        "429": 4
+      },
+      "valid_p50_s": 2.800897650013212,
+      "valid_p95_s": 3.9473668999562506,
+      "valid_requests_per_s": 1.4313245813962703,
+      "observed_queue_wait_mean_s": 0.9268333333505628,
+      "vram_mib_sample_after_wave": 30220,
+      "samples": [
+        {
+          "http": 200,
+          "code": null,
+          "elapsed_s": 1.4754691999405622
+        },
+        {
+          "http": 200,
+          "code": null,
+          "elapsed_s": 1.9632955000270158
+        },
+        {
+          "http": 200,
+          "code": null,
+          "elapsed_s": 2.352131100022234
+        },
+        {
+          "http": 200,
+          "code": null,
+          "elapsed_s": 3.253267699969001
+        },
+        {
+          "http": 200,
+          "code": null,
+          "elapsed_s": 3.24966420000419
+        },
+        {
+          "http": 429,
+          "code": "queue_full",
+          "elapsed_s": 0.5791519000194967
+        },
+        {
+          "http": 429,
+          "code": "queue_full",
+          "elapsed_s": 0.5762355000479147
+        },
+        {
+          "http": 200,
+          "code": null,
+          "elapsed_s": 4.178733299952
+        },
+        {
+          "http": 429,
+          "code": "queue_full",
+          "elapsed_s": 0.5753605000209063
+        },
+        {
+          "http": 429,
+          "code": "queue_full",
+          "elapsed_s": 0.574286499992013
+        }
+      ]
+    }
+  ],
+  "unmeasured_warmup_s": [
+    61.55633240006864,
+    0.8916254000505432
+  ]
+}

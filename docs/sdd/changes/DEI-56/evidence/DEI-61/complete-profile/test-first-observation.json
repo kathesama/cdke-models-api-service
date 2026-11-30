@@ -1,0 +1,77 @@
+{
+  "observer": "Codex",
+  "recorded_utc": "2026-11-30T02:16:29.390493+00:00",
+  "origin": "Original Codex command results and repository copy operation retained by the host",
+  "original_red": {
+    "recorded_utc": "2026-11-30T01:36:58.805Z",
+    "exact_command": [
+      "python",
+      "-B",
+      "-m",
+      "pytest",
+      "-p",
+      "no:asyncio",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "--tb=line",
+      "tests/local/test_manifest_agreement.py"
+    ],
+    "tool_chunk": "92a0ef",
+    "exit": 1,
+    "full_stdout_sanitized": "FF.                                                                      [100%]\r\n================================== FAILURES ===================================\r\n<repo>/tests\\local\\test_manifest_agreement.py:42: Failed: DID NOT RAISE <class 'ValueError'>\r\n<repo>/tests\\local\\test_manifest_agreement.py:49: Failed: DID NOT RAISE <class 'fetch_models.ModelArtifactError'>\r\n=========================== short test summary info ===========================\r\nFAILED tests/local/test_manifest_agreement.py::test_a_mismatched_manifest_is_rejected_by_gateway\r\nFAILED tests/local/test_manifest_agreement.py::test_an_unlisted_loader_file_is_rejected\r\n2 failed, 1 passed in 0.37s\r\n",
+    "original_result_sha256": "1dd846e184ae2d0908b829149b3d03762491441e7f35a24d9e60454936e05e05",
+    "test_file_sha256": "ec1c0ac57795e5bca78ee3ed4d14b9ae5cee4d9260c49c7a07bdead128d465a1"
+  },
+  "first_repository_implementation_write": {
+    "recorded_utc": "2026-11-30T01:39:28.865Z",
+    "tool_chunk": "10aa2d",
+    "exit": 0,
+    "relevant_files": [
+      "src/cdke/inference/server.py",
+      "scripts/fetch_models.py",
+      "ops/runtime/serve_locked.py"
+    ]
+  },
+  "observed_full_regression": {
+    "recorded_utc": "2026-11-30T01:40:00.055Z",
+    "exact_command": [
+      "python",
+      "-B",
+      "-m",
+      "pytest",
+      "-p",
+      "no:asyncio",
+      "-p",
+      "no:cacheprovider",
+      "-q"
+    ],
+    "tool_chunk": "062538",
+    "exit": 0,
+    "stdout": ".....................................                                    [100%]\r\n37 passed in 0.94s\r\n",
+    "test_file_sha256": "0986347800c9ba9f28c254dc64da1ea36e8d30c9c35edbe63365fc17e88334de"
+  },
+  "green_for_exact_original_test_bytes": {
+    "recorded_utc": "2026-11-30T02:16:29.390493+00:00",
+    "method": "Run the original recorded test file in isolation with the current production implementation explicitly loaded",
+    "command": [
+      "python",
+      "-B",
+      "-c",
+      "import sys,pytest; from pathlib import Path; base=Path.cwd(); sys.path[:0]=[str(base / 'src'),str(base / 'scripts'),str(base / 'ops/runtime')]; raise SystemExit(pytest.main(sys.argv[1:]))",
+      "-p",
+      "no:asyncio",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "--tb=line",
+      "--rootdir",
+      "<temp>",
+      "<temp>/tests/local/test_manifest_agreement.py"
+    ],
+    "same_test_file_sha256_as_red": "ec1c0ac57795e5bca78ee3ed4d14b9ae5cee4d9260c49c7a07bdead128d465a1",
+    "exit": 0,
+    "stdout": "...                                                                      [100%]\n3 passed in 0.31s\n"
+  },
+  "change_between_original_and_extant_test_files": "Added a runtime manifest disagreement case. All three original tests and their fixture are byte-for-byte unchanged."
+}

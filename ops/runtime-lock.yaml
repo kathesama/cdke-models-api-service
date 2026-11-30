@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "status": "locked for direct-vLLM comparison after both selected 4-bit checkpoints served visible synthetic text",
+  "host": {
+    "windows_nvidia_driver": "617.14",
+    "wsl_distribution": "Ubuntu",
+    "wsl_kernel": "6.6.87.2-microsoft-standard-WSL2",
+    "docker_server": "29.9.3",
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "gpu_memory_mib": 32607,
+    "compute_capability": "12.0",
+    "selection_environment": {
+      "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+      "CUDA_VISIBLE_DEVICES": "1"
+    }
+  },
+  "image": {
+    "base": "vllm/vllm-openai@sha256:befccf0e7e4089aa23926bb6f887a85c0d46c2a99e6de5c5ffdf5cb7957c5b34",
+    "base_amd64_manifest": "sha256:6ee133356d49ed24cee03dd0cda3d3980279a11c107ce3e752c89e76540f41c9",
+    "local_tag": "cdke-vllm:0.32.0-torchao0.18.0",
+    "local_image_id": "sha256:4823596c11e8077ec69bd5ecf6520909610a76d7002a2aca7dc63efa5f6b6dc3",
+    "dockerfile_sha256": "a6e1d46675b1227b5dcecbad9902e1b7b12a703c5ae515f2702e1cf86d262af7",
+    "requirements_sha256": "d8a324d0e12ab4587e1b71edf119cf4a72bc95bd8755b183d71f906a1c5b66a1",
+    "torchao_wheel_sha256": "6540b148e40ba81cbd4de86392225a076a1591146e9cebb099b3b234ba9feebe"
+  },
+  "packages": {
+    "python": "3.12.3",
+    "vllm": "0.32.0",
+    "pytorch": "2.13.0+cu130",
+    "torchao": "0.18.0",
+    "compressed_tensors": "0.17.0",
+    "triton": "3.7.1",
+    "transformers": "5.19.0",
+    "cuda_container_version": "13.0.2",
+    "cuda_toolkit_nvcc": "13.0.88",
+    "pytorch_cuda": "13.0"
+  },
+  "engine_configuration": {
+    "dtype": "bfloat16",
+    "kv_cache_dtype": "bfloat16",
+    "max_model_len": 4096,
+    "gpu_memory_utilization": 0.8,
+    "max_num_seqs": 2,
+    "VLLM_DISABLE_COMPILE_CACHE": "1",
+    "weights_mount": "read_only",
+    "host_bind": "127.0.0.1:18186"
+  },
+  "model_manifest_sha256": "448b91c2888a78b4c42f72324ae5880f1827c1e962458d0effb5056a32223fdd",
+  "effective_weight_methods": {
+    "Qwen/Qwen3-14B-AWQ": "AWQ 4-bit; vLLM AutoAWQMarlinLinearMethod and MarlinLinearKernel observed",
+    "ISTA-DASLab/gemma-3-12b-it-GPTQ-4b-128g": "compressed-tensors GPTQ symmetric 4-bit group 128; vLLM CompressedTensorsWNA16 and MarlinLinearKernel observed"
+  },
+  "benchmark_workload_sha256": "ab8ed200edc970928af907c3f7d1816173851090d0ac8a0eb02d570e1c43e9fd",
+  "historical_model_manifest_sha256": "03e083991e72c829e415098b33c181d190a510f0036330790ca68230e5c76e3d"
+}

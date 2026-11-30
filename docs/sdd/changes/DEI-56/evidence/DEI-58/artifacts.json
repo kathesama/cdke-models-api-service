@@ -1,0 +1,24 @@
+[
+  {
+    "files": {
+      "model-00001-of-00002.safetensors": "668eb0f1356638310db286f4819b223c12e3916934123f1a81b2b2c0e148c6a2",
+      "model-00002-of-00002.safetensors": "c3c1625df80fe01211038bfa520629ebde6adf776556aa80cd49696d986d6657"
+    },
+    "model": "Qwen/Qwen3-14B-AWQ",
+    "revision": "31c69efc29464b6bb0aee1398b5a7b50a99340c3",
+    "license": "apache-2.0",
+    "quantization": "AWQ 4-bit, group size 128; Hugging Face config quant_method=awq"
+  },
+  {
+    "files": {
+      "model-00001-of-00004.safetensors": "625588781ce709aa10721fca85524c3dd46d265ee168db4c272c3186412c89da",
+      "model-00002-of-00004.safetensors": "5027638035003b5cbfe974741a3eeff19ebede0634862afd0e82b32927412cb4",
+      "model-00003-of-00004.safetensors": "b7adba493ede598bec007fe5575d7f9a6ea02d3fa6115fbb8081524948373cf8",
+      "model-00004-of-00004.safetensors": "1b6819b0f74306bbec582d59e9563895b6805c7c200b19ebf93cb79042737244"
+    },
+    "model": "ISTA-DASLab/gemma-3-12b-it-GPTQ-4b-128g",
+    "revision": "67efa0d967f006e11a06c1d6699bf74a8403a9ac",
+    "license": "gemma",
+    "quantization": "GPTQ 4-bit symmetric group size 128; compressed-tensors pack-quantized"
+  }
+]

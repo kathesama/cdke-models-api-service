@@ -1,0 +1,68 @@
+{
+  "timestamp_utc": "2026-11-29T22:40:28+00:00",
+  "model": {
+    "model_id": "Qwen/Qwen3-14B-AWQ",
+    "model_revision": "31c69efc29464b6bb0aee1398b5a7b50a99340c3",
+    "weight_sha256": "668eb0f1356638310db286f4819b223c12e3916934123f1a81b2b2c0e148c6a2",
+    "artifact_sha256": "7589f49ea439ded08be13ba3ead80c77f2f74c5277d523bf9dd60dcf6c76819c",
+    "runtime": "vllm-0.32.0"
+  },
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "runtime_image": "sha256:4823596c11e8077ec69bd5ecf6520909610a76d7002a2aca7dc63efa5f6b6dc3",
+  "execution_mode": "eager (contract fixture)",
+  "smoke_http": 200,
+  "smoke_elapsed_ms": 33422,
+  "smoke_usage": {
+    "prompt_tokens": 13,
+    "total_tokens": 117,
+    "completion_tokens": 104,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": null
+  },
+  "context_limit": 4096,
+  "output_reserve": 192,
+  "development": {
+    "v0": {
+      "index_sha256": "462a1b9ceddaf16b4b39feef7aad97b77db99bb6fa8fdf4846feff9bd68d79a7",
+      "input_tokens": {
+        "D01": 168,
+        "D02": 179,
+        "D03": 211,
+        "D04": 257,
+        "D05": 159,
+        "D06": 263,
+        "D07": 184,
+        "D08": 188,
+        "D09": 152,
+        "D10": 186,
+        "D11": 363,
+        "D12": 193,
+        "D13": 199,
+        "D14": 168,
+        "D15": 150,
+        "D16": 272
+      }
+    },
+    "v1": {
+      "index_sha256": "254e47a1138cf49dcf1ced202a45856f329c5b318aa8df6ed83bae52469b584e",
+      "input_tokens": {
+        "D01": 168,
+        "D02": 183,
+        "D03": 211,
+        "D04": 257,
+        "D05": 166,
+        "D06": 263,
+        "D07": 184,
+        "D08": 188,
+        "D09": 157,
+        "D10": 186,
+        "D11": 363,
+        "D12": 193,
+        "D13": 199,
+        "D14": 168,
+        "D15": 157,
+        "D16": 272
+      }
+    }
+  }
+}

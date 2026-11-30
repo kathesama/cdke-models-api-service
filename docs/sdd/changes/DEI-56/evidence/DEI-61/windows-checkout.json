@@ -1,0 +1,25 @@
+{
+  "observer": "Codex",
+  "recorded_utc": "2026-11-30T11:59:59.387819+00:00",
+  "git_version": "git version 2.56.0.windows.2",
+  "environment": "Windows primary filesystem, disposable Git repository, core.autocrlf=true",
+  "method": "Use the current candidate bytes in an isolated repository. Observe the Windows checkout filter without attributes, stage the candidate attributes, then perform a clean projection from the temporary index with git checkout-index -a -f.",
+  "before": {
+    "manifest_crlf_line_count": 140,
+    "matches_pin": false
+  },
+  "after": {
+    "byte_identical_path_count": 44,
+    "manifest_matches_pin": true,
+    "approved_bundle_sha256": "8eb4a06b23e5aae95a1346367096dfc36da10b1aaaffb8aaa4f577f8002a9321",
+    "runtime_expected_sha256": {
+      "models/manifest.yaml": "448b91c2888a78b4c42f72324ae5880f1827c1e962458d0effb5056a32223fdd",
+      "ops/runtime/Dockerfile.vllm": "a6e1d46675b1227b5dcecbad9902e1b7b12a703c5ae515f2702e1cf86d262af7",
+      "ops/runtime/torchao-requirements.txt": "d8a324d0e12ab4587e1b71edf119cf4a72bc95bd8755b183d71f906a1c5b66a1",
+      "benchmarks/workload-v1.json": "ab8ed200edc970928af907c3f7d1816173851090d0ac8a0eb02d570e1c43e9fd"
+    },
+    "current_json_workload_sha256": "6c6a74996d942cb3294eb6253614dde091d5abe41db499803f69e5e490fafcf3"
+  },
+  "attributes_sha256": "3baab418cb246b7070a14c35ce7167685027a25886f6b41fce501b0bff2a90a1",
+  "exit": 0
+}

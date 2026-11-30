@@ -1,0 +1,39 @@
+{
+  "observer": "Codex",
+  "recorded_utc": "2026-11-30T01:19:34.587915+00:00",
+  "artifact_provenance": "DEI-58 JSON benchmark, before admission and readiness changes. Gateway bytes recovered from the retained DEI-57 baseline replay. Launcher digest reconstructed by reversing its subsequent DEI-59 bind and parameter changes.",
+  "command": [
+    "python",
+    "-B",
+    "scripts/local-checks/measure_local_gateway.py",
+    "--model-root",
+    "<external-model-store>",
+    "--receipt-dir",
+    "docs/sdd/changes/DEI-56/evidence/DEI-58"
+  ],
+  "exit": 0,
+  "observed_tool_chunk": "e95e58",
+  "input_files_sha256": {
+    "models/manifest.yaml": "03e083991e72c829e415098b33c181d190a510f0036330790ca68230e5c76e3d",
+    "ops/runtime-lock.yaml": "9c32634846da854647b4428dbec5af28705fa322c90c472840917c3f2522ca7a",
+    "benchmarks/workload-json-v1.json": "6c6a74996d942cb3294eb6253614dde091d5abe41db499803f69e5e490fafcf3",
+    "scripts/benchmark_vllm.py": "3088b0796a00910520a5aacf8d2e02b49d78af964d2444328b03b2c3cc720280",
+    "scripts/local-checks/measure_local_gateway.py": "867b32e24e7c50a4877bdd6c5c53febcb5347d68265792ae295fec978134f8a2",
+    "src/cdke/inference/__init__.py": "bc3ce7a0243838ab13a3c91d8a95e15b96154fd3dadb1e23939bde8fb3e22c7d",
+    "src/cdke/inference/api.py": "ed32c1895e5a51ffecb7ba9f73664a40ed21b611d58022fc5365dbb2ef7e71b4",
+    "src/cdke/inference/runtime.py": "9e9a538b880d68f50a028ffe71b2f2d71776e0c121845ee6d0363a969eef8215",
+    "src/cdke/inference/queue.py": "9a875fcccd9e0882866898ee397524751cd31db1320e7d022f5f6f8bc9b94aa3",
+    "src/cdke/inference/server.py": "8c2cfaa65bc56ce8a44db0e7db8bfe289d237c9e7c7a26e2577979a6e79b6d01",
+    "src/cdke/__init__.py": "da8578f9f54c82b13b6e6e3a02f0949aef2611486ff78fa624206d8cee22803a"
+  },
+  "result_files": {
+    "gemma-3-12b-gptq-4b-128g.json": {
+      "sha256": "aa7cc3f6e624896f6faeaa411ce433a6d4d71b454aa41bd56dd10e5e5a60bb81",
+      "model_runtime_seen_utc": "2026-11-30T00:10:20.094707+00:00"
+    },
+    "qwen3-14b-awq.json": {
+      "sha256": "e11834b88397c319c1118d007e192988a8dbd14a080a1e138c1d69cd1bbae148",
+      "model_runtime_seen_utc": "2026-11-30T00:05:03.732437+00:00"
+    }
+  }
+}

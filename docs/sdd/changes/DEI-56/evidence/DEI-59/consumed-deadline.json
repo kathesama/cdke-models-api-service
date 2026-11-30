@@ -1,0 +1,112 @@
+{
+  "observer": "Codex",
+  "start_utc": "2026-11-30T02:17:06.388709+00:00",
+  "end_utc": "2026-11-30T02:17:09.477599+00:00",
+  "command": [
+    "python",
+    "-B",
+    "<local-evidence-workspace>/observe_consumed_deadline.py"
+  ],
+  "exit": 0,
+  "source_sha256": {
+    "src/cdke/inference/api.py": "c15e5f84114b07fa4bc408eb6696ee0f4df5e136dcccb537d96320a2f5962ce5",
+    "src/cdke/inference/queue.py": "4bd62caf50e1156226efc75d273e8aeaad65cc10b4040cdb3279d6c2f372ba2c"
+  },
+  "method": "HTTPX ASGI fixture against the actual gateway and admission controller. Hold the only active slot, enqueue a request, and then send a second request with the same bearer. Verify that the second request is rejected before tokenization even though the global wait queue has capacity. Release the slot after about 0.46 seconds. Verify tokenization and generation start, the total deadline cancels the deliberately stalled generation before its independent 0.8-second allowance, and the active and wait slots are released.",
+  "scope": "Post-implementation targeted behavioral verification. The contemporaneous DEI-59 RED is a separate receipt.",
+  "observations": [
+    {
+      "max_running": 1,
+      "max_waiting": 4,
+      "max_per_consumer": 2,
+      "queue_wait_seconds": 2,
+      "total_deadline_seconds": 1.0,
+      "upstream_deadline_seconds": 0.8,
+      "candidate_queue_wait_seconds": 0.485,
+      "generation_before_cancel_seconds": 0.547,
+      "total_observed_seconds": 1.032,
+      "overflow": {
+        "status": 429,
+        "code": "queue_full",
+        "stub_calls_before_slot_release": 0
+      },
+      "queued_request": {
+        "status": 504,
+        "code": "runtime_timeout",
+        "stub_operations": [
+          "/tokenize",
+          "/v1/chat/completions",
+          "cancelled"
+        ]
+      },
+      "final_admission": {
+        "inflight": 0,
+        "queued": 0,
+        "rejected": 1,
+        "timeouts": 0
+      }
+    },
+    {
+      "max_running": 1,
+      "max_waiting": 4,
+      "max_per_consumer": 2,
+      "queue_wait_seconds": 2,
+      "total_deadline_seconds": 1.0,
+      "upstream_deadline_seconds": 0.8,
+      "candidate_queue_wait_seconds": 0.469,
+      "generation_before_cancel_seconds": 0.547,
+      "total_observed_seconds": 1.016,
+      "overflow": {
+        "status": 429,
+        "code": "queue_full",
+        "stub_calls_before_slot_release": 0
+      },
+      "queued_request": {
+        "status": 504,
+        "code": "runtime_timeout",
+        "stub_operations": [
+          "/tokenize",
+          "/v1/chat/completions",
+          "cancelled"
+        ]
+      },
+      "final_admission": {
+        "inflight": 0,
+        "queued": 0,
+        "rejected": 1,
+        "timeouts": 0
+      }
+    },
+    {
+      "max_running": 1,
+      "max_waiting": 4,
+      "max_per_consumer": 2,
+      "queue_wait_seconds": 2,
+      "total_deadline_seconds": 1.0,
+      "upstream_deadline_seconds": 0.8,
+      "candidate_queue_wait_seconds": 0.484,
+      "generation_before_cancel_seconds": 0.531,
+      "total_observed_seconds": 1.015,
+      "overflow": {
+        "status": 429,
+        "code": "queue_full",
+        "stub_calls_before_slot_release": 0
+      },
+      "queued_request": {
+        "status": 504,
+        "code": "runtime_timeout",
+        "stub_operations": [
+          "/tokenize",
+          "/v1/chat/completions",
+          "cancelled"
+        ]
+      },
+      "final_admission": {
+        "inflight": 0,
+        "queued": 0,
+        "rejected": 1,
+        "timeouts": 0
+      }
+    }
+  ]
+}

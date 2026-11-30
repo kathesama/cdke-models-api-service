@@ -1,0 +1,9 @@
+**
+!requirements.txt
+!models/
+!models/manifest.yaml
+!src/
+!src/cdke/
+!src/cdke/__init__.py
+!src/cdke/inference/
+!src/cdke/inference/*.py
