@@ -82,3 +82,8 @@
 - Verified 28 relocations and identical bytes for the 19 collection files. Local stub and probe tests, 37 gateway regressions, Docker readiness and cleanup, Compose and ingress and native SDD planning checks passed.
 - Re-ran pinned Bruno on the relocated collection and smoke runner. Eight regular checks and the negative Ray check passed. Long timing exited 0 with a 60.202 s client deadline and a separate simulated 524 at 185.017 s.
 - Reopened root `bruno/` in Bruno Desktop. Verified the corrected Jira description at 15:57 ART. Removed six local untracked legacy directories after verifying and backing up their 24 ignored Python caches.
+
+## 2026-11-30T19:06:31+00:00 | Review follow-up for runbook paths
+
+- QA P5 and REV P3 found that Compose discovery failed after the operator moved into root `bruno/`. Verified the original missing Compose file and missing relative probe from that directory.
+- Corrected every affected Compose, log and timing invocation in the runbook. Verified actual isolated stub events and local simulated 524 classification from the stated working directory. The temporary Docker project returned to baseline.

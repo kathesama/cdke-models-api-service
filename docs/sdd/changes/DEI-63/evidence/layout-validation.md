@@ -16,3 +16,11 @@ Source before relocation: `3694ff8047712341889eb5dd20ce2c271535bbad`. Approved l
 | Tracker | Read back the description change to root `bruno/` in DEI-63. Status remained To Do with parent DEI-2 and label `cdke-onprem-gateway`. |
 
 The timing results are loopback evidence. Live Cloudflare acceptance and the related push and PR gate remain pending.
+
+## Runbook working-directory verification
+
+Observed at 2026-11-30T19:06:31+00:00. From root `bruno/`, Compose config without `-f` failed with exit 1 and no configuration file. The previous relative Python path exited 2 because the file could not be opened.
+
+From root `bruno/`, ran `docker compose -f ../docs/spikes/dei-63/compose.yaml -p cdke-dei63-layout-logs logs stub` on a temporary isolated Compose project. It retrieved the sanitized event for an internal readiness call. The container and network were removed and the project returned to baseline. Exit 0.
+
+In the same working directory, `python -B ../docs/spikes/dei-63/probe/timing.py simulated-524` exited 0 with the synthetic classification. The operator now uses these explicit paths after switching into the Bruno directory.
