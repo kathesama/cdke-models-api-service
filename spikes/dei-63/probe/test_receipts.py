@@ -32,6 +32,21 @@ class Receipts(unittest.TestCase):
     def test_missing_edge_header_fails_even_on_http_success(self):
         self.assertFalse(self.receipt(name="health", status="pass", response={"status": 200})["passed"])
 
+    def test_live_524_without_elapsed_time_fails(self):
+        receipt = self.receipt(**{
+            "name": "edge-524", "status": "pass", "response": {"status": 524},
+            "testResults": [{"description": EDGE_TEST, "status": "pass"}],
+        })
+        self.assertFalse(receipt["passed"])
+        self.assertNotIn("margin_above_60s_ms", receipt)
+
+    def test_deadline_without_elapsed_time_fails(self):
+        receipt = self.receipt(
+            name="client-deadline", status="error", response={"status": "error"},
+            error="timeout of 60000ms exceeded",
+        )
+        self.assertFalse(receipt["passed"])
+
     def test_client_deadline_and_unrelated_error_remain_distinct(self):
         base = {
             "name": "client-deadline", "status": "error", "response": {"status": "error", "duration": 0},
@@ -79,17 +94,20 @@ class Receipts(unittest.TestCase):
             self.assertEqual(execute("edge-524", 210)["status"], 524)
 
     def test_python_fallback_cli_rejects_missing_edge_and_measures_valid_margin(self):
-        for edge in (False, True):
-            result = {"status": 524, "cf_ray_present": edge, "elapsed_ms": 125000}
+        for edge, duration in ((False, 125000), (True, None), (True, 30000), (True, 125000)):
+            expected = edge and duration == 125000
+            result = {"status": 524, "cf_ray_present": edge}
+            if duration is not None:
+                result["elapsed_ms"] = duration
             with (
                 patch("sys.argv", ["timing.py", "edge-524"]),
                 patch("timing.execute", return_value=result),
                 redirect_stdout(io.StringIO()) as output,
             ):
-                self.assertEqual(main(), 0 if edge else 1)
+                self.assertEqual(main(), 0 if expected else 1)
             receipt = json.loads(output.getvalue())
-            self.assertEqual(receipt["passed"], edge)
-            self.assertEqual(receipt.get("margin_above_60s_ms"), 65000 if edge else None)
+            self.assertEqual(receipt["passed"], expected)
+            self.assertEqual(receipt.get("margin_above_60s_ms"), 65000 if expected else None)
 
 
 if __name__ == "__main__":

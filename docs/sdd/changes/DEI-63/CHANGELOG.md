@@ -59,3 +59,8 @@
 - The independent local review cycle reported that the longer Bruno timing check was inconclusive and that the requested Git diff could not be read in the reviewer sandbox. QA also required actual stub startup with isolated container credentials.
 - Exercised a longer synthetic response after 180 seconds, verified origin startup and cleanup in Docker, and added the exact local results and input hashes to the retained evidence.
 - Observed the existing Free zone and enabled Bot Fight Mode in a read-only dashboard preflight. The live test window remains pending.
+
+## 2026-11-30T18:34:28+00:00 | Timing evidence enforcement
+
+- Independent QA confirmed the exported diff, extended Bruno timing and local container startup in cycle 2. The separate CR reviewed the extended timing and opened REV P2 for missing duration acceptance.
+- Reproduced REV P2 with two failing assertions and fixed both timed Bruno receipts. The parallel Python edge fallback also requires a measured response beyond the 60 s cutoff and within its own deadline.

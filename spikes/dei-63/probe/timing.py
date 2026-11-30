@@ -84,9 +84,13 @@ def main():
         if case == "client-deadline":
             ok = result["classification"] == "client_deadline"
         else:
-            ok = result.get("status") == 524 and result.get("cf_ray_present", False)
+            elapsed = result.get("elapsed_ms")
+            ok = (
+                result.get("status") == 524 and result.get("cf_ray_present", False)
+                and type(elapsed) is int and 60_000 < elapsed < 210_000
+            )
             if ok:
-                result["margin_above_60s_ms"] = result["elapsed_ms"] - 60_000
+                result["margin_above_60s_ms"] = elapsed - 60_000
     print(json.dumps({"case": case, **result, "passed": ok}))
     return 0 if ok else 1
 

@@ -28,18 +28,26 @@ def safe_results(report):
                 result["status"] = status
             if "status" in result and type(duration) is int and duration >= 0:
                 result["elapsed_ms"] = duration
-            if case == "edge-524" and passed and status == 524:
-                result["classification"] = "edge_read_timeout"
-                if "elapsed_ms" in result:
+            if case == "edge-524":
+                result["passed"] = (
+                    passed and status == 524 and 60_000 < result.get("elapsed_ms", 0) < 210_000
+                )
+                if result["passed"]:
+                    result["classification"] = "edge_read_timeout"
                     result["margin_above_60s_ms"] = result["elapsed_ms"] - 60_000
-            if case == "client-deadline" and status in (None, "error"):
+            if case == "client-deadline":
                 # Bruno emits an error placeholder instead of an HTTP status.
-                result["passed"] = bool(TIMEOUT.search(str(row.get("error"))))
+                elapsed = row.get("runDuration")
+                duration_valid = (
+                    type(elapsed) in (int, float) and math.isfinite(elapsed) and 59 <= elapsed <= 65
+                )
+                result["passed"] = (
+                    status in (None, "error") and duration_valid
+                    and bool(TIMEOUT.search(str(row.get("error"))))
+                )
                 if result["passed"]:
                     result["classification"] = "client_deadline"
-                    elapsed = row.get("runDuration")
-                    if type(elapsed) in (int, float) and 0 <= elapsed and math.isfinite(elapsed):
-                        result["elapsed_ms"] = round(elapsed * 1_000)
+                    result["elapsed_ms"] = round(elapsed * 1_000)
             yield result
 
 
