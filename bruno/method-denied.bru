@@ -1,0 +1,32 @@
+meta {
+  name: method-denied
+  type: http
+  seq: 12
+}
+
+get {
+  url: {{base_url}}/v1/chat/completions
+  body: none
+  auth: none
+}
+
+headers {
+  X-Spike-Case: method-denied
+}
+
+script:pre-request {
+  const clientId = bru.getProcessEnv("SPIKE_INFERENCE_ID");
+  const clientSecret = bru.getProcessEnv("SPIKE_INFERENCE_SECRET");
+  if (!clientId || !clientSecret) throw new Error("Missing case Access inputs");
+  req.setHeader("CF-Access-Client-Id", clientId);
+  req.setHeader("CF-Access-Client-Secret", clientSecret);
+  const bearer = bru.getProcessEnv("SPIKE_GATEWAY_BEARER");
+  if (!bearer) throw new Error("Missing case bearer input");
+  req.setHeader("Authorization", "Bearer " + bearer);
+}
+
+tests {
+  test("Expected contract for method-denied", function () {
+    expect(res.getStatus()).to.equal(405);
+  });
+}

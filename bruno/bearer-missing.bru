@@ -1,0 +1,30 @@
+meta {
+  name: bearer-missing
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{base_url}}/v1/models
+  body: none
+  auth: none
+}
+
+headers {
+  X-Spike-Case: bearer-missing
+}
+
+script:pre-request {
+  const clientId = bru.getProcessEnv("SPIKE_INFERENCE_ID");
+  const clientSecret = bru.getProcessEnv("SPIKE_INFERENCE_SECRET");
+  if (!clientId || !clientSecret) throw new Error("Missing case Access inputs");
+  req.setHeader("CF-Access-Client-Id", clientId);
+  req.setHeader("CF-Access-Client-Secret", clientSecret);
+}
+
+tests {
+  test("Expected contract for bearer-missing", function () {
+    expect(res.getStatus()).to.equal(401);
+    expect(res.getBody().error.code).to.equal("unauthorized");
+  });
+}

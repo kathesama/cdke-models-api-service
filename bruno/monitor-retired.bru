@@ -1,0 +1,29 @@
+meta {
+  name: monitor-retired
+  type: http
+  seq: 17
+}
+
+get {
+  url: {{base_url}}/healthz
+  body: none
+  auth: none
+}
+
+headers {
+  X-Spike-Case: monitor-retired
+}
+
+script:pre-request {
+  const clientId = bru.getProcessEnv("SPIKE_RETIRED_MONITOR_ID");
+  const clientSecret = bru.getProcessEnv("SPIKE_RETIRED_MONITOR_SECRET");
+  if (!clientId || !clientSecret) throw new Error("Missing retired monitoring Access inputs");
+  req.setHeader("CF-Access-Client-Id", clientId);
+  req.setHeader("CF-Access-Client-Secret", clientSecret);
+}
+
+tests {
+  test("Expected contract for monitor-retired", function () {
+    expect([401, 403]).to.include(res.getStatus());
+  });
+}

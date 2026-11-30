@@ -1,0 +1,35 @@
+meta {
+  name: models
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{base_url}}/v1/models
+  body: none
+  auth: none
+}
+
+headers {
+  X-Spike-Case: models
+}
+
+script:pre-request {
+  const clientId = bru.getProcessEnv("SPIKE_INFERENCE_ID");
+  const clientSecret = bru.getProcessEnv("SPIKE_INFERENCE_SECRET");
+  if (!clientId || !clientSecret) throw new Error("Missing case Access inputs");
+  req.setHeader("CF-Access-Client-Id", clientId);
+  req.setHeader("CF-Access-Client-Secret", clientSecret);
+  const bearer = bru.getProcessEnv("SPIKE_GATEWAY_BEARER");
+  if (!bearer) throw new Error("Missing case bearer input");
+  req.setHeader("Authorization", "Bearer " + bearer);
+}
+
+tests {
+  test("Expected contract for models", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().object).to.equal("list");
+    expect(res.getBody().data[0].id).to.equal(bru.getEnvVar("model"));
+    expect(res.getBody().data[0].cdke.artifact_sha256).to.match(/^[0-9a-f]{64}$/);
+  });
+}
