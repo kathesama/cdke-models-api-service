@@ -58,14 +58,32 @@ Between 20:30 and 20:33 UTC, a second exact-host run on `6d3a5b3ff6b7737fbed41a4
 
 The rotation lifecycle lasted 38.953 s, excluding initial provisioning and final cleanup. The scoped provider runner exited 0. The [DEI-64 transport handoff](dei-64-handoff.md) pins the tested collection and measured timeout margin.
 
+## Final verification after the independent findings
+
+The final live matrix ran from 20:47 to 20:55 UTC on `bb80f9fcf2bb88610ab439ac55ee9ce665c47df7`, which hardens the receipt normalizer. The runner completed successfully. The rule remained scoped to the exact spike hostname for the approved test. Public HTTPS TLS was validated with the Windows trust store and terminated at Cloudflare. The internal origin served synthetic content.
+
+| Check | Observed result |
+|---|---|
+| Access before public DNS | Both Service Auth applications, their exact destinations, one identity each and their different JWT audiences passed provider read-back first. Next, the pinned connector validated ingress and registered outbound with zero published host ports. Then the proxied spike DNS record was created and read back. Only after effective and public DNS were verified did the exact-host Configuration Rule become active and Bruno send requests. |
+| Connector JWT behavior | The locally run image identified cloudflared 2026.11.2. On both selected ingress groups the configuration had Access required and the corresponding one-element audience list. The code at that release installs its JWT verifier for each required rule. Valid authorized public calls reached the handlers through that configuration. The published release-source verifier suite separately accepted a signed token for the expected audience and rejected the synthetic wrong/absent audience cases. A local test against the same verifier also rejected a synthetic JWT whose audience matched but whose signing key was untrusted. The verifier binary exited 0 at 20:47:24 UTC. Temporary Windows build files were removed after their file lock released. The live Access denials below exercise the edge rather than the isolated release-source test. |
+| Direct origin isolation | At 20:43:30 UTC, a local-only instance of the same Compose stub returned 200 from within its own container. It had one internal network and zero Docker host-port bindings. Targeted host connect attempts over IPv4 and an IPv6-mapped socket failed. The origin also had zero assigned native IPv6 addresses. A disposable client on the separate Docker bridge could not connect. The local test removed its container and network and exited 0. The Compose file and stub were identical on the live revision. |
+| Valid and invalid public inputs | The corrected receipt passed all four authorized HTTP 200 operations. Four wrong Access inputs returned 401 with zero origin events. Two bearer failures returned typed 401 and the wrong method returned 405. Each reached the origin once and was denied before handler invocation. The unlisted path returned 404 with zero origin events. |
+| Timing and recovery | The 75 s fixture yielded a 60.192 s response-free client deadline. The separate 180 s fixture yielded a real 524 at 125.189 s with a Ray assertion and origin receipt, giving a 65.189 s margin above 60 s. The simulated classifier passed. Stopping the connector produced 530 in 0.299 s with zero origin events. Restart restored all four HTTP 200 operations. |
+| Replacement and revocation order | Both replacements passed the policy and live readiness checks, followed by four Bruno HTTP 200s. The runner then deleted both old Access service tokens and listed the provider inventory **before** sending either retired request. Both old identities were absent and both replacements present. The two retired tests then returned 401 at Access with zero origin events. With the new inference identity, the retired bearer returned typed 401 at the stub with one received and one denied event and zero handler events. All four final authorized operations returned 200. |
+| Final teardown | Cloudflare provider lists matched baseline and the public route returned 530. Docker retained zero spike resources. The separate Configuration Rule was removed and Cloudflare again showed three original active rules. Bot Fight Mode was read back as enabled. |
+
+The source reference for the connector is [the 2026.11.2 ingress factory](https://github.com/cloudflare/cloudflared/blob/2026.11.2/ingress/ingress.go#L398-L407) and its [JWT verifier](https://github.com/cloudflare/cloudflared/blob/2026.11.2/ingress/middleware/jwtvalidator.go#L26-L77). The synthetic Go tests used released source revision `dc57315806d5` in a temporary copy and artificial signing keys.
+
+The three new receipt regressions for missing contract assertion, missing HTTP status and unversioned case failed before the fix and passed unchanged afterward. The 5 origin and 13 probe tests passed. The executable modules reached 82% combined branch-enabled coverage, with at least 81% for each measured module. The eight pinned Bruno loopback cases and the expected missing-Ray failure also passed. Earlier sanitized runs remain recorded above. The final live matrix used the hardened reporter and a fresh provider read-back.
+
 ## Acceptance impact
 
 | SPEC AC | Status | Current evidence |
 |---|---|---|
 | DEI-63 AC-01 | Covered | Zone, entitlements, pinned client, scoped operator, DNS and Bot Fight Mode preflight observed. |
-| DEI-63 AC-02 | Covered | Authorized public HTTPS, tunnel and isolation observed. |
+| DEI-63 AC-02 | Covered | Access protection read back before DNS, expected connector JWT behavior and controlled IPv4/IPv6 isolation observed. |
 | DEI-63 AC-03 | Covered | All four authorized Bruno cases passed their real public contract and Ray assertions. |
-| DEI-63 AC-04 | Covered | Access, bearer, method and path denials and both revoked identities verified at their expected layers. |
+| DEI-63 AC-04 | Covered | Both retired tokens were absent from the provider inventory before their edge 401s. All Access, bearer, method and path denials verified at the expected layers. |
 | DEI-63 AC-05 | Covered | Response-free deadline, real 524, simulated 524 and connector cutoff and recovery observed. |
 | DEI-63 AC-06 | Covered | Cutoff, recovery, credential replacement, revocation and full scoped teardown observed. |
 | DEI-63 AC-07 | Covered | Pinned collection, public-safe observations and DEI-64 handoff with measured margin recorded. |

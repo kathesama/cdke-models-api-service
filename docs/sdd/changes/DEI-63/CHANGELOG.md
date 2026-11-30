@@ -117,3 +117,10 @@
 - Confirmed both replacement Access identities after 11.875 s of live readiness polling. Verified old inference and monitoring credentials received 401 at Access, and the retired bearer received typed 401 at the stub. All four final authenticated calls passed.
 - Confirmed Cloudflare inventories matched baseline, the temporary Configuration Rule was absent, Bot Fight Mode was enabled, and the withdrawn route returned HTTP 530.
 - Recorded all seven live AC observations and the DEI-64 handoff. Updated the runbook with the observed propagation gate and the temporary Under Attack rule scope.
+
+## 2026-11-30T20:56:25+00:00 | Independent findings and fresh live validation
+
+- Preserved the initial independent QA and code-review reports. The fresh Codex Desktop reviewer contexts used scoped reads. Parent verified HEAD, branch, ignored-path status and both invocation records before capturing the reports.
+- Reproduced three incomplete-receipt false-pass cases at RED, fixed the normalizer in `bb80f9f` and passed the same tests at GREEN. Local spike tests passed 18 of 18 with 82% branch-enabled coverage. Pinned Bruno loopback contract and negative Ray checks passed.
+- Verified local IPv4 and IPv6-mapped direct denial, no assigned native origin IPv6, the separate Docker network boundary and the fixed cloudflared release's JWT validation.
+- Reran the full matrix with complete receipts. Confirmed policy read-back before DNS and both retired tokens absent before their rejection probes. Measured 60.192 s client deadline, 125.189 s live 524 and working recovery. Withdrew DNS, applications, credentials, tunnel, containers, networks and the temporary exact-host rule. Updated the DEI-64 pinned source and margin.

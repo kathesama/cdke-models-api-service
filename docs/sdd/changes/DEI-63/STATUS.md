@@ -1,6 +1,6 @@
 # DEI-63: Planning status
 
-Phase: Live acceptance and provider teardown verified. Independent QA and code review pending.
+Phase: Corrected live acceptance and provider teardown verified. Fresh independent QA and code review pending.
 Target: `cdke-models-api-service`.
 Base: `main` at `8733e7807f1c0323cc587928604638628329c026`, the merge of gateway PR #2.
 Branch: `feat/DEI-63-cloudflare-internet-spike`.
@@ -43,3 +43,5 @@ Independent QA rated the relocation **Pass with risks** on `4baad882c6bee037c7dd
 ## Live Cloudflare gate
 
 At 20:05 UTC, Bruno received four HTTP 403 challenges from Cloudflare Security level, rule `iuam`. The dedicated provider and Docker resources were withdrawn and independent public DNS returned NXDOMAIN. The [live evidence](evidence/live-cloudflare.md) records the receipt correction and the remaining ACs. Katherine approved the temporary exact-host Under Attack rule. The subsequent run passed authorized calls, denials, deadlines, the real 524 and connector cutoff/recovery. Replacement credentials returned 401 on the immediate check after policy read-back. DNS, Access, the tunnel and the temporary rule were withdrawn. The isolated recheck succeeded after 11.875 s of readiness polling. Both retired Access identities were denied at the edge, the retired bearer was denied at the stub, and the replacement identities passed the last four checks. The live evidence covers all seven criteria and the temporary rule is absent. The DEI-64 handoff pins the tested commit and measured timeout margin.
+
+The first PR-handoff review raised incomplete receipt assertions, connector identity/isolation evidence and missing chronological revocation evidence. The reporter was hardened in `bb80f9f`. The final live matrix and local isolation and signature checks are retained in the linked evidence. The fresh gate reviews evaluate these fixes.
