@@ -2,7 +2,7 @@
 
 ## Verdict
 
-**Not ready for local PR handoff.** The Bruno receipt normalizer can certify an incomplete result, and the live record leaves part of the connector trust and isolation checks unverified.
+**Ready for local PR handoff.** Cycle 2 verified both corrections on `d2d677e4b3d30bd14399be5c5d4442c643c2d343` and opened no findings. The verified transitions resolve the cycle 1 coverage gaps for AC-02 and AC-07. The earlier coverage table and recommendation record cycle 1. This verdict covers code review at the local gate. The implementing agent owns the finding closures and the aggregate handoff check. Remote CI and human merge remain downstream.
 
 ## Reviewer identity
 
@@ -16,14 +16,28 @@
 - Invocation record: Codex child-session transcript. Parent post-run verification of branch, head, status including ignored files, and tool invocations is pending at return. The parent records it separately.
 - Gate and verdict: local PR handoff, Not ready.
 
+### Cycle 2
+
+- The independent code reviewer ran in Codex Desktop `26.1120.6357.0` via `collaboration.spawn_agent` with `task_name="dei63_cr_followup"`, `fork_turns="none"` and the host default role and model. The exact model identifier was unavailable.
+- The handoff supplied immutable revisions and paths under `<repo>` and requested read-only inspection. The host exposed a managed workspace-write sandbox, shell execution, editing tools and deferred connectors. The reviewer used `functions.exec` and `exec_command` with `cmd.exe` for repository reads and offline checks, plus the Codex internal agent channel for coordination. The run used no escalation, file writes or remote access.
+- Base `8733e7807f1c0323cc587928604638628329c026`. Head `d2d677e4b3d30bd14399be5c5d4442c643c2d343` on `feat/DEI-63-cloudflare-internet-spike`.
+- `certutil` verified SPEC SHA-256 `b46f8ad79bc8e269bac83c53af79f41a5dc24f9ad882d942d310610fb2606a7a` and PLAN SHA-256 `bdcd7f89285f25eb11e02ca524bf1e0f7ac6f1f855d87d052b6b0fbc4e0e8a6a`. The PLAN digest corrects the earlier transcription.
+- First observed UTC sample `2026-11-30T20:57:33Z`. Final sample `2026-11-30T20:59:22Z`. Exact spawn time unavailable.
+- The Codex child-session transcript holds the invocation record. Parent verification of branch, head, status including ignored files, report history and tool invocations was pending at return.
+- The code-review verdict at the local PR-handoff gate was Ready.
+
 ## Findings
 
 - P1 · Related · blocking
   - New (reviewer, cycle 1): `docs/spikes/dei-63/probe/bruno_receipt.py:17–29,65`, high severity for acceptance evidence. A passing Ray assertion and a request-level `pass` suffice when the report omits the named contract assertion. A synthetic input reproduced `passed=True` for a `health` HTTP 403 with only the Ray assertion, and for an undeclared case with no HTTP status. The current regression at `docs/spikes/dei-63/probe/test_receipts.py:35–45` covers an explicitly failed assertion and leaves the omission unchecked. Require known case IDs, a valid HTTP status and the expected passing assertions for HTTP cases. Preserve the separate response-free deadline rule. Add regression cases for the omitted assertion and unknown case, and revalidate the retained live receipts before relying on them for handoff.
   - Fixed (implementer, `bb80f9f`): The receipt requires a versioned case, a valid HTTP status and the passing exact contract and Ray assertions. The response-free deadline remains distinct. Three regressions and the fresh live matrix verify the fix. See evidence/live-cloudflare.md.
+  - Pass (reviewer, cycle 2): On `d2d677e4b3d30bd14399be5c5d4442c643c2d343`, `bruno_receipt.py:15–56` validates the case against the collection and requires an integer HTTP status in range, the passing exact contract and Ray assertions, and no failed assertions. The response-free deadline uses a separate elapsed-time and timeout-error check. `python -B -m unittest discover -s docs/spikes/dei-63/probe -v` passed all 13 tests with exit 0, including the three omission cases at `test_receipts.py:50–81` and the deadline checks. The standalone simulated 524 and scoped diff check also exited 0. The 20:47 to 20:55 UTC retained live record identifies the hardened revision `bb80f9fcf2bb88610ab439ac55ee9ce665c47df7`, four passing authorized receipts, denial outcomes and both timing outcomes. Git confirmed ancestry and no diff from that revision to the reviewed head under `bruno/` and `docs/spikes/dei-63/`. [Live evidence](evidence/live-cloudflare.md#final-verification-after-the-independent-findings)
+  - Done (implementer): Verified Pass of cycle 2 at `d2d677e`.
 - P2 · Related · blocking
   - New (reviewer, cycle 1): `docs/sdd/changes/DEI-63/evidence/live-cloudflare.md:9–12,36–38,66`, high severity for AC-02 evidence. The report records distinct audiences, Access denials with zero origin events, the internal network and zero host port bindings. It does not establish that the connector verified the expected JWT signature, that the Access read-back preceded DNS publication, or the outcome of the controlled direct-origin IPv4 and IPv6 checks specified in `PLAN.md:32–34`. Edge denials exercise the Access layer. Add a sanitized, revision-bound record of the connector verification, the ordered policy and DNS events, and both direct-origin check outcomes from retained observations. Keep AC-02 Partial if any required observation is unavailable.
   - Fixed (implementer, `bb80f9f`): Recorded the ordered Access read-back and DNS publication, both configured audience checks, the pinned release verifier tests and controlled family-aware direct-origin checks. See evidence/live-cloudflare.md.
+  - Pass (reviewer, cycle 2): On `d2d677e4b3d30bd14399be5c5d4442c643c2d343`, the Compose and ingress files agree with the retained observations at `evidence/live-cloudflare.md:63–75`. The record places both exact-path Service Auth read-backs before outbound connector registration and DNS publication. It records successful authorized calls through cloudflared 2026.11.2 with Access required and separate audience lists. The recorded release-source verifier checks accepted an expected signed token and rejected wrong or absent audiences and an untrusted signing key with the expected audience. The verifier exited 0 at 20:47:24 UTC. The 20:43:30 UTC isolation check recorded an internal 200, zero host bindings, failed host IPv4 and IPv6-mapped connections, no assigned native IPv6 address and a failed connection from a separate bridge. Git confirmed the Compose, ingress and stub are unchanged from the recorded live revision. The review inspected the retained observations and configuration without executing provider or Docker operations. [Live evidence](evidence/live-cloudflare.md#final-verification-after-the-independent-findings)
+  - Done (implementer): Verified Pass of cycle 2 at `d2d677e`.
 
 ## Security Review
 
@@ -75,3 +89,4 @@ Resolve P1 and P2 and obtain a fresh independent review of the corrected revisio
 ## Cycles
 
 - Cycle 1 · 2026-11-30T20:41:22Z · `3a9b274b4e7619c692bd62b31498625df89d704c` · Not ready for local PR handoff · P passed 0 · P failed 0 · P opened 2.
+- Cycle 2 · 2026-11-30T20:59:22Z · `d2d677e4b3d30bd14399be5c5d4442c643c2d343` · Ready for local PR handoff · P passed 2 · P failed 0 · P opened 0.
