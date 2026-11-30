@@ -1,0 +1,31 @@
+meta {
+  name: health
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{base_url}}/healthz?ready=true
+  body: none
+  auth: none
+}
+
+headers {
+  X-Spike-Case: health
+}
+
+script:pre-request {
+  const clientId = bru.getProcessEnv("SPIKE_MONITOR_ID");
+  const clientSecret = bru.getProcessEnv("SPIKE_MONITOR_SECRET");
+  if (!clientId || !clientSecret) throw new Error("Missing case Access inputs");
+  req.setHeader("CF-Access-Client-Id", clientId);
+  req.setHeader("CF-Access-Client-Secret", clientSecret);
+}
+
+tests {
+  test("Expected contract for health", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().status).to.equal("ok");
+    expect(res.getBody().runtime_ready).to.equal(true);
+  });
+}

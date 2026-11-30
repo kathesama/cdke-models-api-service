@@ -1,0 +1,31 @@
+{
+  "tunnel": "SPIKE_TUNNEL_UUID",
+  "credentials-file": "/run/secrets/tunnel.json",
+  "ingress": [
+    {
+      "hostname": "cdke-spike-api.kathesama.ar",
+      "path": "^/v1/(chat/completions|models)$",
+      "service": "http://stub:8080",
+      "originRequest": {
+        "access": {
+          "required": true,
+          "teamName": "TEAM_NAME",
+          "audTag": ["INFERENCE_APP_AUD"]
+        }
+      }
+    },
+    {
+      "hostname": "cdke-spike-api.kathesama.ar",
+      "path": "^/(healthz|metrics)$",
+      "service": "http://stub:8080",
+      "originRequest": {
+        "access": {
+          "required": true,
+          "teamName": "TEAM_NAME",
+          "audTag": ["MONITORING_APP_AUD"]
+        }
+      }
+    },
+    {"service": "http_status:404"}
+  ]
+}

@@ -1,0 +1,17 @@
+script:pre-request {
+  const base = bru.getEnvVar("base_url");
+  const mode = bru.getEnvVar("mode") || "spike";
+  const spike = mode === "spike" && base === "https://cdke-spike-api.kathesama.ar";
+  const fixture = mode === "local-fixture" && /^http:\/\/127\.0\.0\.1:\d+$/.test(base);
+  const integration = mode === "integration" && /^https:\/\/[a-z0-9-]+\.kathesama\.ar$/.test(base);
+  if (!spike && !fixture && !integration) {
+    throw new Error("Base URL is outside the selected test mode");
+  }
+  req.setMaxRedirects(0);
+}
+
+tests {
+  test("Cloudflare edge supplied a Ray header", function () {
+    expect(Boolean(res.getHeader("cf-ray"))).to.equal(true);
+  });
+}

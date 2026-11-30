@@ -47,3 +47,9 @@
 
 - Recorded approval for bundle `a32b690ddf042b3de5023a1f9750a8afc7dcb2ad1cea23fe577bb46596288d85`, PLAN `5f36ebb52116ed1ffa624959c5026081969ab674ac7a856f02024e0a3c9af899` and SPEC `29275e168e05c0fd745dbdb43d65ee61fb5373dd2773ec7d8ca96aeeb2482b84`.
 - Confirmed the primary CDKE working copy was clean with zero local commits ahead of its existing upstream. Rechecked the bundle and native Alexandria validators, then created and verified `feat/DEI-63-cloudflare-internet-spike` at the reviewed gateway merge.
+
+## 2026-11-30T18:21:34+00:00 | Local fixture validation
+
+- Implemented the isolated stub, Compose and tunnel templates, Bruno collection, timing probe and report sanitizer on the approved CDKE branch.
+- Recorded RED/GREEN, 12 local unit tests, 37 gateway regressions, 84% combined branch coverage on executable fixture modules, the eight Bruno cases and loopback timing in the local evidence. The 524 result was simulated.
+- Required live Access controls, edge-generated 524, cutoff/recovery, rotation and teardown remain pending at the provider authorization gate.

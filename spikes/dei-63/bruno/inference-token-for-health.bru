@@ -1,0 +1,29 @@
+meta {
+  name: inference-token-for-health
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{base_url}}/healthz
+  body: none
+  auth: none
+}
+
+headers {
+  X-Spike-Case: inference-token-for-health
+}
+
+script:pre-request {
+  const clientId = bru.getProcessEnv("SPIKE_INFERENCE_ID");
+  const clientSecret = bru.getProcessEnv("SPIKE_INFERENCE_SECRET");
+  if (!clientId || !clientSecret) throw new Error("Missing case Access inputs");
+  req.setHeader("CF-Access-Client-Id", clientId);
+  req.setHeader("CF-Access-Client-Secret", clientSecret);
+}
+
+tests {
+  test("Expected contract for inference-token-for-health", function () {
+    expect([401, 403]).to.include(res.getStatus());
+  });
+}

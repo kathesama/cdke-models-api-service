@@ -1,0 +1,41 @@
+services:
+  stub:
+    image: ${SPIKE_PYTHON_IMAGE:?set an approved pinned Python 3.12 image}
+    user: "65532:65532"
+    command: ["python", "-B", "/app/stub.py"]
+    environment:
+      SPIKE_BEARER_FILE: /run/secrets/gateway_bearer
+      SPIKE_DELAY_SECONDS: ${SPIKE_DELAY_SECONDS:-0}
+    volumes:
+      - ./stub/stub.py:/app/stub.py:ro
+    secrets: [gateway_bearer]
+    networks: [origin]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  connector:
+    image: ${SPIKE_CLOUDFLARED_IMAGE:?set an approved pinned cloudflared image}
+    command: ["tunnel", "--no-autoupdate", "--config", "/etc/cloudflared/config.json", "run"]
+    volumes:
+      - type: bind
+        source: ${SPIKE_TUNNEL_CONFIG:?set the rendered private tunnel config path}
+        target: /etc/cloudflared/config.json
+        read_only: true
+      - type: bind
+        source: ${SPIKE_TUNNEL_CREDENTIALS:?set the private tunnel credentials path}
+        target: /run/secrets/tunnel.json
+        read_only: true
+    networks: [origin, egress]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+secrets:
+  gateway_bearer:
+    file: ${SPIKE_BEARER_FILE:?set the private bearer file path}
+
+networks:
+  origin:
+    internal: true
+  egress: {}

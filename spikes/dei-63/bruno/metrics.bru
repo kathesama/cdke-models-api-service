@@ -1,0 +1,32 @@
+meta {
+  name: metrics
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{base_url}}/metrics
+  body: none
+  auth: none
+}
+
+headers {
+  X-Spike-Case: metrics
+}
+
+script:pre-request {
+  const clientId = bru.getProcessEnv("SPIKE_MONITOR_ID");
+  const clientSecret = bru.getProcessEnv("SPIKE_MONITOR_SECRET");
+  if (!clientId || !clientSecret) throw new Error("Missing case Access inputs");
+  req.setHeader("CF-Access-Client-Id", clientId);
+  req.setHeader("CF-Access-Client-Secret", clientSecret);
+}
+
+tests {
+  test("Expected contract for metrics", function () {
+    expect(res.getStatus()).to.equal(200);
+    const name = bru.getEnvVar("metric_name");
+    const series = res.getBody().split("\n").some((line) => line.startsWith(name + " ") || line.startsWith(name + "{"));
+    expect(series).to.equal(true);
+  });
+}

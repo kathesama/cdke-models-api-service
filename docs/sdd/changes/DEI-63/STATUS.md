@@ -1,6 +1,6 @@
 # DEI-63: Planning status
 
-Phase: Maintainer approved the pinned CDKE package. Local implementation has started.
+Phase: Local spike implemented and tested. Live provider window and final acceptance remain pending.
 Target: `cdke-models-api-service`.
 Base: `main` at `8733e7807f1c0323cc587928604638628329c026`, the merge of gateway PR #2.
 Branch: `feat/DEI-63-cloudflare-internet-spike`.
@@ -25,3 +25,5 @@ Bundle SHA-256: `a32b690ddf042b3de5023a1f9750a8afc7dcb2ad1cea23fe577bb46596288d8
 The bundle hashes the lexically sorted UTF-8 records `<path> <file SHA-256>\n`. Paths are relative to `docs/sdd/changes/` and each record ends with one LF.
 
 Katherine approved this bundle on 2026-11-30 in Codex, replying “aprobado” immediately after the digest was presented. The two files above are frozen. The approved delegation covers branch, implementation, staging/commit, push and PR for CDKE. Live provider actions retain separate scope.
+
+The shared ignore rules and frozen plan were recorded in signed commit `4c510c5b98a2aad41738b83fd1dc7faff07775b4`. See the [local evidence](evidence/local-validation.md) for individual AC results. The Cloudflare endpoint has no live observation in this package. Independent QA and code review and the PR gate remain pending.
