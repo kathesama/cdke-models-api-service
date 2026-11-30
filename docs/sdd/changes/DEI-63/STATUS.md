@@ -1,6 +1,6 @@
 # DEI-63: Planning status
 
-Phase: Local spike implemented and tested. Live provider window and final acceptance remain pending.
+Phase: Local functional preflight complete with risks. Live provider window and final acceptance remain pending.
 Target: `cdke-models-api-service`.
 Base: `main` at `8733e7807f1c0323cc587928604638628329c026`, the merge of gateway PR #2.
 Branch: `feat/DEI-63-cloudflare-internet-spike`.
@@ -26,4 +26,10 @@ The bundle hashes the lexically sorted UTF-8 records `<path> <file SHA-256>\n`. 
 
 Katherine approved this bundle on 2026-11-30 in Codex, replying “aprobado” immediately after the digest was presented. The two files above are frozen. The approved delegation covers branch, implementation, staging/commit, push and PR for CDKE. Live provider actions retain separate scope.
 
-The shared ignore rules and frozen plan were recorded in signed commit `4c510c5b98a2aad41738b83fd1dc7faff07775b4`. See the [local evidence](evidence/local-validation.md) for individual AC results. The Cloudflare endpoint has no live observation in this package. Independent QA and code review and the PR gate remain pending.
+The shared ignore rules and frozen plan were recorded in signed commit `4c510c5b98a2aad41738b83fd1dc7faff07775b4`. See the [local evidence](evidence/local-validation.md) for individual AC results. The Cloudflare endpoint has no live observation in this package. The push and PR gate remain pending live evidence.
+
+## Local review
+
+QA cycle 4 gave **Pass with risks** for local functional preflight on signed commit `7df58871dd034e08255fa55c72fced04a64e8e81`. QA P1 through P4 and REV P1 through P2 were closed after read-only independent verification. CR verified its fixes on the exported diff. Its sandbox did not run the unit tests or compute digests independently. The implementing session recorded those checks. Raw independent reports and invocation records are retained locally.
+
+The candidate passed 14 unit tests and 37 gateway regressions, with 84% branch coverage of the origin, timing probe and receipt normalizer. Bruno 4.4.0 recorded the local deadline at 60.218 s without HTTP response and a simulated 524 at 185.024 s. The local Docker origin answered readiness with zero published ports, and the temporary container and network were removed. Bot Fight Mode was enabled in the Cloudflare baseline. The scoped approval for the live window remains pending.

@@ -64,3 +64,10 @@
 
 - Independent QA confirmed the exported diff, extended Bruno timing and local container startup in cycle 2. The separate CR reviewed the extended timing and opened REV P2 for missing duration acceptance.
 - Reproduced REV P2 with two failing assertions and fixed both timed Bruno receipts. The parallel Python edge fallback also requires a measured response beyond the 60 s cutoff and within its own deadline.
+
+## 2026-11-30T18:44:14+00:00 | Local acceptance evidence and review closure
+
+- On `7df58871dd034e08255fa55c72fced04a64e8e81`, ran `python -B probe/bruno_smoke.py --bru-js <tmp>/bru.js --timing` with Bruno 4.4.0, exit 0. Recorded the response-free deadline at 60.218 s and a simulated 524 at 185.024 s. The receipt normalizer SHA-256 is `3d91d7acb7a8d0283b60811a30a07ebb6b5b018507227ab6c01ee733b4a17077`.
+- Closed QA P1 through P4 and REV P1 through P2. Both final reviewers examined the same head in separate read-only Codex CLI 0.171.0 sessions with no Apps or approvals. The no-write invocation and unchanged Git state checks passed, including ignored paths. No exact model identity was emitted.
+- QA cycle 4 UTC interval 18:39:44 to 18:42:54, original output SHA-256 `46b52c4ebff72e5ed1653e022f125c35d91bc3391724a8e92fef5e597f53fc23`. CR cycle 3 retry UTC interval 18:37:46 to 18:40:00, original output SHA-256 `a68a361695c87db221aa7b63114e9ae768bdb1907b8f224868eba76aac8d1f99`. Host limitations are preserved in the local reports.
+- Revalidated the frozen plan in a disposable validation checkout of the signed head. The direct invocation still expects the source-layout engineering catalog. Live provider acceptance, push and PR remain pending.
