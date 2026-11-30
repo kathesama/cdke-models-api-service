@@ -1,0 +1,130 @@
+x-model-manifest-sha256: &model-manifest-sha256 "448b91c2888a78b4c42f72324ae5880f1827c1e962458d0effb5056a32223fdd"
+
+services:
+  gateway:
+    image: ${CDKE_GATEWAY_IMAGE:?Choose a verified gateway image}
+    pull_policy: never
+    environment:
+      GATEWAY_TOKEN_FILE: /run/secrets/gateway_token
+      MODEL_ID: ${CDKE_MODEL_ID:?Choose the exact model ID}
+      MODEL_ALIAS: ${CDKE_MODEL_ALIAS:?Choose the pinned alias for that model}
+      MODEL_MANIFEST_SHA256: *model-manifest-sha256
+      RUNTIME_URL: http://runtime:8000
+      RUNTIME_VERSION: vllm-0.32.0
+      INFERENCE_MAX_RUNNING: ${CDKE_MAX_RUNNING:?Load the measured capacity file}
+      INFERENCE_MAX_WAITING: ${CDKE_MAX_WAITING:?Load the measured capacity file}
+      INFERENCE_MAX_PER_CONSUMER: ${CDKE_MAX_PER_CONSUMER:?Load the measured capacity file}
+      INFERENCE_WAIT_TIMEOUT_S: ${CDKE_QUEUE_WAIT_S:?Load the measured capacity file}
+      INFERENCE_UPSTREAM_TIMEOUT_S: ${CDKE_UPSTREAM_TIMEOUT_S:?Load the measured capacity file}
+      INFERENCE_DEADLINE_S: ${CDKE_GATEWAY_DEADLINE_S:?Load the measured capacity file}
+      INFERENCE_CONTEXT_LIMIT: "4096"
+    networks:
+      - runtime_private
+    secrets:
+      - gateway_token
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=64m
+    cap_drop:
+      - ALL
+    security_opt:
+      - "no-new-privileges:true"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8080/healthz?ready=true', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      start_period: 300s
+      retries: 12
+
+  runtime:
+    image: cdke-vllm:0.32.0-torchao0.18.0
+    pull_policy: never
+    entrypoint: ["python3", "/opt/cdke/serve_locked.py"]
+    command:
+      - /model
+      - --served-model-name
+      - ${CDKE_MODEL_ALIAS:?Choose the pinned alias for that model}
+      - --max-model-len
+      - "4096"
+      - --max-num-seqs
+      - "2"
+      - --gpu-memory-utilization
+      - "0.8"
+      - --dtype
+      - bfloat16
+      - --enforce-eager
+      - --safetensors-load-strategy
+      - prefetch
+      - --no-enable-prefix-caching
+    environment:
+      MODEL_ID: ${CDKE_MODEL_ID:?Choose the exact model ID}
+      MODEL_MANIFEST_SHA256: *model-manifest-sha256
+      CUDA_DEVICE_ORDER: PCI_BUS_ID
+      CUDA_VISIBLE_DEVICES: ${CDKE_CUDA_ORDINAL:?Set the verified CUDA ordinal}
+      NVIDIA_VISIBLE_DEVICES: ${CDKE_GPU_UUID:?Set the RTX 5090 device UUID}
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      HOME: /var/cache/cdke
+      TMPDIR: /var/cache/cdke
+      VLLM_CACHE_ROOT: /var/cache/cdke/vllm
+      TRITON_CACHE_DIR: /var/cache/cdke/triton
+      XDG_CACHE_HOME: /var/cache/cdke/cache
+      VLLM_DISABLE_COMPILE_CACHE: "1"
+    networks:
+      - runtime_private
+    volumes:
+      - type: bind
+        source: ${CDKE_MODEL_FOLDER:?Set the verified external model folder}
+        target: /model
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ../runtime/serve_locked.py
+        target: /opt/cdke/serve_locked.py
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ../../models/manifest.yaml
+        target: /opt/cdke/manifest.yaml
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ../../scripts/fetch_models.py
+        target: /opt/cdke/fetch_models.py
+        read_only: true
+        bind:
+          create_host_path: false
+    shm_size: 2gb
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,noexec,size=128m
+      - /var/cache/cdke:rw,nosuid,nodev,exec,size=2g
+    cap_drop:
+      - ALL
+    security_opt:
+      - "no-new-privileges:true"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["${CDKE_GPU_UUID:?Set the RTX 5090 device UUID}"]
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "python3", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      start_period: 300s
+      retries: 12
+
+networks:
+  runtime_private:
+    internal: true
+
+secrets:
+  gateway_token:
+    file: ${CDKE_GATEWAY_SECRET_FILE:?Set the external gateway secret file}

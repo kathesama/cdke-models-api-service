@@ -1,0 +1,13 @@
+{
+  "utc": "2026-11-30T00:49:58.308907+00:00",
+  "pytest": "27 passed in 0.64s",
+  "pytest_exit": 0,
+  "stub_exit": 0,
+  "gateway_image": "sha256:ea818c937bdc3f89b31ce8fb3febab7d77e5a5f20427546a69c9c0142cd584dd",
+  "rebuilt_runtime_image": "sha256:7595d8ca67c1df338801d0887fd954e7edaadc51bfef8c2b5f5a1d33a7b6d3bf",
+  "locally_pinned_runtime_image": "sha256:4823596c11e8077ec69bd5ecf6520909610a76d7002a2aca7dc63efa5f6b6dc3",
+  "runtime_lock_sha256": "9c32634846da854647b4428dbec5af28705fa322c90c472840917c3f2522ca7a",
+  "runtime_build_exit": 0,
+  "stub_network": "private with no published ports",
+  "hosted_ci": "not run by this local gate"
+}

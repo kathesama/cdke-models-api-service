@@ -2,7 +2,7 @@
 
 ## Project context
 
-This repository is the reusable on-premise inference API for CDKE. Its current README names CPU embeddings, reranking, and GPU LLM generation through vLLM and gRPC. Inspect the actual code and task before choosing a stack, architecture, or checks; the repository is currently only a README.
+This repository owns the on-premise CDKE generation gateway and its vLLM runtime. The consumer contract uses OpenAI-compatible HTTP/JSON chat completions without streaming. The application, retrieval, E5, database, and evaluation live in infra-cloud-unlu-aguirre. Follow the boundary recorded in docs/adr/hybrid-generation-boundary.md.
 
 ## Alexandria installation
 

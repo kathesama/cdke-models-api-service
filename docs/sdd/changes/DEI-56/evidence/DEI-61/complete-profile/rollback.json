@@ -1,0 +1,38 @@
+{
+  "utc": "2026-11-30T02:03:21.942035+00:00",
+  "baseline_image": "sha256:ea65c58ab49c525b3b672d5b07cda3ec1ee309e9646908edce2e9e4a40d193d5",
+  "observer": "Codex",
+  "package_source_sha256": "1d4c9bc86954cb1b0796f78bbbb640e2afda83051d5372444efbe89c76527d09",
+  "tool_versions": {
+    "docker": "29.9.3",
+    "compose": "5.7.1"
+  },
+  "command": [
+    "python",
+    "-B",
+    "scripts/local-checks/verify_local_package.py",
+    "--model-root",
+    "<approved-external-model-store>",
+    "--receipt-dir",
+    "docs/sdd/changes/DEI-56/evidence/DEI-60/complete-profile",
+    "--rollback-dir",
+    "docs/sdd/changes/DEI-56/evidence/DEI-61/complete-profile",
+    "--baseline-image",
+    "sha256:ea65c58ab49c525b3b672d5b07cda3ec1ee309e9646908edce2e9e4a40d193d5"
+  ],
+  "candidate_image": "sha256:f5924855697f2232231c9cbe62db00d8c4762c1594b7d9847ccdc12529c8bffd",
+  "before_and_after_http": [
+    200,
+    200
+  ],
+  "candidate_functional_change": "Enforce the complete shared model manifest digest at startup",
+  "candidate_http": 200,
+  "candidate_exit_with_mismatched_manifest": 1,
+  "candidate_artifact_sha256": "dc50d2f2f51edae89d35a7d7bf1bd8038dae50652584de089abd363ec561e8a6",
+  "restored_image": "sha256:ea65c58ab49c525b3b672d5b07cda3ec1ee309e9646908edce2e9e4a40d193d5",
+  "runtime_container_unchanged": true,
+  "redeployed_candidate_image": "sha256:f5924855697f2232231c9cbe62db00d8c4762c1594b7d9847ccdc12529c8bffd",
+  "redeployed_candidate_http": 200,
+  "unchanged_legacy_database": true,
+  "candidate_secret_hygiene_verified": true
+}

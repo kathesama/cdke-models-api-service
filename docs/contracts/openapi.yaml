@@ -1,0 +1,425 @@
+openapi: 3.1.0
+info:
+  title: CDKE local generation gateway
+  version: 1.0.0
+paths:
+  /healthz:
+    get:
+      summary: Healthz
+      operationId: healthz_healthz_get
+      parameters:
+      - name: ready
+        in: query
+        required: false
+        schema:
+          type: boolean
+          default: false
+          title: Ready
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthReport'
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GatewayError'
+          description: Unprocessable Entity
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GatewayError'
+          description: Service Unavailable
+  /v1/models:
+    get:
+      summary: Models
+      operationId: models_v1_models_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ModelList'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GatewayError'
+      security:
+      - HTTPBearer: []
+  /metrics:
+    get:
+      summary: Metrics
+      operationId: metrics_metrics_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            text/plain:
+              schema:
+                type: string
+  /v1/chat/completions:
+    post:
+      summary: Chat
+      operationId: chat_v1_chat_completions_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatCompletion'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GatewayError'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GatewayError'
+        '413':
+          description: Request Entity Too Large
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GatewayError'
+        '415':
+          description: Unsupported Media Type
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GatewayError'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GatewayError'
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GatewayError'
+        '502':
+          description: Bad Gateway
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GatewayError'
+        '503':
+          description: Service Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GatewayError'
+        '504':
+          description: Gateway Timeout
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GatewayError'
+      security:
+      - HTTPBearer: []
+components:
+  schemas:
+    ActiveModel:
+      properties:
+        id:
+          type: string
+          title: Id
+        object:
+          type: string
+          const: model
+          title: Object
+          default: model
+        owned_by:
+          type: string
+          const: local
+          title: Owned By
+          default: local
+        cdke:
+          $ref: '#/components/schemas/ArtifactIdentity'
+      type: object
+      required:
+      - id
+      - cdke
+      title: ActiveModel
+    ArtifactIdentity:
+      properties:
+        model_id:
+          type: string
+          title: Model Id
+        model_revision:
+          type: string
+          title: Model Revision
+        weight_sha256:
+          type: string
+          title: Weight Sha256
+        artifact_sha256:
+          type: string
+          title: Artifact Sha256
+        runtime:
+          type: string
+          title: Runtime
+      type: object
+      required:
+      - model_id
+      - model_revision
+      - weight_sha256
+      - artifact_sha256
+      - runtime
+      title: ArtifactIdentity
+    AssistantMessage:
+      properties:
+        role:
+          type: string
+          const: assistant
+          title: Role
+        content:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Content
+      type: object
+      required:
+      - role
+      - content
+      title: AssistantMessage
+    ChatCompletion:
+      properties:
+        id:
+          type: string
+          title: Id
+        object:
+          type: string
+          const: chat.completion
+          title: Object
+        created:
+          type: integer
+          minimum: 0.0
+          title: Created
+        model:
+          type: string
+          title: Model
+        choices:
+          items:
+            $ref: '#/components/schemas/CompletionChoice'
+          type: array
+          minItems: 1
+          title: Choices
+        usage:
+          $ref: '#/components/schemas/TokenUsage'
+        cdke:
+          $ref: '#/components/schemas/GenerationIdentity'
+      type: object
+      required:
+      - id
+      - object
+      - created
+      - model
+      - choices
+      - usage
+      - cdke
+      title: ChatCompletion
+    ChatMessage:
+      properties:
+        role:
+          type: string
+          enum:
+          - system
+          - user
+          - assistant
+          title: Role
+        content:
+          type: string
+          minLength: 1
+          title: Content
+      additionalProperties: false
+      type: object
+      required:
+      - role
+      - content
+      title: ChatMessage
+    ChatRequest:
+      properties:
+        model:
+          type: string
+          minLength: 1
+          title: Model
+        messages:
+          items:
+            $ref: '#/components/schemas/ChatMessage'
+          type: array
+          minItems: 1
+          title: Messages
+        max_tokens:
+          type: integer
+          minimum: 1.0
+          title: Max Tokens
+          default: 192
+        temperature:
+          anyOf:
+          - type: number
+            maximum: 2.0
+            minimum: 0.0
+          - type: 'null'
+          title: Temperature
+        stream:
+          type: boolean
+          title: Stream
+          default: false
+      additionalProperties: false
+      type: object
+      required:
+      - model
+      - messages
+      title: ChatRequest
+    CompletionChoice:
+      properties:
+        index:
+          type: integer
+          minimum: 0.0
+          title: Index
+        message:
+          $ref: '#/components/schemas/AssistantMessage'
+        finish_reason:
+          type: string
+          minLength: 1
+          title: Finish Reason
+      type: object
+      required:
+      - index
+      - message
+      - finish_reason
+      title: CompletionChoice
+    GatewayError:
+      properties:
+        error:
+          $ref: '#/components/schemas/GatewayErrorDetail'
+      type: object
+      required:
+      - error
+      title: GatewayError
+    GatewayErrorDetail:
+      properties:
+        code:
+          type: string
+          title: Code
+        type:
+          type: string
+          const: gateway_error
+          title: Type
+          default: gateway_error
+      type: object
+      required:
+      - code
+      title: GatewayErrorDetail
+    GenerationIdentity:
+      properties:
+        model_id:
+          type: string
+          title: Model Id
+        model_revision:
+          type: string
+          title: Model Revision
+        weight_sha256:
+          type: string
+          title: Weight Sha256
+        artifact_sha256:
+          type: string
+          title: Artifact Sha256
+        runtime:
+          type: string
+          title: Runtime
+        request_id:
+          type: string
+          title: Request Id
+      type: object
+      required:
+      - model_id
+      - model_revision
+      - weight_sha256
+      - artifact_sha256
+      - runtime
+      - request_id
+      title: GenerationIdentity
+    HealthReport:
+      properties:
+        status:
+          type: string
+          const: ok
+          title: Status
+        model:
+          type: string
+          title: Model
+        runtime_ready:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: Runtime Ready
+      type: object
+      required:
+      - status
+      - model
+      title: HealthReport
+    ModelList:
+      properties:
+        object:
+          type: string
+          const: list
+          title: Object
+          default: list
+        data:
+          items:
+            $ref: '#/components/schemas/ActiveModel'
+          type: array
+          title: Data
+      type: object
+      required:
+      - data
+      title: ModelList
+    TokenUsage:
+      properties:
+        prompt_tokens:
+          type: integer
+          minimum: 0.0
+          title: Prompt Tokens
+        completion_tokens:
+          type: integer
+          minimum: 0.0
+          title: Completion Tokens
+        total_tokens:
+          type: integer
+          minimum: 0.0
+          title: Total Tokens
+      type: object
+      required:
+      - prompt_tokens
+      - completion_tokens
+      - total_tokens
+      title: TokenUsage
+  securitySchemes:
+    HTTPBearer:
+      type: http
+      scheme: bearer

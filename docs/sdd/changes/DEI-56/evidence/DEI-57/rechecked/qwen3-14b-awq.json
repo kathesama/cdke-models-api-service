@@ -1,0 +1,126 @@
+{
+  "observer": "Codex",
+  "started_utc": "2026-11-30T01:40:13.204179+00:00",
+  "ended_utc": "2026-11-30T01:47:16.939353+00:00",
+  "exit": 0,
+  "command": [
+    "python",
+    "-B",
+    "scripts/local-checks/recheck_gpu_evidence.py",
+    "--model-root",
+    "<external-model-store>",
+    "--corpus-root",
+    "<development-corpus-store>"
+  ],
+  "base_revision": "9619752966f6389511ea3dc0616869a229aa6abd",
+  "source_files_sha256_at_start_and_end": {
+    "models/manifest.yaml": "448b91c2888a78b4c42f72324ae5880f1827c1e962458d0effb5056a32223fdd",
+    "ops/runtime-lock.yaml": "de21f5500d9cf9287523771a2361722d67fa2e96b52ff0d2189c3c7ae4c8c568",
+    "benchmarks/workload-json-v1.json": "6c6a74996d942cb3294eb6253614dde091d5abe41db499803f69e5e490fafcf3",
+    "scripts/fetch_models.py": "71f8f2ce67ed4ea5ee8e3857038bc8192f60de9771e0f14a832463e6b756c0ed",
+    "scripts/benchmark_vllm.py": "3088b0796a00910520a5aacf8d2e02b49d78af964d2444328b03b2c3cc720280",
+    "scripts/local-checks/measure_local_gateway.py": "8dfe250ed5256bcb5a45d49aa477020d6d9a52ee3d7481e3e8e4e17425b07912",
+    "scripts/local-checks/calibrate_gateway.py": "97da2f9ea3d5e8d3d4d44cd6c7ccbdae95b9c95ba0df116c6da2e920b0ec7858",
+    "scripts/local-checks/probe_gateway_context.py": "2eaf895728491812d48663f91b8b33662e3b1f1a119bc0d989aa032b6fdf6c24",
+    "scripts/local-checks/recheck_gpu_evidence.py": "f11b1c594826e19daa513aa7e03e7e7d3f112013269772f99dd5db7844322bb1",
+    "src/cdke/inference/api.py": "c15e5f84114b07fa4bc408eb6696ee0f4df5e136dcccb537d96320a2f5962ce5",
+    "src/cdke/inference/runtime.py": "d53ca57fc0dcd735605f0f66eb47ac9be7d70bad01a04ea0908f62a497f77668",
+    "src/cdke/inference/queue.py": "4bd62caf50e1156226efc75d273e8aeaad65cc10b4040cdb3279d6c2f372ba2c"
+  },
+  "identity": {
+    "utc": "2026-11-30T01:43:22.604603+00:00",
+    "model": "qwen3-14b-awq",
+    "revision": "31c69efc29464b6bb0aee1398b5a7b50a99340c3",
+    "runtime_image": "sha256:4823596c11e8077ec69bd5ecf6520909610a76d7002a2aca7dc63efa5f6b6dc3",
+    "runtime": [
+      "NVIDIA GeForce RTX 5090",
+      1,
+      "0.32.0",
+      "2.13.0+cu130",
+      "13.0",
+      "6.6.87.2-microsoft-standard-WSL2"
+    ],
+    "host_driver": "617.14",
+    "docker_server": "29.9.3",
+    "effective_kernels": [
+      [
+        "MarlinLinearKernel",
+        "AutoAWQMarlinLinearMethod"
+      ],
+      [
+        "MarlinLinearKernel",
+        "mixed"
+      ]
+    ],
+    "runtime_args": [
+      "--served-model-name",
+      "qwen3-14b-awq",
+      "--max-model-len",
+      "4096",
+      "--max-num-seqs",
+      "2",
+      "--gpu-memory-utilization",
+      "0.8",
+      "--dtype",
+      "bfloat16",
+      "--enforce-eager",
+      "--safetensors-load-strategy",
+      "prefetch",
+      "--no-enable-prefix-caching"
+    ]
+  },
+  "verified_pinned_files": 12,
+  "python": "3.12.10",
+  "result": {
+    "output_reserve": 192,
+    "starting_context": 4096,
+    "citation_in_prompt": true,
+    "prompt_sha256": "ed583da349650a341aa742d119ab3118f4a019bf028b18987b2c6efeaca9db1b",
+    "versions": {
+      "v0": {
+        "index_sha256": "462a1b9ceddaf16b4b39feef7aad97b77db99bb6fa8fdf4846feff9bd68d79a7",
+        "input_tokens": {
+          "D01": 299,
+          "D02": 313,
+          "D03": 355,
+          "D04": 391,
+          "D05": 290,
+          "D06": 400,
+          "D07": 312,
+          "D08": 325,
+          "D09": 281,
+          "D10": 323,
+          "D11": 512,
+          "D12": 330,
+          "D13": 342,
+          "D14": 296,
+          "D15": 280,
+          "D16": 413
+        },
+        "max_input_tokens": 512
+      },
+      "v1": {
+        "index_sha256": "254e47a1138cf49dcf1ced202a45856f329c5b318aa8df6ed83bae52469b584e",
+        "input_tokens": {
+          "D01": 299,
+          "D02": 317,
+          "D03": 355,
+          "D04": 391,
+          "D05": 297,
+          "D06": 400,
+          "D07": 312,
+          "D08": 326,
+          "D09": 286,
+          "D10": 323,
+          "D11": 512,
+          "D12": 330,
+          "D13": 342,
+          "D14": 296,
+          "D15": 287,
+          "D16": 413
+        },
+        "max_input_tokens": 512
+      }
+    }
+  }
+}

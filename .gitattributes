@@ -1,0 +1,14 @@
+# Keep release fingerprints stable in Windows and Linux checkouts.
+/.dockerignore text eol=lf
+/requirements.txt text eol=lf
+/benchmarks/*.json text eol=lf
+/docs/contracts/openapi.yaml text eol=lf
+/docs/sdd/changes/DEI-56/** text=auto eol=lf
+/docs/sdd/changes/DEI-5[7-9]/SPEC.md text eol=lf
+/docs/sdd/changes/DEI-6[0-2]/SPEC.md text eol=lf
+/models/** text=auto eol=lf
+/ops/** text=auto eol=lf
+/scripts/** text=auto eol=lf
+/src/cdke/__init__.py text eol=lf
+/src/cdke/inference/** text=auto eol=lf
+/tests/** text=auto eol=lf

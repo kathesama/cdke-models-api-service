@@ -1,0 +1,32 @@
+{
+  "utc": "2026-11-30T00:49:02.196617+00:00",
+  "gateway_image": "sha256:ea818c937bdc3f89b31ce8fb3febab7d77e5a5f20427546a69c9c0142cd584dd",
+  "runtime_image": "sha256:4823596c11e8077ec69bd5ecf6520909610a76d7002a2aca7dc63efa5f6b6dc3",
+  "model": "qwen3-14b-awq",
+  "topology": {
+    "services": [
+      "gateway",
+      "runtime"
+    ],
+    "runtime_gpu": [
+      "NVIDIA GeForce RTX 5090",
+      1
+    ],
+    "read_only_weights": true,
+    "external_secret_read_only": true,
+    "runtime_network_internal": true,
+    "runtime_published_ports": 0,
+    "gateway_bind": "127.0.0.1",
+    "gateway_user": 10001,
+    "rootfs_read_only": true,
+    "capabilities_dropped": true,
+    "hf_credentials_in_env": false
+  },
+  "default_published_ports": 0,
+  "after_gateway_restart_http": 200,
+  "rotation": {
+    "previous_bearer": 401,
+    "new_bearer": 200
+  },
+  "database_observed_unchanged": true
+}

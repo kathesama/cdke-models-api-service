@@ -1,0 +1,7 @@
+FROM vllm/vllm-openai@sha256:befccf0e7e4089aa23926bb6f887a85c0d46c2a99e6de5c5ffdf5cb7957c5b34
+
+COPY torchao-requirements.txt /tmp/torchao-requirements.txt
+RUN /usr/bin/python3 -m pip install --no-cache-dir --no-deps --require-hashes \
+      -r /tmp/torchao-requirements.txt \
+    && /usr/bin/python3 -c 'import torchao; print(torchao.__version__)' \
+    && rm /tmp/torchao-requirements.txt

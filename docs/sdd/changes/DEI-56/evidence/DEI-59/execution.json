@@ -1,0 +1,40 @@
+{
+  "observer": "Codex",
+  "recorded_utc": "2026-11-30T01:19:34.589914+00:00",
+  "artifact_provenance": "DEI-59 physical calibration before DEI-61 rejected incomplete upstream completions. Gateway digest reconstructed by reversing that one integrity check. The deployed gateway and its integrity checks were verified separately in DEI-61.",
+  "command": [
+    "python",
+    "-B",
+    "scripts/local-checks/calibrate_gateway.py",
+    "--model-root",
+    "<external-model-store>",
+    "--corpus-root",
+    "<development-corpus-store>",
+    "--receipt-dir",
+    "docs/sdd/changes/DEI-56/evidence/DEI-59"
+  ],
+  "exit": 0,
+  "observed_tool_chunk": "f268c9",
+  "input_files_sha256": {
+    "models/manifest.yaml": "03e083991e72c829e415098b33c181d190a510f0036330790ca68230e5c76e3d",
+    "ops/runtime-lock.yaml": "9c32634846da854647b4428dbec5af28705fa322c90c472840917c3f2522ca7a",
+    "benchmarks/workload-json-v1.json": "6c6a74996d942cb3294eb6253614dde091d5abe41db499803f69e5e490fafcf3",
+    "scripts/benchmark_vllm.py": "3088b0796a00910520a5aacf8d2e02b49d78af964d2444328b03b2c3cc720280",
+    "scripts/local-checks/measure_local_gateway.py": "8dfe250ed5256bcb5a45d49aa477020d6d9a52ee3d7481e3e8e4e17425b07912",
+    "src/cdke/inference/api.py": "a5d8acdc72f5614ad75d7f75b013160ca48496fe3083447f2a0b94975abbb80e",
+    "src/cdke/inference/runtime.py": "d53ca57fc0dcd735605f0f66eb47ac9be7d70bad01a04ea0908f62a497f77668",
+    "src/cdke/inference/queue.py": "4bd62caf50e1156226efc75d273e8aeaad65cc10b4040cdb3279d6c2f372ba2c",
+    "scripts/local-checks/calibrate_gateway.py": "cafdafa33de1b1c09c4359ce882dab8ac7d69b2b9a2c9842f06e66b7dda350db",
+    "scripts/local-checks/probe_gateway_context.py": "f9a6c98ac6bee9d9c14979aee9aeb66dac038401d306049377333cbbd7b187b5"
+  },
+  "result_files": {
+    "gemma-3-12b-gptq-4b-128g.json": {
+      "sha256": "fee9445b13d115d2084b5b5fbcdc03b4c8a9dc6c66f73eabc05d3d09a889bad1",
+      "model_runtime_seen_utc": "2026-11-30T00:36:06.121494+00:00"
+    },
+    "qwen3-14b-awq.json": {
+      "sha256": "cd6f41ad609394b2dc54abb634b3872ee0d6a6017b0b4a5db473595212be4838",
+      "model_runtime_seen_utc": "2026-11-30T00:31:29.277393+00:00"
+    }
+  }
+}

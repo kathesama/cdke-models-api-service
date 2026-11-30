@@ -1,0 +1,68 @@
+{
+  "timestamp_utc": "2026-11-29T22:43:24+00:00",
+  "model": {
+    "model_id": "ISTA-DASLab/gemma-3-12b-it-GPTQ-4b-128g",
+    "model_revision": "67efa0d967f006e11a06c1d6699bf74a8403a9ac",
+    "weight_sha256": "625588781ce709aa10721fca85524c3dd46d265ee168db4c272c3186412c89da",
+    "artifact_sha256": "4bc03d9d53ac908039c262eb3083893f96a19f0ef7bf75800f8af5e2b047985c",
+    "runtime": "vllm-0.32.0"
+  },
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "runtime_image": "sha256:4823596c11e8077ec69bd5ecf6520909610a76d7002a2aca7dc63efa5f6b6dc3",
+  "execution_mode": "eager (contract fixture)",
+  "smoke_http": 200,
+  "smoke_elapsed_ms": 4531,
+  "smoke_usage": {
+    "prompt_tokens": 14,
+    "total_tokens": 17,
+    "completion_tokens": 3,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": null
+  },
+  "context_limit": 4096,
+  "output_reserve": 192,
+  "development": {
+    "v0": {
+      "index_sha256": "462a1b9ceddaf16b4b39feef7aad97b77db99bb6fa8fdf4846feff9bd68d79a7",
+      "input_tokens": {
+        "D01": 163,
+        "D02": 166,
+        "D03": 201,
+        "D04": 234,
+        "D05": 156,
+        "D06": 243,
+        "D07": 175,
+        "D08": 181,
+        "D09": 147,
+        "D10": 176,
+        "D11": 330,
+        "D12": 184,
+        "D13": 191,
+        "D14": 164,
+        "D15": 149,
+        "D16": 257
+      }
+    },
+    "v1": {
+      "index_sha256": "254e47a1138cf49dcf1ced202a45856f329c5b318aa8df6ed83bae52469b584e",
+      "input_tokens": {
+        "D01": 163,
+        "D02": 172,
+        "D03": 201,
+        "D04": 234,
+        "D05": 162,
+        "D06": 243,
+        "D07": 175,
+        "D08": 179,
+        "D09": 153,
+        "D10": 176,
+        "D11": 330,
+        "D12": 184,
+        "D13": 191,
+        "D14": 164,
+        "D15": 155,
+        "D16": 257
+      }
+    }
+  }
+}

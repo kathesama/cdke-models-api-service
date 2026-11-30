@@ -1,0 +1,44 @@
+{
+  "observer": "Codex",
+  "utc": "2026-11-30T01:03:42.597628+00:00",
+  "command": [
+    "python",
+    "-B",
+    "-m",
+    "pytest",
+    "-p",
+    "no:asyncio",
+    "-p",
+    "no:cacheprovider",
+    "-q",
+    "--tb=line",
+    "tests/integration/test_gateway_admission.py"
+  ],
+  "baseline": "DEI-57 index source placed into discarded isolated temp tree",
+  "red": {
+    "exit": 1,
+    "summary": "4 failed in 1.19s",
+    "source_files": {
+      "src/cdke/inference/__init__.py": "bc3ce7a0243838ab13a3c91d8a95e15b96154fd3dadb1e23939bde8fb3e22c7d",
+      "src/cdke/inference/api.py": "ed32c1895e5a51ffecb7ba9f73664a40ed21b611d58022fc5365dbb2ef7e71b4",
+      "src/cdke/inference/runtime.py": "9e9a538b880d68f50a028ffe71b2f2d71776e0c121845ee6d0363a969eef8215",
+      "src/cdke/inference/queue.py": "9a875fcccd9e0882866898ee397524751cd31db1320e7d022f5f6f8bc9b94aa3",
+      "src/cdke/inference/server.py": "8c2cfaa65bc56ce8a44db0e7db8bfe289d237c9e7c7a26e2577979a6e79b6d01",
+      "src/cdke/__init__.py": "da8578f9f54c82b13b6e6e3a02f0949aef2611486ff78fa624206d8cee22803a",
+      "tests/integration/test_gateway_admission.py": "2c747384180e1756a897dc5fa8b38f8ed2648cbd7210f519b07f90a3af9da9f4"
+    }
+  },
+  "green": {
+    "exit": 0,
+    "summary": "4 passed in 0.49s",
+    "source_files": {
+      "src/cdke/inference/__init__.py": "bc3ce7a0243838ab13a3c91d8a95e15b96154fd3dadb1e23939bde8fb3e22c7d",
+      "src/cdke/inference/api.py": "c15e5f84114b07fa4bc408eb6696ee0f4df5e136dcccb537d96320a2f5962ce5",
+      "src/cdke/inference/runtime.py": "d53ca57fc0dcd735605f0f66eb47ac9be7d70bad01a04ea0908f62a497f77668",
+      "src/cdke/inference/queue.py": "4bd62caf50e1156226efc75d273e8aeaad65cc10b4040cdb3279d6c2f372ba2c",
+      "src/cdke/inference/server.py": "7bea073c60a6fa0dca675db10014c7b2bfb8489c6bfc3f2fafd5a401e7ad8122",
+      "src/cdke/__init__.py": "da8578f9f54c82b13b6e6e3a02f0949aef2611486ff78fa624206d8cee22803a",
+      "tests/integration/test_gateway_admission.py": "2c747384180e1756a897dc5fa8b38f8ed2648cbd7210f519b07f90a3af9da9f4"
+    }
+  }
+}
