@@ -105,3 +105,15 @@
 - Correlated the four HTTP 403 responses at 20:05 UTC with Security Events and the Under Attack Mode rule. Restored the provider inventory and verified NXDOMAIN and zero spike Docker containers and networks.
 - Reproduced the reporter false positive with the new test, exit 1, and verified the unchanged test after the fix, exit 0. The origin and probe suites and two pinned Bruno smoke checks passed.
 - Preserved the approved bundle. Recorded [the live gate evidence](evidence/live-cloudflare.md). Authorized application responses, the live failure cases and the PR gate remain pending.
+
+## 2026-11-30T20:31:00+00:00 | Authorized Cloudflare transport and timing run
+
+- Katherine authorized a temporary Configuration Rule scoped to the exact spike hostname. Created it after verifying Access and DNS, ran with Bot Fight Mode active and removed it during teardown.
+- Ran the four authorized requests, edge and origin denials, client deadline, real and simulated 524, and connector cutoff and recovery. Measured 60.157 s client deadline and 125.358 s edge timeout.
+- Confirmed an immediate 401 on replacement credentials after policy read-back. Removed all resources from the run and verified the baseline. Started a scoped recheck with a bounded data-plane readiness wait.
+
+## 2026-11-30T20:34:44+00:00 | Verified rotation and final teardown
+
+- Confirmed both replacement Access identities after 11.875 s of live readiness polling. Verified old inference and monitoring credentials received 401 at Access, and the retired bearer received typed 401 at the stub. All four final authenticated calls passed.
+- Confirmed Cloudflare inventories matched baseline, the temporary Configuration Rule was absent, Bot Fight Mode was enabled, and the withdrawn route returned HTTP 530.
+- Recorded all seven live AC observations and the DEI-64 handoff. Updated the runbook with the observed propagation gate and the temporary Under Attack rule scope.

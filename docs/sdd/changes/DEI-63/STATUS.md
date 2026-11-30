@@ -1,6 +1,6 @@
 # DEI-63: Planning status
 
-Phase: Live acceptance blocked by Cloudflare Under Attack Mode. The receipt regression is fixed locally.
+Phase: Live acceptance and provider teardown verified. Independent QA and code review pending.
 Target: `cdke-models-api-service`.
 Base: `main` at `8733e7807f1c0323cc587928604638628329c026`, the merge of gateway PR #2.
 Branch: `feat/DEI-63-cloudflare-internet-spike`.
@@ -26,7 +26,7 @@ The bundle hashes the lexically sorted UTF-8 records `<path> <file SHA-256>\n`. 
 
 Katherine authorized this layout amendment in Codex, instructing the agent to proceed with the spike and Bruno moves. The two files above are frozen. The approved delegation covers branch, implementation, staging/commit, push and PR for CDKE. Live provider actions retain separate scope.
 
-The shared ignore rules and frozen plan were recorded in signed commit `4c510c5b98a2aad41738b83fd1dc7faff07775b4`. See the [local evidence](evidence/local-validation.md) for individual AC results. The push and PR gate remain pending the live acceptance checks.
+The shared ignore rules and frozen plan were recorded in signed commit `4c510c5b98a2aad41738b83fd1dc7faff07775b4`. See the [local evidence](evidence/local-validation.md) for individual AC results. Push and PR publication are pending the required handoff reviews.
 
 ## Local review
 
@@ -42,4 +42,4 @@ Independent QA rated the relocation **Pass with risks** on `4baad882c6bee037c7dd
 
 ## Live Cloudflare gate
 
-At 20:05 UTC, Bruno received four HTTP 403 challenges from Cloudflare Security level, rule `iuam`. The dedicated provider and Docker resources were withdrawn and independent public DNS returned NXDOMAIN. The [live evidence](evidence/live-cloudflare.md) records the receipt correction and the remaining ACs. A retry with a temporary hostname-scoped Under Attack Mode change requires separate maintainer approval. The local branch remains open for that run.
+At 20:05 UTC, Bruno received four HTTP 403 challenges from Cloudflare Security level, rule `iuam`. The dedicated provider and Docker resources were withdrawn and independent public DNS returned NXDOMAIN. The [live evidence](evidence/live-cloudflare.md) records the receipt correction and the remaining ACs. Katherine approved the temporary exact-host Under Attack rule. The subsequent run passed authorized calls, denials, deadlines, the real 524 and connector cutoff/recovery. Replacement credentials returned 401 on the immediate check after policy read-back. DNS, Access, the tunnel and the temporary rule were withdrawn. The isolated recheck succeeded after 11.875 s of readiness polling. Both retired Access identities were denied at the edge, the retired bearer was denied at the stub, and the replacement identities passed the last four checks. The live evidence covers all seven criteria and the temporary rule is absent. The DEI-64 handoff pins the tested commit and measured timeout margin.

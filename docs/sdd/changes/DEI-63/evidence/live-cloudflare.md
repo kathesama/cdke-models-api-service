@@ -24,17 +24,48 @@ The pinned Bruno reporter can emit a request-level pass alongside a failed contr
 | New reporter regression before and after the implementation | RED exit 1 with `AssertionError: True is not false`, then GREEN exit 0 on the unchanged test. |
 | Origin and probe suites | 5 origin tests and 10 probe tests passed. |
 | Bruno pinned CLI local smoke and negative Ray check | Eight loopback cases passed. The negative case had HTTP 200 with a failed Ray assertion and a failed receipt, as expected. |
-| Gateway regression | 37 tests passed on the tested checkout. |
-| Alexandria and approved bundle | Workspace and changelog reported clear. The approved bundle matched. The installed spec-plan validator looked for the engineering catalog under `content/` and reported `CATALOG_UNAVAILABLE`; the installed catalog is under `.alisd/`. |
+| Gateway regression | 37 tests passed on the tested checkout. The subsequent spike candidate ran 15 origin and probe unit tests with 81% combined branch-enabled coverage across the executable spike modules. |
+| Alexandria and approved bundle | Workspace and changelog reported clear. The approved bundle matched. The installed spec-plan validator looked for the engineering catalog under `content/` and reported `CATALOG_UNAVAILABLE`; the installed catalog is under `.alisd/`. The same validator cleared the exact frozen files in an isolated Git checkout containing that catalog at its expected path. |
+
+## Authorized hostname-scoped run
+
+On 2026-11-30 during the 20:14 to 20:29 UTC run, Katherine approved a temporary Configuration Rule disabling Under Attack Mode for the exact test hostname. Cloudflare displayed the active exact-host match. The rule selected only the Under Attack setting. Bot Fight Mode and all three pre-existing Configuration Rules stayed active. The tested source revision was `6d3a5b3`.
+
+| Runtime check | Observed result |
+|---|---|
+| Public origin and credentials | Local and independent DNS resolved into Cloudflare ranges after the local cache cleared. Access, distinct JWT audiences, closed fallback and zero host port bindings passed read-back. All four authorized Bruno cases returned HTTP 200 and the expected contract, with one received and one handled origin event per case. |
+| Access denial | Missing, invalid and both cross-application Access credentials returned HTTP 401, with zero origin events. |
+| Origin denial | Missing or invalid gateway bearer returned typed HTTP 401. An unrelated method returned HTTP 405. Each produced one origin received and denied event, and zero handler events. The unlisted path returned HTTP 404 and produced zero origin events. |
+| Consumer deadline | The authorized request reached the fixture with a 75 s configured delay. Bruno reported a response-free client timeout at 60.157 s and exited 1 as expected. |
+| Real and simulated 524 | The authorized request reached the 180 s delay fixture. The Cloudflare edge returned HTTP 524 at 125.358 s with a Ray assertion. The observed margin above 60 s was 65.358 s. The simulated classifier passed separately. |
+| Dedicated connector cutoff and recovery | The stopped connector returned edge HTTP 530 in 0.291 s with zero origin events. Restart restored all four authorized HTTP 200 responses and their expected origin counters. |
+| Credential replacement first attempt | Directly after policy read-back, all four new-credential operations received HTTP 401. A read-only follow-up confirmed an edge response without a challenge. Successful replacement, revocation and recovery evidence remained open at that point. |
+| Teardown | Provider lists matched baseline. A public request with the cached DNS answer returned HTTP 530. Docker retained zero spike containers. The temporary rule was removed and the Rules overview showed the original three active Configuration Rules. |
+
+All HTTP responses listed above passed the Ray assertion except the response-free client timeout. The local resolver cache and provider propagation timing are operational inputs to a rerun.
+
+## Credential rotation and final teardown
+
+Between 20:30 and 20:33 UTC, a second exact-host run on `6d3a5b3ff6b7737fbed41a43c4532b818f28fdea` verified credential replacement. After reading back both updated policies, the runner checked the live data plane every five seconds with a 110 s limit. Both new identities returned HTTP 200 and passed the Ray check after 11.875 s of polling. The four Bruno cases returned 200 with the replacement credentials.
+
+| Rotation and cleanup check | Observed result |
+|---|---|
+| Retired inference Access identity | HTTP 401 at Access with zero origin events. |
+| Retired monitoring Access identity | HTTP 401 at Access with zero origin events. |
+| Retired gateway bearer using the new inference identity | Typed HTTP 401 at the origin, one received and one denied event, zero handler events. |
+| Final recovery | All four authorized Bruno cases returned 200 with the replacement credentials. All HTTP cases asserted the Ray header. |
+| Withdrawal | Cloudflare DNS, Access application, token and tunnel inventories matched the baseline. A public request with the cached DNS answer returned HTTP 530. Docker reported the spike project absent. Cloudflare showed three original active Configuration Rules and the temporary rule absent. Bot Fight Mode was read back as enabled. |
+
+The rotation lifecycle lasted 38.953 s, excluding initial provisioning and final cleanup. The scoped provider runner exited 0. The [DEI-64 transport handoff](dei-64-handoff.md) pins the tested collection and measured timeout margin.
 
 ## Acceptance impact
 
 | SPEC AC | Status | Current evidence |
 |---|---|---|
 | DEI-63 AC-01 | Covered | Zone, entitlements, pinned client, scoped operator, DNS and Bot Fight Mode preflight observed. |
-| DEI-63 AC-02 | Partial | Private connector and security configuration verified. Edge challenge prevented a successful authorized public call. |
-| DEI-63 AC-03 | Partial | Four public responses carried a Ray header. All four returned a challenge instead of the expected contract. |
-| DEI-63 AC-04 | Not Covered | Denial matrix pending a viable live client path. |
-| DEI-63 AC-05 | Not Covered | Public deadline, real 524 and connector recovery checks pending. |
-| DEI-63 AC-06 | Partial | Exclusive resource cleanup, negative DNS and Bot Fight Mode read-back verified. Live rotation, revocation and explicit cutoff cases pending. |
-| DEI-63 AC-07 | Partial | Root collection and public-safe evidence available. Exact successful test revision, measured margin and final handoff pending. |
+| DEI-63 AC-02 | Covered | Authorized public HTTPS, tunnel and isolation observed. |
+| DEI-63 AC-03 | Covered | All four authorized Bruno cases passed their real public contract and Ray assertions. |
+| DEI-63 AC-04 | Covered | Access, bearer, method and path denials and both revoked identities verified at their expected layers. |
+| DEI-63 AC-05 | Covered | Response-free deadline, real 524, simulated 524 and connector cutoff and recovery observed. |
+| DEI-63 AC-06 | Covered | Cutoff, recovery, credential replacement, revocation and full scoped teardown observed. |
+| DEI-63 AC-07 | Covered | Pinned collection, public-safe observations and DEI-64 handoff with measured margin recorded. |
