@@ -87,3 +87,8 @@
 
 - QA P5 and REV P3 found that Compose discovery failed after the operator moved into root `bruno/`. Verified the original missing Compose file and missing relative probe from that directory.
 - Corrected every affected Compose, log and timing invocation in the runbook. Verified actual isolated stub events and local simulated 524 classification from the stated working directory. The temporary Docker project returned to baseline.
+
+## 2026-11-30T19:10:41+00:00 | Local relocation review closure
+
+- Closed QA P5 and REV P3 after independent reviewers passed the runbook fix on signed candidate `4baad882c6bee037c7dd27f34311e9cdfb7feea6`. The final Bruno tree was `ed3e414aaa0086bfe6c03c107661a6b0ebfd4b84` and the final spike tree was `7dce035fe0501532ef991da05877b2f17539f770`. Verified that only README instructions changed in those trees since the successful local relocation exercise on `762c33a`. Ran the corrected README commands from root Bruno on the final configuration.
+- QA and CR ran in separate Codex CLI read-only sessions with Apps and approvals disabled. The host comparison confirmed unchanged HEAD, branch and full status including ignored paths and zero prohibited events. QA UTC interval 19:06:52 to 19:09:57 and output SHA-256 `3e933e58bb7f5b298c8f630992f2cdf285fbcc20fdca6216bcfac999aacda563`. CR UTC interval 19:06:52 to 19:08:59 and output SHA-256 `8811af228f92a4bd13b0c8444be8c5bb557ad04bed70159357ca47c1f3c54da4`. Raw reports and host records remain local. The CR report qualified its overall verdict because the complete identity and host comparison were unavailable in the reviewer session; those checks are recorded here.

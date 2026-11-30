@@ -37,3 +37,5 @@ The candidate passed 14 unit tests and 37 gateway regressions, with 84% branch c
 The spike moved to `docs/spikes/dei-63/` and the versioned collection moved to root `bruno/`. Historical runs retain their original commit and paths.
 
 The [layout validation](evidence/layout-validation.md) records the relocated checks. DEI-63 Jira and Bruno Desktop were verified on the new collection location. Six local legacy directories contained only ignored Python caches, with 24 files copied to local backup before removal.
+
+Independent QA rated the relocation **Pass with risks** on `4baad882c6bee037c7dd27f34311e9cdfb7feea6`. CR verified the runbook fix against the exact export. The implementing host verified the read-only session records, candidate identity and unchanged status including ignored paths, and closed QA P5 and REV P3. The raw review reports are retained locally with the reported sandbox limits. Live Cloudflare evidence and the PR gate remain pending.
