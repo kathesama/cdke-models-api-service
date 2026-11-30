@@ -2,6 +2,8 @@
 
 ## Verdict
 
+**Pass for the README follow-up.** Cycle 5 verified the fix to the documented requests and found no new blockers. The user guide matches the retained DEI-63 evidence and gateway contract.
+
 **Pass for local PR handoff.** All seven acceptance criteria are Covered at `ca2f848a094ba97b87064b46d023e383eee2b618`. P1 and P2 are Done, their verified inputs match the current head, and this closing cycle opened no findings. The implementing host's post-run audit, separate code review and any PR-only checks remain downstream gates.
 
 ## Reviewer identity
@@ -37,6 +39,12 @@
 - Fresh offline observations: Scoped `git diff --no-ext-diff --check` exited 0. `git diff --no-ext-diff --exit-code` on the collection and executable paths from live-tested `bb80f9fcf2bb88610ab439ac55ee9ce665c47df7` to the candidate exited 0. The scoped delta from `d2d677e` contained only QA and CHANGELOG transitions. Both benchmark blobs and LF normalization matched expectations, and both representative caches matched the tracked ignore rules. `python -B -m unittest discover -s docs/spikes/dei-63/probe -v` passed all 13 tests, exit 0. `python -B docs/spikes/dei-63/probe/timing.py simulated-524` classified the simulated edge read timeout, exit 0. All three relative handoff links resolved. The Cloudflare, Docker and Bruno runtime observations were reviewed through retained evidence.
 - Invocation record: Codex Desktop tool transcript. The implementing host's post-run branch, HEAD, ignored-path and invocation-record audit was pending when the reviewer returned the report. The repository status check has limited visibility into actions outside the repository.
 - Reviewer verdict: Pass for local PR handoff.
+
+### README follow-up reviewers
+
+- Cycle 4 used the fresh Codex Desktop context `dei63_readme_qa`.
+- Cycle 5 used the fresh Codex Desktop context `dei63_readme_qa2` and reviewed README SHA-256 `28ca2e0e2eece392f44784a675489cf0fe57d1950b97c3ae572c12b466ee92e7` against `a197bc6f89f72fdc164862c1b1077a650dc62e65`.
+- Both contexts received local read-only assignments. The host exposed its general tool inventory. Their reported actions were local reads and checks, with no escalation, provider calls or writes. The post-run branch, HEAD, status and report hashes were unchanged. PowerShell registry restrictions limited the independent review to static checks.
 
 ## AC coverage
 
@@ -123,9 +131,16 @@ N/A. The backend lens applies to the synthetic HTTP and integration boundary. Th
   - Fixed (implementer, `bb80f9f`): The final run read the provider inventory after both deletions and before either retired request. Both old identities were absent, both new identities were present, and both old attempts produced edge 401 with zero origin events. See evidence/live-cloudflare.md.
   - Pass (reviewer, cycle 2): Verified `evidence/live-cloudflare.md:63,70–73` on `d2d677e4b3d30bd14399be5c5d4442c643c2d343`. Both replacements succeeded before the deletions. The provider inventory confirmed both old identities absent and both replacements present before either retired-token request. Each retired-token request then received edge 401 with zero origin events. The candidate collection and receipt code matched the live-tested revision.
   - Done (implementer): Verified Pass of cycle 2 at `d2d677e`.
+- P3 · Related · blocking
+  - New (reviewer, cycle 4): All five PowerShell examples followed redirects by default. A redirect could carry the custom Access credential headers beyond the configured endpoint.
+  - Fixed (implementer, README in this commit): All five requests use `-MaximumRedirection 0`.
+  - Pass (reviewer, cycle 5): Verified the flag on all requests and the HTTPS guard before adding Access headers. The seven local links and the scoped diff check passed.
+  - Done (implementer): Verified Pass of cycle 5.
 
 ## Cycles
 
 - Cycle 1 · 2026-11-30 20:40:52 UTC · `3a9b274b4e7619c692bd62b31498625df89d704c` · Fail for local PR handoff · P passed: none · P failed: none · P opened: P1, P2.
 - Cycle 2 · 2026-11-30 20:59 UTC · `d2d677e4b3d30bd14399be5c5d4442c643c2d343` · Blocked for local PR handoff pending Done transitions and closing cycle · P passed: P1, P2 · P failed: none · P opened: none.
 - Cycle 3 · 2026-11-30 21:04:44 UTC · `ca2f848a094ba97b87064b46d023e383eee2b618` · Pass for local PR handoff · P passed: none · P failed: none · P opened: none.
+- Cycle 4 · 2026-11-30 21:29–21:31 UTC · Initial README draft · Fail for the documentation gate · P opened: P3.
+- Cycle 5 · 2026-11-30 · README diff SHA-256 `233b1ac365cec0140558ee4bf8cc7fa2da2e1aef621cdf394de4abf12b481216` · Pass for the documentation gate · P passed: P3 · P failed: none · P opened: none.

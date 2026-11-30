@@ -142,3 +142,9 @@
 ## 2026-11-30T21:07:54+00:00 | Closing code review cycle
 
 - The independent code reviewer returned Ready for local PR handoff at `ca2f848` with both findings Done and zero new findings. The parent verified the same reviewed worktree identity and preserved the historical report. The review and execution evidence support authorized PR publication. Human merge remains pending.
+
+## 2026-11-30T21:34:04Z | Gateway API usage in the root README
+
+- Added local and Cloudflare-protected PowerShell examples, the per-route credential and header reference, trace fields and typed errors.
+- Checked both PowerShell examples with mocked HTTP using local and remote configuration, with five requests per run and redirects disabled. All seven relative links resolved. The inference and consumer contract suite passed 17 tests. The scoped diff check passed.
+- Independent README QA and code review passed their follow-up cycles after the redirect and probe fixes. The review records identify the exact candidate and methods.

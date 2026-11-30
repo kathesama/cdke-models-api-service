@@ -2,6 +2,8 @@
 
 ## Verdict
 
+**Ready for the README follow-up.** Cycle 5 verified both documentation fixes and found no new findings in the changed README.
+
 **Ready for local PR handoff.** Cycle 3 reviewed `ca2f848a094ba97b87064b46d023e383eee2b618`. P1 and P2 are Done after the verified cycle 2 fixes. The scoped diff from the cycle 2 head contains only the review record. The exact tested collection, receipt normalizer, stub and connector configuration are unchanged from live revision `bb80f9fcf2bb88610ab439ac55ee9ce665c47df7`. The retained Access read-back, JWT verifier and origin isolation evidence covers AC-02. The pinned collection, sanitized evidence and measured timeout margin cover AC-07. All seven criteria are covered at this gate. The coverage table and recommendation below record cycle 1. The current offline run passed 13 probe tests, five stub tests, the simulated 524, the benchmark recheck entry point and the scoped diff check. This verdict covers independent code review. The implementing agent verifies the aggregate handoff gate. Remote CI remains unobserved and human merge is downstream.
 
 ## Reviewer identity
@@ -36,6 +38,12 @@
 - The Codex child-session transcript holds the invocation record. Parent verification of branch, head, status including ignored files, report history and tool invocations was pending at return.
 - The code-review verdict at the local PR-handoff gate was Ready.
 
+### README follow-up reviewers
+
+- Cycle 4 used the fresh Codex Desktop context `dei63_readme_cr`.
+- Cycle 5 used the fresh Codex Desktop context `dei63_readme_cr2` and reviewed README SHA-256 `28ca2e0e2eece392f44784a675489cf0fe57d1950b97c3ae572c12b466ee92e7` against `a197bc6f89f72fdc164862c1b1077a650dc62e65`.
+- Both contexts received local read-only assignments. The host exposed its general tool inventory. Their reported actions were local reads and checks, with no escalation, provider calls or writes. The post-run branch, HEAD, status and report hashes were unchanged. The examples were reviewed statically.
+
 ## Findings
 
 - P1 · Related · blocking
@@ -48,6 +56,16 @@
   - Fixed (implementer, `bb80f9f`): Recorded the ordered Access read-back and DNS publication, both configured audience checks, the pinned release verifier tests and controlled family-aware direct-origin checks. See evidence/live-cloudflare.md.
   - Pass (reviewer, cycle 2): On `d2d677e4b3d30bd14399be5c5d4442c643c2d343`, the Compose and ingress files agree with the retained observations at `evidence/live-cloudflare.md:63–75`. The record places both exact-path Service Auth read-backs before outbound connector registration and DNS publication. It records successful authorized calls through cloudflared 2026.11.2 with Access required and separate audience lists. The recorded release-source verifier checks accepted an expected signed token and rejected wrong or absent audiences and an untrusted signing key with the expected audience. The verifier exited 0 at 20:47:24 UTC. The 20:43:30 UTC isolation check recorded an internal 200, zero host bindings, failed host IPv4 and IPv6-mapped connections, no assigned native IPv6 address and a failed connection from a separate bridge. Git confirmed the Compose, ingress and stub are unchanged from the recorded live revision. The review inspected the retained observations and configuration without executing provider or Docker operations. [Live evidence](evidence/live-cloudflare.md#final-verification-after-the-independent-findings)
   - Done (implementer): Verified Pass of cycle 2 at `d2d677e`.
+- P3 · Related · blocking
+  - New (reviewer, cycle 4): The HTTPS checks validated only the first URL. Default redirect handling could forward credential headers and obscure the edge response.
+  - Fixed (implementer, README in this commit): All five requests disallow redirects, matching the versioned Bruno collection.
+  - Pass (reviewer, cycle 5): Verified all five requests set `-MaximumRedirection 0`, matching `bruno/collection.bru:10`.
+  - Done (implementer): Verified Pass of cycle 5.
+- P4 · Related · probe reliability
+  - New (reviewer, cycle 4): The 64-token example could exhaust the Qwen budget before an answer and produce a typed incomplete response.
+  - Fixed (implementer, README in this commit): The example uses the verified local prompt, 128 output tokens and temperature zero.
+  - Pass (reviewer, cycle 5): The body agrees with `docs/operations/gateway-local.md:85` and adds explicit non-streaming behavior.
+  - Done (implementer): Verified Pass of cycle 5.
 
 ## Security Review
 
@@ -101,3 +119,5 @@ Resolve P1 and P2 and obtain a fresh independent review of the corrected revisio
 - Cycle 1 · 2026-11-30T20:41:22Z · `3a9b274b4e7619c692bd62b31498625df89d704c` · Not ready for local PR handoff · P passed 0 · P failed 0 · P opened 2.
 - Cycle 2 · 2026-11-30T20:59:22Z · `d2d677e4b3d30bd14399be5c5d4442c643c2d343` · Ready for local PR handoff · P passed 2 · P failed 0 · P opened 0.
 - Cycle 3 · 2026-11-30T21:04:15Z · `ca2f848a094ba97b87064b46d023e383eee2b618` · Ready for local PR handoff · P passed 0 · P failed 0 · P opened 0.
+- Cycle 4 · 2026-11-30T21:30:32Z observed · Initial README draft · Not ready for the documentation gate · P opened: P3, P4.
+- Cycle 5 · 2026-11-30T21:32:36Z observed · README diff SHA-256 `233b1ac365cec0140558ee4bf8cc7fa2da2e1aef621cdf394de4abf12b481216` · Ready for the documentation gate · P passed: P3, P4 · P failed: none · P opened: none.
