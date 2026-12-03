@@ -56,7 +56,10 @@ def completion(client, path, model, payload, *, gateway=False):
         or data["cdke"]["artifact_sha256"] != artifact_digest(model)
     ):
         raise RuntimeError("Unexpected gateway artifact identity")
-    content = data["choices"][0]["message"].get("content") or ""
+    choice = data["choices"][0]
+    if choice["finish_reason"] != "stop":
+        raise RuntimeError("The workload did not return a complete answer")
+    content = choice["message"].get("content") or ""
     visible = content.rsplit("</think>", 1)[-1].strip()
     if "<think>" in visible or not visible:
         raise RuntimeError("No visible completion for the synthetic workload")

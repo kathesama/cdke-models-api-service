@@ -69,7 +69,11 @@ zero published ports. The optional overlay publishes the gateway on
 `127.0.0.1` for the local consumer. The runtime keeps its internal port.
 vLLM and Triton use a bounded executable tmpfs for generated CUDA modules.
 The root filesystem, weights and runtime launcher stay read-only.
-Allow time for readiness and warmup. Use `GET /healthz` for process health
+The CUDA Graphs profile compiles and captures graphs during startup.
+Use the readiness check before measuring warmed response latency.
+To revert the runtime mode, use the previous Compose revision with
+`--enforce-eager` and confirm readiness and generation after recreating
+the runtime. Use `GET /healthz` for process health
 and `GET /healthz?ready=true` for runtime readiness. Check model discovery with
 the configured bearer. Use the [contract](../contracts/inference-api.md) to
 probe generation and [the capacity notes](gateway-capacity.md) to interpret
