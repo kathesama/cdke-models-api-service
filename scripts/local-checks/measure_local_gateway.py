@@ -16,8 +16,8 @@ import httpx
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
-from benchmark_vllm import benchmark
-from cdke.inference.api import create_app
+from benchmark_vllm import benchmark  # noqa: E402
+from cdke.inference.api import create_app  # noqa: E402
 
 
 def command(*args):
@@ -41,7 +41,7 @@ def ready(container):
     raise RuntimeError("vLLM did not become healthy in 360 seconds")
 
 
-def run(model, lock, root, exercise):
+def run(model, lock, root, exercise, *, cuda_graphs=False):
     image = lock["image"]["local_tag"]
     if command("docker", "image", "inspect", "--format", "{{.Id}}", image) != lock["image"]["local_image_id"]:
         raise RuntimeError("Local runtime digest differs from lock")
@@ -84,9 +84,11 @@ def run(model, lock, root, exercise):
         image, "/model", "--served-model-name", aliases,
         "--max-model-len", str(profile["max_model_len"]), "--max-num-seqs", str(profile["max_num_seqs"]),
         "--gpu-memory-utilization", str(profile["gpu_memory_utilization"]),
-        "--dtype", profile["dtype"], "--enforce-eager",
+        "--dtype", profile["dtype"],
         "--safetensors-load-strategy", "prefetch", "--no-enable-prefix-caching",
     ]
+    if not cuda_graphs:
+        runtime_args.append("--enforce-eager")
     container_id = command(
         "docker", "run", "-d", "--pull", "never", "--name", name,
         *selection, "--shm-size", "2g", "-p", f"127.0.0.1:{loopback_port()}:8000",
@@ -103,6 +105,10 @@ def run(model, lock, root, exercise):
         kernels = sorted(set(re.findall(r"Using (\w*Marlin\w*) for (\w+)", logs)))
         if not kernels:
             raise RuntimeError("Effective Marlin quantization kernel was not observed")
+        capture = re.search(r"Graph capturing finished in (\d+) secs, took (\d+\.\d+) GiB", logs)
+        if bool(capture) != cuda_graphs:
+            raise RuntimeError("Observed CUDA Graph capture differs from the benchmark profile")
+
         def gateway(queue, **options):
             return create_app(model, runtime_url=base, token="fixture-token", queue=queue,
                               runtime_version=f"vllm-{packages['vllm']}", **options)
@@ -111,6 +117,10 @@ def run(model, lock, root, exercise):
             "runtime_image": lock["image"]["local_image_id"], "runtime": identity,
             "host_driver": driver, "docker_server": command("docker", "version", "--format", "{{.Server.Version}}"),
             "effective_kernels": kernels, "runtime_args": runtime_args[2:],
+            "execution_mode": "cuda-graphs" if cuda_graphs else "eager",
+            "cuda_graph_capture": (
+                {"elapsed_seconds": int(capture[1]), "memory_gib": float(capture[2])} if capture else None
+            ),
             "results": exercise(base, gateway, model, memory, name),
         }
     finally:
@@ -128,6 +138,8 @@ def main():
     parser.add_argument("--model-root", type=Path, required=True)
     parser.add_argument("--receipt-dir", type=Path, required=True)
     parser.add_argument("--model")
+    parser.add_argument("--cuda-graphs", action="store_true",
+                        help="Benchmark with CUDA Graphs and require evidence of actual capture")
     args = parser.parse_args()
     raw = (ROOT / "models/manifest.yaml").read_bytes()
     lock = json.loads((ROOT / "ops/runtime-lock.yaml").read_bytes())
@@ -139,7 +151,8 @@ def main():
     args.receipt_dir.mkdir(parents=True, exist_ok=True)
     for model in models:
         report = run(model, lock, args.model_root.resolve(strict=True),
-                     lambda base, gateway, record, memory, _: benchmark(base, gateway, record, memory))
+                     lambda base, gateway, record, memory, _: benchmark(base, gateway, record, memory),
+                     cuda_graphs=args.cuda_graphs)
         path = args.receipt_dir / f"{model['served_model_name']}.json"
         with path.open("x", encoding="utf-8", newline="\n") as receipt:
             receipt.write(json.dumps(report, indent=2) + "\n")

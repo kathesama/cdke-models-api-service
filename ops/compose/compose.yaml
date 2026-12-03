@@ -52,7 +52,6 @@ services:
       - "0.8"
       - --dtype
       - bfloat16
-      - --enforce-eager
       - --safetensors-load-strategy
       - prefetch
       - --no-enable-prefix-caching
